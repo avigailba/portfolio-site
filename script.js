@@ -968,8 +968,8 @@ if (document.getElementById('playFrame')) {
   window.addEventListener('scroll', update, { passive: true });
 })();
 
-// Homepage hero word drum: the bold role on line 1 rolls, then the bold phrase after "working".
-// The old phrase rolls out of one edge, flattening, while the new one rolls in from the other.
+// Homepage hero word drum: the bold role on line 1 changes, then the bold phrase after "working".
+// The old phrase slides up and fades while the new one springs in from below (spring motion, see roll()).
 // Wide screens: drum roll. Narrow screens: short fade (the sentence wraps there). Reduced motion: short fade everywhere.
 (function() {
   var hero = document.querySelector('.hero-drum');
@@ -988,10 +988,17 @@ if (document.getElementById('playFrame')) {
   hero.appendChild(measure);
   function widthOf(text) { measure.textContent = text; return measure.getBoundingClientRect().width; }
   function narrow() { return window.matchMedia('(max-width: 900px)').matches; }
-  function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
-  var SPEED = 750, GAP = 850, HOLD = 3000;
-  // r rolls downward, l rolls upward, so the two lines move against each other
-  var DIR = { r: 1, l: -1 };
+  // Spring motion (same feel as the "animated hero" component: framer-motion spring, stiffness 50, damping 10, mass 1).
+  // Moving forward, the old word slides up and fades out while the new one springs up from below.
+  // Going back to the first step, it runs the other way (old word drops, first word comes from above).
+  var SPEED = 750, GAP = 850, HOLD = 3000, DIST = 2.08; // DIST in em: 150px at the component's 72px type
+  var K = 50, C = 10;
+  var index = { r: 0, l: 0 };
+  var order = { r: [], l: [] };
+  steps.forEach(function(st) {
+    if (order.r.indexOf(st.r) < 0) order.r.push(st.r);
+    if (order.l.indexOf(st.l) < 0) order.l.push(st.l);
+  });
 
   function fade(s, to) {
     s.el.style.opacity = '0';
@@ -1000,24 +1007,39 @@ if (document.getElementById('playFrame')) {
   function roll(key, to) {
     var s = slots[key];
     if (!s) return;
+    var fromIdx = index[key], toIdx = order[key].indexOf(to);
+    index[key] = toIdx;
     if (calm || narrow()) { fade(s, to); return; }
     var from = s.cur.textContent;
     var w0 = widthOf(from), w1 = widthOf(to);
-    var sign = DIR[key];
+    var dir = toIdx > fromIdx ? 1 : -1; // 1: new word comes from below
     s.next.textContent = to;
-    var start = null;
+    var x = 0, v = 0, last = null;
+    function paint() {
+      var clamped = Math.max(0, Math.min(1, x));
+      s.cur.style.transform = 'translateY(' + (-dir * DIST * x) + 'em)';
+      s.cur.style.opacity = String(1 - clamped);
+      s.next.style.transform = 'translateY(' + (dir * DIST * (1 - x)) + 'em)';
+      s.next.style.opacity = String(clamped);
+      s.el.style.width = (w0 + (w1 - w0) * clamped) + 'px';
+    }
     function frame(t) {
-      if (start === null) start = t;
-      var p = Math.min(1, (t - start) / SPEED);
-      var e = ease(p);
-      s.cur.style.transform = 'translateY(' + (sign * 135 * e) + '%) scaleY(' + (1 - 0.85 * e) + ')';
-      s.next.style.transform = 'translateY(' + (-sign * 135 * (1 - e)) + '%) scaleY(' + (0.15 + 0.85 * e) + ')';
-      s.el.style.width = (w0 + (w1 - w0) * e) + 'px';
-      if (p < 1) { requestAnimationFrame(frame); return; }
+      var dt = last === null ? 1 / 60 : Math.min((t - last) / 1000, 1 / 30);
+      last = t;
+      // two half steps per frame keep the spring steady on slow frames
+      for (var i = 0; i < 2; i++) {
+        var a = K * (1 - x) - C * v;
+        v += a * dt / 2;
+        x += v * dt / 2;
+      }
+      paint();
+      if (Math.abs(1 - x) > 0.001 || Math.abs(v) > 0.001) { requestAnimationFrame(frame); return; }
       s.cur.textContent = to;
       s.cur.style.transform = '';
+      s.cur.style.opacity = '';
       s.next.textContent = '';
       s.next.style.transform = '';
+      s.next.style.opacity = '';
       s.el.style.width = '';
     }
     requestAnimationFrame(frame);
