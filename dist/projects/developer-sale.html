@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Developer Sale | Avigail Bahat</title>
+  <meta name="description" content="A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="Developer Sale | Avigail Bahat">
+  <meta property="og:description" content="A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-3a235a9ccf7a802da96eda7935de032c.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,92 +58,132 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="internal-app-review-system.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> App Review Platform</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="app-reviews-revamp.html" aria-label="Next project"><span class="proj-nav-name">Reviews Revamp <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="ai-credits-wallet.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">AI Credits Wallet</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="app-reviews-revamp.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">AI Review Reporting</span> →</span></a>
       </div>
-      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Developer Sale</span><ol><li><a href="#sec-the-problem"><span class="pa-num">01</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-impact-and-plans"><span class="pa-num">02</span><span class="pa-label">Impact &amp; plans</span></a></li><li><a href="#sec-screens"><span class="pa-num">03</span><span class="pa-label">Screens</span></a></li><li><a href="#sec-bottom-line"><span class="pa-num">04</span><span class="pa-label">Bottom line</span></a></li></ol></nav>
+      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Developer Sale</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-delivery"><span class="pa-num">05</span><span class="pa-label">Delivery</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">06</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">2024</span>
           <span class="psep">·</span>
-          <span class="pm">Developer tools</span><span class="psep">·</span><span class="pm">Monetisation</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="pm">Developer tools</span><span class="psep">·</span><span class="pm">Monetization</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
-          <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='internal-app-review-system.html'">←</button>
+          <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='ai-credits-wallet.html'">←</button>
           <h1 class="proj-title-m">Developer Sale</h1>
           <button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='app-reviews-revamp.html'">→</button>
         </div>
-        <p class="proj-subtitle-m">Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue</p>
+        <p class="proj-subtitle-m">A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales</p>
         
         <div class="proj-meta-m">
-          <button class="proj-nav-text" aria-label="Previous project" onclick="location.href='internal-app-review-system.html'">← Previous</button>
+          <button class="proj-nav-text" aria-label="Previous project" onclick="location.href='ai-credits-wallet.html'">← Previous</button>
           <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='app-reviews-revamp.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
+      <div class="proj-content" data-project="developer-sale">
         <figure class="proj-img proj-hero">
-  <img src="../images/img-3a235a9ccf7a802da96eda7935de032c.jpg" alt="" loading="lazy">
+  <img src="../images/img-3a235a9ccf7a802da96eda7935de032c.jpg" alt="" width="1587" height="709" loading="lazy">
 </figure>
-<h2 id="sec-the-problem">The problem</h2>
-<p>The <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics." aria-label="Wix App Market" aria-describedby="term-tip-1" aria-expanded="false">Wix App Market<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics.</span></span> had no native sales infrastructure. Developers couldn't run their own promotions, and <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix is a website builder and development platform used by millions of businesses and creators worldwide." aria-label="Wix" aria-describedby="term-tip-2" aria-expanded="false">Wix<span class="ctx-tip-pop" id="term-tip-2" role="tooltip" hidden>Wix is a website builder and development platform used by millions of businesses and creators worldwide.</span></span> had no mechanism for market-wide sales events. I led the end-to-end UX for a new framework that introduced both, alongside the existing coupon system, covering the creation flow, management interface, and eligibility rules for each offer type.</p>
-<h3>Mapping the system</h3>
-<p>We had to differentiate three offer types, each with different eligibility rules, discount structures, and management states:</p>
-<ol>
-  <li>Coupons (already existed, most flexible)</li>
-  <li>Developer-initiated sales</li>
-  <li>Wix seasonal sale (currently yearly, around Black Friday, most strict)</li>
-</ol>
-<p>Mapped all valid configurations and the conditions under which they could coexist on a single app.
-</p>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>The Wix App Market had no way for developers to run sales and no way for Wix to easily run market-wide ones.</p><p><span class="proj-tldr-col-label">Process</span>I mapped three offer types and every valid way they can coexist, then designed the creation flow, the management interface and how a sale shows across the app.</p><p><span class="proj-tldr-col-label">The result</span>The first Wix Sale ran in November and December 2024, and developer-run sales kept growing after launch.</p></div></div>
+<h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">The App Market had no way to run sales</span></h2>
+<div class="col-layout col-2 proj-split"><div class="col"><p>The Wix App Market had no native sales infrastructure. Developers couldn't run their own promotions, and Wix had no mechanism for market-wide sales events.</p>
+<p>The new framework had to introduce both, alongside the existing coupon system, covering the creation flow, the management interface and the eligibility rules for each offer type.</p>
+</div><div class="col"><h3>What was missing</h3>
+<ul>
+  <li><strong>Developer sales.</strong> Developers couldn't run their own promotions.</li>
+  <li><strong>Market-wide sales.</strong> Wix had no mechanism for sales events.</li>
+  <li><strong>One system.</strong> Both had to work alongside the existing coupon system.</li>
+</ul>
+</div></div>
+<h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">Mapping three offer types</span></h2>
+<p>We had to differentiate three offer types, each with different eligibility rules, discount structures and management states: coupons, which already existed and are the most flexible, developer-initiated sales, and the Wix seasonal sale, which is currently yearly, around Black Friday, and the most strict. I mapped all valid configurations and the conditions under which they could coexist on a single app.</p>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80ddb44ec8b3172abcd3.jpg" alt="Offer-type comparison - how Coupons, Dev Sales, and Wix Sales differ in behavior, limits, and eligibility." loading="lazy">
-  <figcaption class="proj-caption"><strong>Offer-type comparison</strong> - how Coupons, Dev Sales, and Wix Sales differ in behavior, limits, and eligibility.</figcaption>
+  <img src="../images/img-17d35a9ccf7a80ddb44ec8b3172abcd3.jpg" alt="Offer-type comparison - how Coupons, Dev Sales, and Wix Sales differ in behavior, limits, and eligibility" width="1163" height="671" loading="lazy">
+  <figcaption class="proj-caption"><strong>Offer-type comparison</strong> - how Coupons, Dev Sales, and Wix Sales differ in behavior, limits, and eligibility</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80ac92b7d2b4772b0210.jpg" alt="Lifecycle map - each offer type from creation to expiry." loading="lazy">
-  <figcaption class="proj-caption"><strong>Lifecycle map</strong> - each offer type from creation to expiry.</figcaption>
+  <img src="../images/img-12b5e84646704b8aa00ab2b5d9628506.jpg" alt="Lifecycle overview - the three offer types side by side, from creation to statuses" width="2400" height="1028" loading="lazy">
+  <figcaption class="proj-caption"><strong>Lifecycle overview</strong> - the three offer types side by side, from creation to statuses</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-3a335a9ccf7a800b897df3f598161d02.jpg" alt="Status comparison - Setting actions for each sale status." loading="lazy">
-  <figcaption class="proj-caption"><strong>Status comparison</strong> - Setting actions for each sale status.</figcaption>
+  <img src="../images/img-3a335a9ccf7a800b897df3f598161d02.jpg" alt="Status comparison - setting actions for each sale status" width="905" height="326" loading="lazy">
+  <figcaption class="proj-caption"><strong>Status comparison</strong> - setting actions for each sale status</figcaption>
 </figure>
 </div></div>
-<h3>Design</h3>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-17d35a9ccf7a80b7a341e1ebb44dc438.jpg" alt="Sales tab - active sales plus entry points to join a Wix Sale or create a dev sale" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Sales tab</strong> - active sales plus entry points to join a Wix Sale or create a dev sale</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">A sale flow for developers and a sale badge for buyers</span></h2>
+<p>I designed the end-to-end sale creation flow and management interface, and defined how sales surface across the app's marketplace page, plan selection, cycle selection and checkout. Click any image to see it bigger.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">Design decisions</span></h3>
 <ul>
-  <li>Designed the end-to-end sale creation flow and management interface.</li>
-  <li>Defined how sales surface across the app's marketplace page, plan selection, cycle selection, and checkout, including decisions like: how to display a yearly discount alongside a sale discount, whether an app can run two sales simultaneously, what happens if the monthly discount is better than the yearly discount, and what the sale badge looks like</li>
-  <li>Owned content for the project, briefing UX writers and approving final copy</li>
+  <li><strong>Yearly and sale discount.</strong> How to display a yearly discount alongside a sale discount.</li>
+  <li><strong>Two sales at once.</strong> Whether an app can run two sales simultaneously.</li>
+  <li><strong>Monthly versus yearly.</strong> What happens if the monthly discount is better than the yearly discount.</li>
+  <li><strong>Sale badge.</strong> What the sale badge looks like.</li>
 </ul>
-<h2 id="sec-impact-and-plans">Impact &amp; plans</h2>
-<p>The first Wix Sale (Nov-Dec 2024) had a significant portion of eligible apps join, with the majority choosing the maximum discount. It drove strong MoM increases in App Market visits, new subscriptions, and upgrade revenue. A notable share of upgrades came from users who engaged with sale assets.</p>
-<p>Developer-run sales scaled rapidly after launch, with a growing number of apps running monthly promotions.</p>
-<p><strong>Pricing pages with a sale converted at a significantly higher rate than non-sale pages - a lift that held consistently across the vast majority of apps tested.</strong></p>
-<p>We planned on merging the coupons page and the sales page in the future - so all offers will live in one page, and also adding some sale stats to the page. </p>
-<h2 id="sec-screens">Screens</h2>
-<figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80b7a341e1ebb44dc438.jpg" alt="Sales tab — active sales plus entry points to join a Wix Sale or create a dev sale." loading="lazy">
-  <figcaption class="proj-caption"><strong>Sales tab</strong> — active sales plus entry points to join a Wix Sale or create a dev sale.</figcaption>
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Creating, joining and managing sales</span></h3>
+<div class="col-layout col-3"><div class="col"><figure class="proj-img">
+  <img src="../images/img-17d35a9ccf7a80f8b3acf633890e1681.jpg" alt="Create a dev sale - name, discount, applicable plans and cycles, date range" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Create a dev sale</strong> - name, discount, applicable plans and cycles, date range</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80f8b3acf633890e1681.jpg" alt="Create a dev sale — name, discount, applicable plans and cycles, date range." loading="lazy">
-  <figcaption class="proj-caption"><strong>Create a dev sale</strong> — name, discount, applicable plans and cycles, date range.</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-17d35a9ccf7a80f984e0c576a5257f7d.jpg" alt="Join a Wix Sale - set discount and conditions within market-wide event rules" width="1366" height="835" loading="lazy">
+  <figcaption class="proj-caption"><strong>Join a Wix Sale</strong> - set discount and conditions within market-wide event rules</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80f984e0c576a5257f7d.jpg" alt="Join a Wix Sale — set discount and conditions within market-wide event rules." loading="lazy">
-  <figcaption class="proj-caption"><strong>Join a Wix Sale</strong> — set discount and conditions within market-wide event rules.</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-35d35a9ccf7a8072ba12c09738b9e166.jpg" alt="Management dashboard - active, scheduled and ended states, with edit and delete" width="2732" height="1600" loading="lazy">
+  <figcaption class="proj-caption"><strong>Management dashboard</strong> - active, scheduled and ended states, with edit and delete</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-35d35a9ccf7a8072ba12c09738b9e166.jpg" alt="Management dashboard — Active, Scheduled, and ended states, with edit and delete." loading="lazy">
-  <figcaption class="proj-caption"><strong>Management dashboard</strong> — Active, Scheduled, and ended states, with edit and delete.</figcaption>
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">How a sale shows to buyers</span></h3>
+<p>During a sale, the package picker shows a banner with the end date, a cross price and a discount badge on the plans that are on sale.</p>
+<div class="col-layout col-5"><div class="col"><figure class="proj-img">
+  <img src="../images/img-c1cee168eb71407b90bd79e698443e7b.jpg" alt="App Market, category page - discount badges on app cards, with a tooltip showing the offer terms" width="1830" height="998" loading="lazy">
+  <figcaption class="proj-caption"><strong>App Market, category page</strong> - discount badges on app cards, with a tooltip showing the offer terms</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-3a335a9ccf7a808d9577ede521cdb308.jpg" alt="Merging coupons and sales - A quick mockup of how all offerings can look together" loading="lazy">
-  <figcaption class="proj-caption"><strong>Merging coupons and sales</strong> - A quick mockup of how all offerings can look together</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-2a0bd1f1576f4bb299736199d8e85c19.jpg" alt="Wix Sale, package picker - sale banner with countdown, cross prices and discount badge. The badge was designed by another designer" width="1162" height="896" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wix Sale, package picker</strong> - sale banner with countdown, cross prices and discount badge. The badge was designed by another designer</figcaption>
 </figure>
-<h2 id="sec-bottom-line">Bottom line</h2>
-<p>Three structurally different offer types, each with their own rules, states, and eligibility logic, had to feel like one coherent system to a developer who just wants to run a discount. That was the actual problem, not the form. Strong participation in the first Wix Sale and rapid growth in developer-run promotions afterward showed it landed.</p>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-790f57f9a38a4f7d9b38b5eeeb2ff71f.jpg" alt="Wix Sale, billing cycle - sale banner, discount badge and cross price on the yearly plan" width="1438" height="898" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wix Sale, billing cycle</strong> - sale banner, discount badge and cross price on the yearly plan</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-ac52c21ca6054ad58eb60126ea7b6db7.jpg" alt="Dev sale, package picker - a discount tag and a cross price on the plan on sale" width="1236" height="898" loading="lazy">
+  <figcaption class="proj-caption"><strong>Dev sale, package picker</strong> - a discount tag and a cross price on the plan on sale</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-8efdebdb963c4384959dbb0f13e7e5e4.jpg" alt="Dev sale, billing cycle - a sale tag on each cycle, with a note that the monthly discount applies to the first month only" width="1502" height="898" loading="lazy">
+  <figcaption class="proj-caption"><strong>Dev sale, billing cycle</strong> - a sale tag on each cycle, with a note that the monthly discount applies to the first month only</figcaption>
+</figure>
+</div></div>
+<h2 id="sec-delivery" class="proj-h2"><span class="proj-h2-label">Delivery</span><span class="proj-h2-title">Working with the team</span></h2>
+<div class="col-layout col-2 proj-dc"><div class="col"><h3>Process</h3>
+<ul>
+  <li><strong>My partners.</strong> I worked with the product team and developers.</li>
+  <li><strong>Content.</strong> I owned the content, briefing UX writers and approving the final copy.</li>
+</ul>
+</div><div class="col"><h3>Challenges</h3>
+<ul>
+  <li><strong>Three offer types.</strong> Each had different eligibility rules, discount structures and management states.</li>
+  <li><strong>Coexisting offers.</strong> Which configurations are valid together on a single app.</li>
+  <li><strong>One system.</strong> It had to feel coherent to a developer who just wants to run a discount.</li>
+</ul>
+</div></div>
+<h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">What happened after the first Wix Sale</span></h2>
+<div class="proj-results"><div class="pr-rows"><div class="pr-row"><p class="pr-label">Participation</p><p class="pr-rtext">About a third of eligible apps joined, and about 60% of them chose the maximum discount.</p><p class="pr-rtext pr-after">The first Wix Sale ran in November and December 2024, and Wix sales and developer sales have run ever since.</p></div><div class="pr-row"><p class="pr-label">Growth</p><p class="pr-rtext">App Market visits, new subscriptions and upgrade revenue grew month over month. A notable share of upgrades came from users who engaged with sale assets.</p></div><div class="pr-row"><p class="pr-label">Conversion</p><p class="pr-rtext">Pricing pages with a sale converted about 8x better than pages without one, consistently across most apps tested.</p></div><div class="pr-row"><p class="pr-label">Developer sales</p><p class="pr-rtext">Developer-run sales kept growing after launch, with a growing number of apps running monthly promotions.</p></div><div class="pr-row"><p class="pr-label">Next steps</p><p class="pr-rtext">We planned to merge the coupons page and the sales page so all offers live in one page, and to add sale stats to it.</p></div><div class="pr-shot"><figure class="proj-img">
+  <img src="../images/img-3a335a9ccf7a808d9577ede521cdb308.jpg" alt="Merging coupons and sales - a quick mockup of how all offerings can look together" width="1280" height="968" loading="lazy">
+  <figcaption class="proj-caption"><strong>Merging coupons and sales</strong> - a quick mockup of how all offerings can look together</figcaption>
+</figure>
+</div></div></div>
 
-<p class="proj-updated">Last updated 24 September 2026</p>
+<p class="proj-updated">Last updated 11 November 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -160,52 +209,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'developer-sale';
 (function() {
@@ -224,11 +266,9 @@ var CURRENT_SLUG = 'developer-sale';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });

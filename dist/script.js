@@ -39,6 +39,29 @@
   if (list.getBoundingClientRect().top < window.innerHeight - 20) openAll();
 })();
 
+// ── Random hover colors for regular rows ─────────────────────
+// Featured rows keep their category colors; every other row gets a random pair,
+// never the same pair as the row above it.
+(function() {
+  var PAIRS = [
+    ['#2b6cff', '#0ea5e9'], ['#0aa17a', '#00c896'], ['#8b5cf6', '#ec4899'],
+    ['#f4660b', '#ffb000'], ['#e11d48', '#f97316'], ['#0891b2', '#22c55e'],
+    ['#7c3aed', '#2b6cff'], ['#db2777', '#a855f7']
+  ];
+  function paint() {
+    var last = -1;
+    document.querySelectorAll('#all-list .row:not(.row-feat), #more-list .row').forEach(function(row) {
+      var i;
+      do { i = Math.floor(Math.random() * PAIRS.length); } while (i === last && PAIRS.length > 1);
+      last = i;
+      row.style.setProperty('--accent', PAIRS[i][0]);
+      row.style.setProperty('--accent-2', PAIRS[i][1]);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
+  else paint();
+})();
+
 // ── Filter buttons (homepage) ────────────────────────────────
 function markFirstVisible() {
   var wraps = document.querySelectorAll('#all-list .row-wrap');
@@ -71,7 +94,7 @@ document.querySelectorAll('.filter-btn').forEach(function(btn) {
     document.querySelectorAll('#all-list .row-wrap:not(.hidden) .num').forEach(function(n) {
       n.textContent = String(i++).padStart(2, '0');
     });
-    var CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetisation', internal: 'Internal tools', cms: 'CMS' };
+    var CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetization', internal: 'Internal tools', cms: 'CMS' };
     document.querySelectorAll('#all-list .row-wrap:not(.hidden) .cat-tag[data-cats]').forEach(function(tag) {
       if (f === 'all') {
         tag.textContent = tag.dataset.display || tag.textContent;
@@ -693,6 +716,25 @@ if (document.getElementById('playFrame')) {
   window.addEventListener('resize', function() { closeAll(); }, { passive: true });
 })();
 
+// Project image placeholders. Cached images appear immediately; lazy images
+// keep their placeholder until their own request finishes.
+(function() {
+  document.querySelectorAll('.proj-content .proj-img > img').forEach(function(img) {
+    if (img.complete) return;
+    var figure = img.parentElement;
+    function finish() {
+      figure.classList.remove('is-loading');
+      figure.removeAttribute('aria-busy');
+      img.removeEventListener('load', finish);
+      img.removeEventListener('error', finish);
+    }
+    img.addEventListener('load', finish);
+    img.addEventListener('error', finish);
+    figure.classList.add('is-loading');
+    figure.setAttribute('aria-busy', 'true');
+  });
+})();
+
 // ── Lightbox (project pages) ─────────────────────────────────
 (function() {
   var lb = document.getElementById('lightbox');
@@ -753,7 +795,8 @@ if (document.getElementById('playFrame')) {
       if (e.clientX < window.innerWidth / 2) { if (current > 0) open(current - 1); }
       else { if (current < images.length - 1) open(current + 1); }
     } else {
-      if (e.target === lb) close();
+      // Desktop: a click on the dark area around the image (overlay, stage or content wrapper) closes it
+      if (e.target === lb || e.target.classList.contains('lb-stage') || e.target.classList.contains('lb-content')) close();
     }
   });
   lbPrev.addEventListener('click', function(e) { e.stopPropagation(); if (current > 0) open(current - 1); });
@@ -809,7 +852,9 @@ if (document.getElementById('playFrame')) {
   var header = document.getElementById('site-header');
   var titleStart = 0;
   function measure() {
-    titleStart = block.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0);
+    var headerHeight = header ? header.offsetHeight : 0;
+    root.setProperty('--site-header-height', headerHeight + 'px');
+    titleStart = block.getBoundingClientRect().top + window.scrollY - headerHeight;
   }
 
   function update() {
@@ -820,6 +865,13 @@ if (document.getElementById('playFrame')) {
     root.setProperty('--r', r.toFixed(3));
     document.body.classList.toggle('scrolled', r > 0.5);
     toc.inert = r <= 0.5;
+    // The rail rides up with the page once the footer would reach it, so it never overlaps the footer
+    var footer = document.querySelector('.site-footer');
+    if (footer) {
+      var railBottom = (header ? header.offsetHeight : 0) + 16 + toc.offsetHeight;
+      var lift = Math.max(0, railBottom + 16 - footer.getBoundingClientRect().top);
+      root.setProperty('--toc-lift', lift.toFixed(1) + 'px');
+    }
   }
 
   // Update straight from the scroll event: the work is a few style writes, and a
@@ -852,7 +904,9 @@ if (document.getElementById('playFrame')) {
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', function() { measure(); requestUpdate(); }, { passive: true });
   if (window.ResizeObserver) {
-    new ResizeObserver(function() { measure(); requestUpdate(); }).observe(document.querySelector('.proj-content'));
+    var resizeObserver = new ResizeObserver(function() { measure(); requestUpdate(); });
+    resizeObserver.observe(document.querySelector('.proj-content'));
+    if (header) resizeObserver.observe(header);
   }
 
   if ('IntersectionObserver' in window) {
@@ -870,4 +924,135 @@ if (document.getElementById('playFrame')) {
     if (section.getBoundingClientRect().top <= window.innerHeight * 0.2) current = section;
   });
   activate(current);
+})();
+
+
+// About page contents rail: highlight the section in view, select a clicked item at once
+(function() {
+  var toc = document.querySelector('.about-toc');
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var sections = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  if (!sections.length) return;
+  var lockUntil = 0;
+  function activate(section) {
+    links.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + section.id); });
+  }
+  links.forEach(function(a) {
+    a.addEventListener('click', function() {
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      lockUntil = Date.now() + 1200;
+      activate(target);
+    });
+  });
+  // Line the rail's title up with the page title, then let it stick under the header once the page scrolls past
+  var h1 = document.querySelector('.cv-page h1');
+  var hdr = document.getElementById('site-header');
+  function place() {
+    if (!h1) return;
+    var base = h1.getBoundingClientRect().top + window.scrollY + 4;
+    var min = (hdr ? hdr.offsetHeight : 102) + 16;
+    toc.style.top = Math.max(base - window.scrollY, min) + 'px';
+  }
+  place();
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place, { passive: true });
+  function update() {
+    if (Date.now() < lockUntil) return;
+    var current = sections[0];
+    sections.forEach(function(s) { if (s.getBoundingClientRect().top <= window.innerHeight * 0.3) current = s; });
+    activate(current);
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+
+// Homepage hero word drum: the bold role on line 1 changes, then the bold phrase after "working".
+// The old phrase slides up and fades while the new one springs in from below (spring motion, see roll()).
+// Wide screens: drum roll. Narrow screens: short fade (the sentence wraps there). Reduced motion: short fade everywhere.
+(function() {
+  var hero = document.querySelector('.hero-drum');
+  if (!hero) return;
+  // Reduced motion: the words still change, but with a soft fade instead of the roll
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var steps;
+  try { steps = JSON.parse(hero.getAttribute('data-steps')); } catch (e) { return; }
+  if (!steps || steps.length < 2) return;
+  var slots = {};
+  Array.prototype.forEach.call(hero.querySelectorAll('.hd-slot'), function(el) {
+    slots[el.getAttribute('data-slot')] = { el: el, cur: el.children[0], next: el.children[1] };
+  });
+  var measure = document.createElement('span');
+  measure.className = 'hd-measure';
+  hero.appendChild(measure);
+  function widthOf(text) { measure.textContent = text; return measure.getBoundingClientRect().width; }
+  function narrow() { return window.matchMedia('(max-width: 900px)').matches; }
+  // Spring motion (same feel as the "animated hero" component: framer-motion spring, stiffness 50, damping 10, mass 1).
+  // Moving forward, the old word slides up and fades out while the new one springs up from below.
+  // Going back to the first step, it runs the other way (old word drops, first word comes from above).
+  var SPEED = 750, GAP = 850, HOLD = 3000, DIST = 2.08; // DIST in em: 150px at the component's 72px type
+  var K = 50, C = 10;
+  var index = { r: 0, l: 0 };
+  var order = { r: [], l: [] };
+  steps.forEach(function(st) {
+    if (order.r.indexOf(st.r) < 0) order.r.push(st.r);
+    if (order.l.indexOf(st.l) < 0) order.l.push(st.l);
+  });
+
+  function fade(s, to) {
+    s.el.style.opacity = '0';
+    setTimeout(function() { s.cur.textContent = to; s.el.style.opacity = '1'; }, 260);
+  }
+  function roll(key, to) {
+    var s = slots[key];
+    if (!s) return;
+    var fromIdx = index[key], toIdx = order[key].indexOf(to);
+    index[key] = toIdx;
+    if (calm || narrow()) { fade(s, to); return; }
+    var from = s.cur.textContent;
+    var w0 = widthOf(from), w1 = widthOf(to);
+    var dir = toIdx > fromIdx ? 1 : -1; // 1: new word comes from below
+    s.next.textContent = to;
+    var x = 0, v = 0, last = null;
+    function paint() {
+      var clamped = Math.max(0, Math.min(1, x));
+      s.cur.style.transform = 'translateY(' + (-dir * DIST * x) + 'em)';
+      s.cur.style.opacity = String(1 - clamped);
+      s.next.style.transform = 'translateY(' + (dir * DIST * (1 - x)) + 'em)';
+      s.next.style.opacity = String(clamped);
+      s.el.style.width = (w0 + (w1 - w0) * clamped) + 'px';
+    }
+    function frame(t) {
+      var dt = last === null ? 1 / 60 : Math.min((t - last) / 1000, 1 / 30);
+      last = t;
+      // two half steps per frame keep the spring steady on slow frames
+      for (var i = 0; i < 2; i++) {
+        var a = K * (1 - x) - C * v;
+        v += a * dt / 2;
+        x += v * dt / 2;
+      }
+      paint();
+      if (Math.abs(1 - x) > 0.001 || Math.abs(v) > 0.001) { requestAnimationFrame(frame); return; }
+      s.cur.textContent = to;
+      s.cur.style.transform = '';
+      s.cur.style.opacity = '';
+      s.next.textContent = '';
+      s.next.style.transform = '';
+      s.next.style.opacity = '';
+      s.el.style.width = '';
+    }
+    requestAnimationFrame(frame);
+  }
+  var n = 0;
+  function tick() {
+    var from = steps[n];
+    n = (n + 1) % steps.length;
+    var to = steps[n];
+    var at = 0;
+    if (from.r !== to.r) { roll('r', to.r); at = GAP; }
+    if (from.l !== to.l) setTimeout(function() { roll('l', to.l); }, at);
+    setTimeout(tick, HOLD + SPEED + at);
+  }
+  setTimeout(tick, 2500);
 })();

@@ -639,7 +639,7 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .proj-deck-btn:hover { border-color: #0a0a0a; color: #0a0a0a; }
 .proj-tags-m { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 12px; max-height: 30px; overflow: hidden; opacity: 1; transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease; }
 .proj-meta-m { display: flex; align-items: center; gap: 16px; margin-bottom: 0; padding-top: 0; max-height: 48px; overflow: hidden; transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease, padding 0.25s ease; }
-.pm { font-size: 14px; color: #555; }
+.pm { font-size: 14px; color: #555; white-space: nowrap; }
 .psep { font-size: 14px; color: #ccc; }
 .proj-nav-text { display: none; }
 .proj-main { padding: 0 clamp(40px, 20%, 240px); position: relative; min-width: 0; }
@@ -1389,14 +1389,15 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
   .proj-nav-text:active { background: #f5f5f5; color: #0a0a0a; }
   .proj-meta-m .proj-nav-text-next { margin-left: auto; }
 
-  /* Tags row (year + category) */
+  /* Tags row (year + category + role); wraps to a second line when a project has many tags */
   .proj-tags-m {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 4px 8px;
     margin-top: 0;
     margin-bottom: 12px;
-    max-height: 30px;
+    max-height: 52px;
     overflow: hidden;
     opacity: 1;
     transition: max-height 0.2s, opacity 0.2s, margin 0.2s;

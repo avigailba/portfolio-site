@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Submit & Publish Widget | Avigail Bahat</title>
+  <meta name="description" content="Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="Submit &amp; Publish Widget | Avigail Bahat">
+  <meta property="og:description" content="Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-2e91c80ccd64451d893efceaa45a200d.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,15 +58,17 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="app-pricing-page-projects.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> Pricing Page Projects</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="api-keys-page.html" aria-label="Next project"><span class="proj-nav-name">API Keys Page <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="app-pricing-page-projects.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">Pricing Page Projects</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="api-keys-page.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">API Keys Page</span> →</span></a>
       </div>
-      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Submit & Publish Widget</span><ol><li><a href="#sec-screens"><span class="pa-num">01</span><span class="pa-label">Screens</span></a></li><li><a href="#sec-iteration-auto-publishing-for-published-apps"><span class="pa-num">02</span><span class="pa-label">Iteration: auto-publishing for published apps</span></a></li><li><a href="#sec-impact"><span class="pa-num">03</span><span class="pa-label">Impact</span></a></li><li><a href="#sec-bottom-line"><span class="pa-num">04</span><span class="pa-label">Bottom line</span></a></li></ol></nav>
+      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Submit & Publish Widget</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-iteration"><span class="pa-num">05</span><span class="pa-label">Iteration</span></a></li><li><a href="#sec-delivery"><span class="pa-num">06</span><span class="pa-label">Delivery</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">07</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">2022</span>
           <span class="psep">·</span>
           <span class="pm">Developer tools</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
           <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='app-pricing-page-projects.html'">←</button>
@@ -71,99 +82,151 @@
           <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='api-keys-page.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
+      <div class="proj-content" data-project="submit-publish-widget">
         <figure class="proj-img proj-hero">
-  <img src="../images/img-3b135a9ccf7a8002aac5cfaed83f2837.jpg" alt="" loading="lazy">
+  <img src="../images/img-2e91c80ccd64451d893efceaa45a200d.jpg" alt="" width="2400" height="1113" loading="lazy">
 </figure>
-<p>Developers submitting apps to the <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics." aria-label="Wix App Market" aria-describedby="term-tip-1" aria-expanded="false">Wix App Market<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics.</span></span> had to navigate to a separate page to check submission requirements, disconnected from their workflow, surfacing too few blockers too late in the process. By the time they reached it, most issues were too late to fix without significant rework, and the Developer Relations team was rejecting a large volume of apps that simply weren't ready. I replaced the fragmented checklist with a contextual sidebar widget that also surfaced recommendations: best practices that weren't hard blockers but could meaningfully improve app quality.</p>
-<h3>Mapping the system</h3>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>Developers only saw what blocked their submission in a separate tab at the very end, so many apps were declined right away.</p><p><span class="proj-tldr-col-label">Process</span>I compared how other products show setup status, then designed a sidebar widget in three states that shows blockers and recommendations while developers work.</p><p><span class="proj-tldr-col-label">The result</span>Later I extended it so published apps can push small changes live without a full review.</p></div></div>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-8f4599cb331b472f93237844d80f8894.jpg" alt="The old submissions tab - a checklist on its own page, away from the rest of the work" width="1479" height="743" loading="lazy">
+  <figcaption class="proj-caption"><strong>The old submissions tab</strong> - a checklist on its own page, away from the rest of the work</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">Blockers found too late</span></h2>
+<p>Developers submitting apps to the Wix App Market had to open a separate tab to check the submission requirements. By the time they got there, most issues were too late to fix without rework, and the Developer Relations team was declining a large volume of apps that were not ready.</p>
+<h3>What was wrong</h3>
 <ul>
-  <li>Defined every blocker and recommendation: what it validates, who it applies to, and whether it's a hard requirement or advisory</li>
-  <li>Mapped the full state space across app types and lifecycle stages</li>
+  <li><strong>Missing blockers.</strong> Some requirements were not listed, so many apps were declined right away.</li>
+  <li><strong>Too late.</strong> Developers met the list at the end of their process.</li>
+  <li><strong>Out of context.</strong> It was a tab, away from the work.</li>
 </ul>
-<h3>Designing it</h3>
+</div></div>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-35e35a9ccf7a80a794a7c4860ca192d0.jpg" alt="Blockers and recommendations - the full list, defined with the team and mapped to app states, audiences and content checks" width="1661" height="980" loading="lazy">
+  <figcaption class="proj-caption"><strong>Blockers and recommendations</strong> - the full list, defined with the team and mapped to app states, audiences and content checks</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">One organized list of blockers</span></h2>
+<p>We created one organized list of the blockers and recommendations to develop, so no one had to look at the code to see what exists, and the whole team could see the status of each one. Then I compared ways to show what is missing, inside and outside Wix.</p>
+<h3>What I looked at</h3>
 <ul>
-  <li>Designed three adaptive states (minimized, widget, expanded panel) based on developer proximity to submission</li>
-  <li>Extended the widget for auto-publishing: published apps making minor changes can skip the full review cycle</li>
+  <li><strong>SEO setup checklist.</strong> A tab, disconnected from the rest of the product.</li>
+  <li><strong>Wix Setup panel.</strong> Visible from anywhere, with a summary, but maybe too much focus.</li>
+  <li><strong>Shopify inline banner.</strong> In context, but developers only learn what is missing once they reach that area.</li>
+  <li><strong>Email assistant.</strong> Little used, because it was hidden and showed no real-time errors.</li>
 </ul>
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Early wireframes</span></h3>
+<p>I weighed four options: keeping the tab, a summary on each tab, an icon at the bottom, and the top bar. The sidebar widget won because it is reachable from anywhere, shows the status at a glance, and can be hidden.</p>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-0ad38f0802f848268a09672ae7ea2cb0.jpg" alt="Wireframe, with blockers - the summary opens from the sidebar and lists each blocker with a Fix link" width="1813" height="1125" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wireframe, with blockers</strong> - the summary opens from the sidebar and lists each blocker with a Fix link</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-27dab5097b5c48389f84b9d3f31e0764.jpg" alt="Wireframe, ready to submit - no blockers left, so the developer can submit" width="1813" height="1125" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wireframe, ready to submit</strong> - no blockers left, so the developer can submit</figcaption>
+</figure>
+</div></div>
+<h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">One widget, three states</span></h2>
+<p>A sidebar widget that is always visible and shows the state of the app. Developers start from the widget view and can minimize it at any time.</p>
+<ul>
+  <li><strong>Minimized.</strong> A regular navigation item at the bottom of the sidebar, for internal developers and anyone not planning to submit soon.</li>
+  <li><strong>Widget.</strong> Shows how many blockers and recommendations are left. For developers close to submission, and the first-time experience.</li>
+  <li><strong>Open panel.</strong> The full view with every blocker and recommendation, for developers ready to submit.</li>
+</ul>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-513dc72a6b6c4c5cba21fc1e1dd1547f.jpg" alt="Minimized state - a low-footprint navigation item for developers not actively preparing a submission" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Minimized state</strong> - a low-footprint navigation item for developers not actively preparing a submission</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-dde7cc1784c14b8eac6aafb2a70a203a.jpg" alt="Widget view with blockers - submission disabled, with a count of issues to resolve" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Widget view with blockers</strong> - submission disabled, with a count of issues to resolve</figcaption>
+</figure>
+</div></div>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-0e6736c758ff4bc7bf63a24b3d4dad01.jpg" alt="Open panel, blockers - each issue with a direct action to fix it" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Open panel, blockers</strong> - each issue with a direct action to fix it</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-7954f9d7b1074c6ea5e8c8eb5a457903.jpg" alt="Open panel, no blockers - the developer can now submit" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Open panel, no blockers</strong> - the developer can now submit</figcaption>
+</figure>
+</div></div>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-8e936b50862b4d398b68f3768c1817d9.jpg" alt="Open panel, recommendations - optional improvements the developer can act on or dismiss" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Open panel, recommendations</strong> - optional improvements the developer can act on or dismiss</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-fadce654ba824929a77a22846f9c2ae9.jpg" alt="Recommendation dismissed - the recommendations tab after one item is dismissed" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Recommendation dismissed</strong> - the recommendations tab after one item is dismissed</figcaption>
+</figure>
+</div></div>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-900cd41e67ad4332ae01ba8c22fd4106.jpg" alt="Widget view, no blockers - submission enabled" width="1282" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Widget view, no blockers</strong> - submission enabled</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-fe2c4f3608d34b43a054450e2ebb8b14.jpg" alt="Edge case - the widget is inactive when the app is already under review and no new version is pending" width="1280" height="900" loading="lazy">
+  <figcaption class="proj-caption"><strong>Edge case</strong> - the widget is inactive when the app is already under review and no new version is pending</figcaption>
+</figure>
+</div></div>
+<h2 id="sec-iteration" class="proj-h2"><span class="proj-h2-label">Iteration</span><span class="proj-h2-title">Auto-publish for live apps</span></h2>
+<p>Two years after launch, the Developer Relations team flagged a new bottleneck: published apps making small changes, like updating copy or screenshots, still went through a full review. I designed an auto-publish path where small changes go live immediately, while significant ones, such as new permissions, deleted extensions or pricing, still need a review.</p>
+<p>Published apps now see an Update widget that routes them based on what they changed.</p>
+<div class="col-layout col-3"><div class="col"><figure class="proj-img">
+  <img src="../images/img-b993dcfd9e744d6190f738cb631a61d6.jpg" alt="Unpublished changes - after a small edit, the widget offers Publish App" width="1169" height="721" loading="lazy">
+  <figcaption class="proj-caption"><strong>Unpublished changes</strong> - after a small edit, the widget offers Publish App</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-77f6fc686057432aa9458848d221aada.jpg" alt="Publish modal - confirms that the changes go live immediately" width="1169" height="721" loading="lazy">
+  <figcaption class="proj-caption"><strong>Publish modal</strong> - confirms that the changes go live immediately</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-102a4c4cf15e4ac080db2e14fe9c0e42.jpg" alt="Changes published - a notification confirms, and the widget shows the app is up to date" width="1169" height="721" loading="lazy">
+  <figcaption class="proj-caption"><strong>Changes published</strong> - a notification confirms, and the widget shows the app is up to date</figcaption>
+</figure>
+</div></div>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-17d35a9ccf7a806eaa02ccada8797410.jpg" alt="Decision logic - routes developers to auto-publish or submit for review, based on what they changed" width="6944" height="2912" loading="lazy">
+  <figcaption class="proj-caption"><strong>Decision logic</strong> - routes developers to auto-publish or submit for review, based on what they changed</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-17d35a9ccf7a80b6b4b1d73ee6f4bde0.jpg" alt="Widget states by app type - how the submit, update and publish widgets adapt for draft, published, Wix and enterprise apps" width="3424" height="3200" loading="lazy">
+  <figcaption class="proj-caption"><strong>Widget states by app type</strong> - how the submit, update and publish widgets adapt for draft, published, Wix and enterprise apps</figcaption>
+</figure>
+</div></div>
 <figure class="proj-img">
-  <img src="../images/img-35e35a9ccf7a80a794a7c4860ca192d0.jpg" alt="The full list of blockers and recommendations — defined collaboratively and mapped to specific app states, audience types, and content checks" loading="lazy">
-  <figcaption class="proj-caption">The full list of blockers and recommendations — defined collaboratively and mapped to specific app states, audience types, and content checks</figcaption>
-</figure>
-<h2 id="sec-screens">Screens</h2>
-<p>The widget has three states, each designed for a different moment in the developer's journey.</p>
-<p>The developer starts from the widget view, which they can minimize at any time.</p>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-513dc72a6b6c4c5cba21fc1e1dd1547f.jpg" alt="Minimized state — a low-footprint navigation item for developers not actively preparing a submission" loading="lazy">
-  <figcaption class="proj-caption">Minimized state — a low-footprint navigation item for developers not actively preparing a submission</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-dde7cc1784c14b8eac6aafb2a70a203a.jpg" alt="Widget view with active blockers — submission disabled, with a count of issues to resolve" loading="lazy">
-  <figcaption class="proj-caption">Widget view with active blockers — submission disabled, with a count of issues to resolve</figcaption>
-</figure>
-</div></div>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-0e6736c758ff4bc7bf63a24b3d4dad01.jpg" alt="Open panel — blockers tab showing each issue with a direct action to fix it" loading="lazy">
-  <figcaption class="proj-caption">Open panel — blockers tab showing each issue with a direct action to fix it</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-7954f9d7b1074c6ea5e8c8eb5a457903.jpg" alt="Open panel — zero blockers state, developer can now submit" loading="lazy">
-  <figcaption class="proj-caption">Open panel — zero blockers state, developer can now submit</figcaption>
-</figure>
-</div></div>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-8e936b50862b4d398b68f3768c1817d9.jpg" alt="Open panel — recommendations tab with optional improvements the developer can act on or dismiss" loading="lazy">
-  <figcaption class="proj-caption">Open panel — recommendations tab with optional improvements the developer can act on or dismiss</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-fadce654ba824929a77a22846f9c2ae9.jpg" alt="Recommendations tab after one item is dismissed" loading="lazy">
-  <figcaption class="proj-caption">Recommendations tab after one item is dismissed</figcaption>
-</figure>
-</div></div>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-900cd41e67ad4332ae01ba8c22fd4106.jpg" alt="Widget view — zero blockers, submission enabled" loading="lazy">
-  <figcaption class="proj-caption">Widget view — zero blockers, submission enabled</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-fe2c4f3608d34b43a054450e2ebb8b14.jpg" alt="Edge case — widget inactive when the app is already under review and no new version is pending" loading="lazy">
-  <figcaption class="proj-caption">Edge case — widget inactive when the app is already under review and no new version is pending</figcaption>
-</figure>
-</div></div>
-<h2 id="sec-iteration-auto-publishing-for-published-apps">Iteration: auto-publishing for published apps</h2>
-<p>After launch, the Developer Relations team flagged a new bottleneck: published apps making minor market listing changes - like updating copy or screenshots - still had to go through a full submission review. To remove that unnecessary friction, I designed an auto-publish path where small changes go live immediately, while significant changes (new permissions, OAuth, extensions) still require a review.</p>
-<p>The widget needed to adapt accordingly. Published apps now see an "Update" widget that routes them based on what they changed.</p>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a806eaa02ccada8797410.jpg" alt="Decision logic — routes developers to auto-publish or submit for review based on the nature of their changes" loading="lazy">
-  <figcaption class="proj-caption">Decision logic — routes developers to auto-publish or submit for review based on the nature of their changes</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-17d35a9ccf7a80b6b4b1d73ee6f4bde0.jpg" alt="Widget states by app type — how the submission, update, and publish widgets adapt for draft, published, <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix is a website builder and development platform used by millions of businesses and creators worldwide." aria-label="Wix" aria-describedby="term-tip-2" aria-expanded="false">Wix<span class="ctx-tip-pop" id="term-tip-2" role="tooltip" hidden>Wix is a website builder and development platform used by millions of businesses and creators worldwide.</span></span>, and enterprise apps" loading="lazy">
-  <figcaption class="proj-caption">Widget states by app type — how the submission, update, and publish widgets adapt for draft, published, Wix, and enterprise apps</figcaption>
-</figure>
-</div></div>
-<figure class="proj-img">
-  <img src="../images/img-35e35a9ccf7a807283c6e208802125ce.jpg" alt="Full widget states matrix — all submission, update, and publish widget variations across every app lifecycle stage" loading="lazy">
-  <figcaption class="proj-caption">Full widget states matrix — all submission, update, and publish widget variations across every app lifecycle stage</figcaption>
+  <img src="../images/img-35e35a9ccf7a807283c6e208802125ce.jpg" alt="Full widget states matrix - every submit, update and publish widget variation across the app lifecycle" width="9792" height="2816" loading="lazy">
+  <figcaption class="proj-caption"><strong>Full widget states matrix</strong> - every submit, update and publish widget variation across the app lifecycle</figcaption>
 </figure>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-35e35a9ccf7a809a931af1f8c975d875.jpg" alt="Published app — widget default state, no pending changes" loading="lazy">
-  <figcaption class="proj-caption">Published app — widget default state, no pending changes</figcaption>
+  <img src="../images/img-35e35a9ccf7a809a931af1f8c975d875.jpg" alt="Published app, default - no pending changes" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Published app, default</strong> - no pending changes</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-35e35a9ccf7a8075aec2f608b9fbc707.jpg" alt="Published app — changes saved, no blockers, ready to publish" loading="lazy">
-  <figcaption class="proj-caption">Published app — changes saved, no blockers, ready to publish</figcaption>
+  <img src="../images/img-35e35a9ccf7a8075aec2f608b9fbc707.jpg" alt="Published app, ready - changes saved, no blockers, ready to publish" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Published app, ready</strong> - changes saved, no blockers, ready to publish</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-35e35a9ccf7a803bb585f3b5c5f93b68.jpg" alt="Published app — changes saved with active blockers, publishing blocked" loading="lazy">
-  <figcaption class="proj-caption">Published app — changes saved with active blockers, publishing blocked</figcaption>
+  <img src="../images/img-35e35a9ccf7a803bb585f3b5c5f93b68.jpg" alt="Published app, blocked - changes saved with active blockers, so publishing is blocked" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Published app, blocked</strong> - changes saved with active blockers, so publishing is blocked</figcaption>
 </figure>
 </div></div>
-<h2 id="sec-impact">Impact</h2>
-<p>The auto-publish feature drove 1.2K publishes across 350 apps in 2024. Data on submission rejection rates prior to the widget redesign is pending.</p>
-<h2 id="sec-bottom-line">Bottom line</h2>
-<p>Distinguishing blockers from recommendations, hard stops from best practices, was the decision that shaped everything else. Getting that taxonomy right mattered more than anything in the UI. The auto-publishing extension turned out to have an outsized effect: a scoped change that significantly changed how often published developers came back to iterate.</p>
+<h2 id="sec-delivery" class="proj-h2"><span class="proj-h2-label">Delivery</span><span class="proj-h2-title">Working with the team</span></h2>
+<p>I defined the blockers and recommendations together with the Developer Relations team, and mapped them to app states and audiences. For auto-publish, deleting an extension can break things, so it stays under review, and only app owners can publish, so other collaborators can only submit.</p>
+<h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">A clear split, then faster updates</span></h2>
+<p>Separating hard blockers from best practices shaped everything else. Getting that split right mattered more than any detail of the UI. Auto-publish was a small, scoped change that changed how often published developers came back to iterate: in its first year it was used more than a thousand times, across hundreds of apps.</p>
+<h3>Where it is today</h3>
+<p>The widget and the checklist are still in the product today. I also proposed a dedicated page for the publish status. The team built it later as App Distribution, and these current screens are not my design.</p>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-2d6f7a08986d423daf537bc02dcca9e9.jpg" alt="The checklist today - blockers and recommendations still open from the sidebar widget (current version, by the team)" width="1916" height="1032" loading="lazy">
+  <figcaption class="proj-caption"><strong>The checklist today</strong> - blockers and recommendations still open from the sidebar widget (current version, by the team)</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-d9a62d50e5ab4fdab7e960a2a2d16c47.jpg" alt="App Distribution today - the dedicated status page I proposed (built by the team)" width="1916" height="1032" loading="lazy">
+  <figcaption class="proj-caption"><strong>App Distribution today</strong> - the dedicated status page I proposed (built by the team)</figcaption>
+</figure>
+</div></div>
 
-<p class="proj-updated">Last updated 15 August 2026</p>
+<p class="proj-updated">Last updated 11 November 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -189,52 +252,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'submit-publish-widget';
 (function() {
@@ -253,11 +309,9 @@ var CURRENT_SLUG = 'submit-publish-widget';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });

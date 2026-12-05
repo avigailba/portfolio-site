@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>App Review Platform | Avigail Bahat</title>
+  <meta name="description" content="Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="App Review Platform | Avigail Bahat">
+  <meta property="og:description" content="Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-3b135a9ccf7a80ea9f57cfaa4494fb64.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,8 +58,8 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="app-installation-page-for-developers.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> Installations Page</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="developer-sale.html" aria-label="Next project"><span class="proj-nav-name">Developer Sale <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="app-installation-page-for-developers.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">Installations Page</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="ai-credits-wallet.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">AI Credits Wallet</span> →</span></a>
       </div>
       <nav class="toc" aria-label="Contents" inert><span class="toc-title">App Review Platform</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-delivery-and-challenges"><span class="pa-num">05</span><span class="pa-label">Delivery &amp; challenges</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">06</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
@@ -58,148 +67,177 @@
           <span class="pm">2022</span>
           <span class="psep">·</span>
           <span class="pm">Internal tools</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
           <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='app-installation-page-for-developers.html'">←</button>
           <h1 class="proj-title-m">App Review Platform</h1>
-          <button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='developer-sale.html'">→</button>
+          <button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='ai-credits-wallet.html'">→</button>
         </div>
         <p class="proj-subtitle-m">Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.</p>
-        <div class="proj-deck-wrap"><a class="proj-deck-btn" href="internal-review-demo.html" target="_blank" rel="noopener">Presentation mode ↗</a></div>
+        
         <div class="proj-meta-m">
           <button class="proj-nav-text" aria-label="Previous project" onclick="location.href='app-installation-page-for-developers.html'">← Previous</button>
-          <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='developer-sale.html'">Next →</button>
+          <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='ai-credits-wallet.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
-        <figure class="proj-img proj-hero">
-  <img src="../images/img-3b135a9ccf7a80ea9f57cfaa4494fb64.jpg" alt="" loading="lazy">
+      <div class="proj-content" data-project="internal-app-review-system">
+        <link rel="stylesheet" href="../review-hero/review-hero.css?v=903f6d0776"><div class="rh proj-hero proj-hero-live" data-review-hero role="img" aria-label="Animated demo of Cactus, the app review tool: opening an app, adding a comment, adding a comment from the previous review, and saving the report"></div><script src="../review-hero/review-hero.js?v=903f6d0776" defer></script>
+<figure class="proj-img proj-hero proj-hero-still">
+  <img src="../images/img-3b135a9ccf7a80ea9f57cfaa4494fb64.jpg" alt="" width="1587" height="762" loading="lazy">
 </figure>
-<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>I planned and rebuilt a stale internal app review tool with a clearer structure and the features reviewers were missing.</p><p><span class="proj-tldr-col-label">Process</span>I started with interviews and by shadowing Account Managers as they ran reviews, then tested the redesign with them in a bug hunt before launch.</p><p><span class="proj-tldr-col-label">The result</span>Review cycles got shorter, and the team has used the tool and added features to it since the 2022 launch.</p></div></div>
-<h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">Reviews couldn't keep up with submissions</span></h2>
-<div class="col-layout col-2 proj-prob"><div class="col"><p>Account Managers who review apps for the <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics." aria-label="Wix App Market" aria-describedby="term-tip-1" aria-expanded="false">Wix App Market<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics.</span></span> wrote their reviews in different tools: some used Google Docs, others used Sheets. The internal review tool was stuck in a loop: it wasn't updated, so no one used it, and with no one using it, it never got updated.</p>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>The internal app review tool was stale, with an unclear structure and without features reviewers needed, so it needed a rebuild.</p><p><span class="proj-tldr-col-label">Process</span>I started with interviews and by shadowing Account Managers as they ran reviews, then tested the redesign with them in a bug hunt before launch.</p><p><span class="proj-tldr-col-label">The result</span>Review cycles got shorter, and the team has used the tool and added features to it since the 2022 launch.</p></div></div>
+<div class="col-layout col-2 proj-prob proj-prob-gallery"><div class="col"><div class="proj-prob-copy"><h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">Reviews couldn't keep up with submissions</span></h2>
+<p>Account Managers who review apps for the Wix App Market wrote their reviews in different tools: some used Google Docs, others used Sheets. The internal review tool was stuck in a loop: it wasn't updated, so no one used it, and with no one using it, it never got updated.</p>
 <p>More and more apps were being submitted, and the review process had no clear structure. Reviews were inconsistent and slow, with many review cycles.</p>
-<figure class="proj-img">
-  <img src="../images/img-5a4e85dba4f64a7b8d0757910214e24a.jpg" alt="Old tool, app page - team members and a version history" loading="lazy">
+<h3>The problems in the review process</h3>
+<ul>
+  <li>Many review rounds per submission</li>
+  <li>No shared history</li>
+  <li>No visibility into what changed between submissions</li>
+  <li>No consistent handoff between the reviewers</li>
+  <li>Manual reviews with no shared structure</li>
+  <li>No overview of status or reviewers</li>
+</ul>
+</div><figure class="proj-img">
+  <img src="../images/img-5a4e85dba4f64a7b8d0757910214e24a.jpg" alt="Old tool, app page - team members and a version history" width="829" height="793" loading="lazy">
   <figcaption class="proj-caption">Old tool, app page - team members and a version history</figcaption>
 </figure>
 <figure class="proj-img">
-  <img src="../images/img-14c68b538031450eb05b1fd817d0a734.jpg" alt="Old tool, diffs - comparing two versions" loading="lazy">
+  <img src="../images/img-14c68b538031450eb05b1fd817d0a734.jpg" alt="Old tool, diffs - comparing two versions" width="796" height="589" loading="lazy">
   <figcaption class="proj-caption">Old tool, diffs - comparing two versions</figcaption>
 </figure>
-</div><div class="col"><h3>The problems in the review process</h3>
-<div class="dc-rows"><p class="dc-row">Many review rounds per submission</p><p class="dc-row">No shared history</p><p class="dc-row">No visibility into what changed between submissions</p><p class="dc-row">No consistent handoff between the reviewers</p><p class="dc-row">Manual reviews with no shared structure</p><p class="dc-row">No overview of status or reviewers</p></div>
 </div></div>
+<h3>The app submission process</h3>
 <figure class="proj-img">
-  <img src="../images/img-08e3262d75824d46a8f4cfa191342e17.jpg" alt="App submission process - an app is reviewed in Google Docs, Sheets and Slides, then approved or declined with comments for the developer" loading="lazy">
+  <img src="../images/img-08e3262d75824d46a8f4cfa191342e17.jpg" alt="App submission process - an app is reviewed in Google Docs, Sheets and Slides, then approved or declined with comments for the developer" width="2400" height="915" loading="lazy">
   <figcaption class="proj-caption">App submission process - an app is reviewed in Google Docs, Sheets and Slides, then approved or declined with comments for the developer</figcaption>
 </figure>
 <h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">Watching how reviewers work</span></h2>
-<div class="col-layout col-2 proj-dc proj-dc-even"><div class="col"><h3>Research process</h3>
-<div class="dc-rows"><p class="dc-row"><strong>Walkthroughs.</strong> Went through the old tool with Account Managers.</p><p class="dc-row"><strong>Shadowing.</strong> Watched them run real reviews.</p><p class="dc-row"><strong>Audit.</strong> Went through the Docs and Sheets they used instead.</p><p class="dc-row"><strong>Analytics.</strong> Time to publish and resubmissions.</p></div>
+<div class="col-layout col-2 proj-dc"><div class="col"><h3>Research process</h3>
+<ul>
+  <li><strong>Walkthroughs.</strong> Went through the old tool with Account Managers.</li>
+  <li><strong>Shadowing.</strong> Watched them run real reviews.</li>
+  <li><strong>Audit.</strong> Went through the Docs and Sheets they used instead.</li>
+  <li><strong>Analytics.</strong> Time to publish and resubmissions.</li>
+</ul>
 </div><div class="col"><h3>Pain points</h3>
-<div class="dc-rows"><p class="dc-row">A confusing UI, not matching <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix is a website builder and development platform used by millions of businesses and creators worldwide." aria-label="Wix" aria-describedby="term-tip-2" aria-expanded="false">Wix<span class="ctx-tip-pop" id="term-tip-2" role="tooltip" hidden>Wix is a website builder and development platform used by millions of businesses and creators worldwide.</span></span> design system</p><p class="dc-row">A broken workflow. Every account manager wrote in their own way.</p><p class="dc-row">No shared history. Hand-offs between account managers were hard.</p><p class="dc-row">Rechecking apps after the 2nd submission took a lot of time.</p></div>
+<ul>
+  <li>A confusing UI, not matching Wix design system</li>
+  <li>A broken workflow. Every account manager wrote in their own way.</li>
+  <li>No shared history. Hand-offs between account managers were hard.</li>
+  <li>Rechecking apps after the 2nd submission took a lot of time.</li>
+</ul>
 </div></div>
-<h3>Design principles</h3>
-<p>We decided on three rules.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">Design principles</span></h3>
 <div class="proj-rules" data-cols="3"><div class="pr-card"><span class="pr-num">01</span><p class="pr-title">Make every step traceable</p><p class="pr-text">Every comment is logged, and the app's activity is tracked from draft to publish for easier tracking and handoff.</p><span class="pr-tag">Accountability</span></div><div class="pr-card"><span class="pr-num">02</span><p class="pr-title">Highlight app changes</p><p class="pr-text">A before and after view lets reviewers focus on changes and not review the app all over again.</p><span class="pr-tag">Velocity</span></div><div class="pr-card"><span class="pr-num">03</span><p class="pr-title">Still keep the account manager in control</p><p class="pr-text">Blockers disable publishing, and publishing or declining an app is deliberate - this was a request from the account managers.</p><span class="pr-tag">Control</span></div></div>
 <h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">Divided the tool to four product areas</span></h2>
-<div class="proj-areas"><div class="pa-card"><p class="pa-title">App directory and queue</p><p class="pa-text">Browse, filter and assign every app across all review stages.</p><p class="pa-fix">Fixing weak information architecture</p></div><div class="pa-card"><p class="pa-title">App page</p><p class="pa-text">One app's log history, team and statuses in a single view.</p><p class="pa-fix">Simplifying the general workflow.</p></div><div class="pa-card"><p class="pa-title">Review workspace (NEW)</p><p class="pa-text">Built from scratch to replace the Google Doc manual reviews, with comments the old tool never had.</p><p class="pa-fix">This way reviews will be consistent.</p></div><div class="pa-card"><p class="pa-title">Review team management</p><p class="pa-text">Role-based access: the manager assigns apps and oversees reviews, Account Managers review, viewers see the details and the report.</p><p class="pa-fix">Improving handoff between reviewers</p></div></div>
+<div class="proj-areas"><div class="pa-card"><p class="pa-title">App directory and queue</p><p class="pa-text">Browse, filter and assign every app across all review stages.</p><p class="pa-fix">Fixing weak information architecture</p></div><div class="pa-card"><p class="pa-title">App page</p><p class="pa-text">One app's log history, team and statuses in a single view.</p><p class="pa-fix">Simplifying the general workflow.</p></div><div class="pa-card"><p class="pa-title">Review workspace (NEW)</p><p class="pa-text">Built from scratch to replace the Google Doc manual reviews.</p><p class="pa-fix">This way reviews will be consistent.</p></div><div class="pa-card"><p class="pa-title">Review team management</p><p class="pa-text">Role-based access: the manager assigns apps and oversees reviews.</p><p class="pa-fix">Improving handoff between reviewers</p></div></div>
 <h3>Apps directory and review queue</h3>
 <p>The full marketplace directory, across all stages. Click any image to see it bigger.</p>
 <div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-3b050a27424045049837f37c0dbcbb0b.jpg" alt="Apps dashboard - every app with status, last change, market status, app ID and reviewer" loading="lazy">
+  <img src="../images/img-3b050a27424045049837f37c0dbcbb0b.jpg" alt="Apps dashboard - every app with status, last change, market status, app ID and reviewer" width="2560" height="1960" loading="lazy">
   <figcaption class="proj-caption">Apps dashboard - every app with status, last change, market status, app ID and reviewer</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-bbcd50dd77864ad2be7e03d4f1a45204.jpg" alt="Filters - narrow the queue by status and market listing (more were added later)" loading="lazy">
+  <img src="../images/img-bbcd50dd77864ad2be7e03d4f1a45204.jpg" alt="Filters - narrow the queue by status and market listing (more were added later)" width="2560" height="1960" loading="lazy">
   <figcaption class="proj-caption">Filters - narrow the queue by status and market listing (more were added later)</figcaption>
 </figure>
 </div></div>
 <h3>App page</h3>
 <p>Submission history, team notes, and current status</p>
 <div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-6414b62696c949a69686d280fef78e32.jpg" alt="Activity log - every status change, reviewer and internal note, in order" loading="lazy">
+  <img src="../images/img-6414b62696c949a69686d280fef78e32.jpg" alt="Activity log - every status change, reviewer and internal note, in order" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Activity log - every status change, reviewer and internal note, in order</figcaption>
 </figure>
 <figure class="proj-img">
-  <img src="../images/img-39b35a9ccf7a804b8217cb08bc0b6874.jpg" alt="Statuses - each status with its actions and badge" loading="lazy">
+  <img src="../images/img-39b35a9ccf7a804b8217cb08bc0b6874.jpg" alt="Statuses - each status with its actions and badge" width="1062" height="1747" loading="lazy">
   <figcaption class="proj-caption">Statuses - each status with its actions and badge</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a803ca35ec7a3df5b0825.jpg" alt="Team view - who builds the app, so a handoff does not start from zero" loading="lazy">
+  <img src="../images/img-38435a9ccf7a803ca35ec7a3df5b0825.jpg" alt="Team view - who builds the app, so a handoff does not start from zero" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Team view - who builds the app, so a handoff does not start from zero</figcaption>
 </figure>
 </div></div>
 <h3>Review workflow</h3>
 <p>Commenting, flagging issues, and submitting the review in one place</p>
 <div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-3a335a9ccf7a80439b98d3025148c52b.jpg" alt="Review report - comments grouped by path, with issues flagged by type and location" loading="lazy">
+  <img src="../images/img-3a335a9ccf7a80439b98d3025148c52b.jpg" alt="Review report - comments grouped by path, with issues flagged by type and location" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">Review report - comments grouped by path, with issues flagged by type and location</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-3a335a9ccf7a809bbb3fc6600510972e.jpg" alt="Previous activity - changes and comments from the app&#39;s last review, in context" loading="lazy">
+  <img src="../images/img-3a335a9ccf7a809bbb3fc6600510972e.jpg" alt="Previous activity - changes and comments from the app&#39;s last review, in context" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Previous activity - changes and comments from the app's last review, in context</figcaption>
 </figure>
 </div></div>
 <div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a8086a5fcf9625e03c729.jpg" alt="New comment - pick the path, describe the issue, and mark it as a blocker to disable publishing" loading="lazy">
+  <img src="../images/img-38435a9ccf7a8086a5fcf9625e03c729.jpg" alt="New comment - pick the path, describe the issue, and mark it as a blocker to disable publishing" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">New comment - pick the path, describe the issue, and mark it as a blocker to disable publishing</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-39b35a9ccf7a80c8ac0ccd2a5f566729.jpg" alt="Comment types - one fixed vocabulary for every reviewer" loading="lazy">
+  <img src="../images/img-39b35a9ccf7a80c8ac0ccd2a5f566729.jpg" alt="Comment types - one fixed vocabulary for every reviewer" width="2453" height="1531" loading="lazy">
   <figcaption class="proj-caption">Comment types - one fixed vocabulary for every reviewer</figcaption>
 </figure>
 </div></div>
 <h3>Publish flow</h3>
 <p>The last step before publishing to the marketplace</p>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-3a335a9ccf7a800395b1eafb4c5fb66d.jpg" alt="Publish action - opened from the app&#39;s more actions menu" loading="lazy">
+  <img src="../images/img-3a335a9ccf7a800395b1eafb4c5fb66d.jpg" alt="Publish action - opened from the app&#39;s more actions menu" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">Publish action - opened from the app's more actions menu</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a80eeb2a8f65463952fd5.jpg" alt="First publish - the revenue share agreement shows before confirming" loading="lazy">
+  <img src="../images/img-38435a9ccf7a80eeb2a8f65463952fd5.jpg" alt="First publish - the revenue share agreement shows before confirming" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">First publish - the revenue share agreement shows before confirming</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a80738a68efc0d5282683.jpg" alt="Report attached - the review report travels with the publish action" loading="lazy">
+  <img src="../images/img-38435a9ccf7a80738a68efc0d5282683.jpg" alt="Report attached - the review report travels with the publish action" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">Report attached - the review report travels with the publish action</figcaption>
 </figure>
 </div></div>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a80ea9288f772303c0370.jpg" alt="Internal note - added before publishing" loading="lazy">
+  <img src="../images/img-38435a9ccf7a80ea9288f772303c0370.jpg" alt="Internal note - added before publishing" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">Internal note - added before publishing</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a802ba183ca8517f87af7.jpg" alt="Published - the app is live and marked as “listed”" loading="lazy">
+  <img src="../images/img-38435a9ccf7a802ba183ca8517f87af7.jpg" alt="Published - the app is live and marked as “listed”" width="1280" height="800" loading="lazy">
   <figcaption class="proj-caption">Published - the app is live and marked as “listed”</figcaption>
 </figure>
 </div><div class="col"></div></div>
 <h3>Team management and roles</h3>
 <p>Role-based access for the review team</p>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-77849552a9324b4580d314b3bfc6e966.jpg" alt="Team - all users, their roles and emails, with add and remove" loading="lazy">
+  <img src="../images/img-77849552a9324b4580d314b3bfc6e966.jpg" alt="Team - all users, their roles and emails, with add and remove" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Team - all users, their roles and emails, with add and remove</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-12c77f84c928436397cc7844a5773dc9.jpg" alt="Roles - four types (Admin, Account Manager, Integration Manager, Viewer) set what each member can do" loading="lazy">
+  <img src="../images/img-12c77f84c928436397cc7844a5773dc9.jpg" alt="Roles - four types (Admin, Account Manager, Integration Manager, Viewer) set what each member can do" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Roles - four types (Admin, Account Manager, Integration Manager, Viewer) set what each member can do</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-38435a9ccf7a806c83b8c68f5295bd4d.jpg" alt="Viewer role - can preview the report but not change it" loading="lazy">
+  <img src="../images/img-38435a9ccf7a806c83b8c68f5295bd4d.jpg" alt="Viewer role - can preview the report but not change it" width="2560" height="1600" loading="lazy">
   <figcaption class="proj-caption">Viewer role - can preview the report but not change it</figcaption>
 </figure>
 </div></div>
 <h2 id="sec-delivery-and-challenges" class="proj-h2"><span class="proj-h2-label">Delivery &amp; challenges</span><span class="proj-h2-title">Working with the team</span></h2>
 <div class="col-layout col-2 proj-dc"><div class="col"><h3>Process</h3>
-<div class="dc-rows"><p class="dc-row"><strong>My partners.</strong> Account Managers team and lead, a PM, content writer and developers.</p><p class="dc-row"><strong>Weekly syncs</strong> with Account Management to align on scope and surface edge cases early.</p><p class="dc-row"><strong>Working in parallel.</strong> Development started working alongside product work, so we also synced with them regularly.</p><p class="dc-row"><strong>A bug hunt</strong> with the Account Managers before launch.</p></div>
+<ul>
+  <li><strong>My partners.</strong> Account Managers team and lead, a PM, content writer and developers.</li>
+  <li><strong>Weekly syncs</strong> with Account Management to align on scope and surface edge cases early.</li>
+  <li><strong>Working in parallel.</strong> Development started working alongside product work, so we also synced with them regularly.</li>
+  <li><strong>A bug hunt</strong> with the Account Managers before launch.</li>
+</ul>
 </div><div class="col"><h3>Challenges</h3>
-<div class="dc-rows"><p class="dc-row">The platform had to be better than the workaround reviewers already used - without making them relearn how they work.</p><p class="dc-row">Showing app changes (Diffs) in a readable way</p><p class="dc-row">Sending the review still happened in a separate Wix platform, because the two systems were not connected.</p></div>
+<ul>
+  <li>The platform had to be better than the workaround reviewers already used - without making them relearn how they work.</li>
+  <li>Showing app changes (Diffs) in a readable way</li>
+  <li>Sending the review still happened in a separate Wix platform, because the two systems were not connected.</li>
+</ul>
 </div></div>
 <h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">From a stale tool to the new platform</span></h2>
 <div class="proj-results"><div class="pr-lead"><p class="pr-headline">The team stopped working in Google Docs and moved their reviews into the platform, where anyone with permission can follow an app's full history.</p><blockquote class="pr-quote">"I like the fact that I can transfer past comments to the new report, it really saves time"</blockquote></div><div class="pr-rows"><div class="pr-row"><p class="pr-label">Shorter cycles</p><p class="pr-rtext">Reviews took fewer rounds, and each round was shorter.</p></div><div class="pr-row"><p class="pr-label">Still active</p><p class="pr-rtext">In use since the 2022 launch, and features are still being added.</p></div><div class="pr-row"><p class="pr-label">Keeps improving</p><p class="pr-rtext">The team added filters and a premium marker themselves, work that used to need a developer.</p></div><div class="pr-row"><p class="pr-label">Next steps</p><p class="pr-rtext">Send reports from the tool, and add analytics on reviewer comments.</p></div></div></div>
 
-<p class="proj-updated">Last updated 22 October 2026</p>
+<p class="proj-updated">Last updated 22 November 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -225,52 +263,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'internal-app-review-system';
 (function() {
@@ -289,11 +320,9 @@ var CURRENT_SLUG = 'internal-app-review-system';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });

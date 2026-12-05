@@ -4,11 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Design System | Avigail Bahat</title>
+  <meta name="description" content="Avigail Bahat, Senior Product Designer with 10+ years at Wix, designing developer platforms, monetization experiences and AI products.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="Design System | Avigail Bahat">
+  <meta property="og:description" content="Avigail Bahat, Senior Product Designer with 10+ years at Wix, designing developer platforms, monetization experiences and AI products.">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=084be46f07">
+  <link rel="stylesheet" href="style.css?v=f62833db26">
 </head>
 <body>
   <header id="site-header">
@@ -18,8 +24,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="index.html">Projects</a>
-      <a href="about.html">About & Contact</a>
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -33,13 +40,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="index.html" class="mob-panel-link">Projects</a>
-    <a href="about.html" class="mob-panel-link">About & Contact</a>
+    <a href="index.html" class="mob-panel-link">Work</a>
+    <a href="about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -48,7 +56,7 @@
     <div style="max-width:300px;width:100%;padding:0 24px;">
       <p style="font-size:15px;color:#555;margin-bottom:20px;text-align:center;">Enter password</p>
       <input id="ds-pw" type="password" placeholder="Password" autocomplete="current-password"
-        style="width:100%;font-size:15px;padding:10px 14px;border:0.5px solid #ebebeb;border-radius:6px;outline:none;font-family:inherit;box-sizing:border-box;margin-bottom:10px;display:block;">
+        style="width:100%;font-size:15px;padding:10px 14px;border:0.5px solid #d0d0d0;border-radius:6px;outline:none;font-family:inherit;box-sizing:border-box;margin-bottom:10px;display:block;">
       <button onclick="dsAuth()"
         style="width:100%;font-size:15px;padding:10px 14px;background:#0a0a0a;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit;">
         Enter
@@ -84,8 +92,8 @@
       <span style="font-size:14px;color:#555;display:block">Page background, text on dark</span>
     </div>
       <div class="ds-swatch">
-      <div class="ds-swatch-box" style="background:#ebebeb"></div>
-      <span class="ds-swatch-hex">#ebebeb</span>
+      <div class="ds-swatch-box" style="background:#d0d0d0"></div>
+      <span class="ds-swatch-hex">#d0d0d0</span>
       <span class="ds-swatch-name">Surface / Border</span>
       <span style="font-size:14px;color:#555;display:block">Hairline borders, surface backgrounds (--border)</span>
     </div>
@@ -134,10 +142,10 @@
     </div>
     <div class="ds-type-row">
       <span class="ds-type-num">5</span>
-      <div class="ds-type-sample" style="font-size:20px;font-weight:500;letter-spacing:-0.01em;color:#0a0a0a;line-height:1.4;font-family:Plus Jakarta Sans,sans-serif">I planned and rebuilt a stale internal review tool.</div>
+      <div class="ds-type-sample" style="font-size:16px;color:#555;line-height:1.7">I planned and rebuilt a stale internal review tool.</div>
       <div class="ds-type-meta">
-        <span class="ds-type-spec">20px (18px in 3 columns) / 500 / −0.01em / Plus Jakarta Sans<span class="ds-type-color"><span class="ds-type-dot" style="background:#0a0a0a"></span>#0a0a0a</span></span>
-        <span class="ds-type-where">TL;DR box text (.proj-tldr p)</span>
+        <span class="ds-type-spec">16px / 400 / Roboto / lh 1.7 / #555, on grey #f5f5f5 cards, title 16px / 600 / Plus Jakarta Sans<span class="ds-type-color"><span class="ds-type-dot" style="background:#555"></span>#555</span></span>
+        <span class="ds-type-where">TL;DR cards (.proj-tldr p)</span>
       </div>
     </div>
     <div class="ds-type-row">
@@ -243,15 +251,31 @@
             <span class="ds-comp-label">Work item row</span>
             <div class="ds-comp-demo" style="padding:0 24px;">
               <div class="row-wrap open" style="max-height:none;">
-                <div class="row" data-cat="developer" style="border-top:0.5px solid #ebebeb;">
+                <div class="row" data-cat="developer" style="border-top:0.5px solid #d0d0d0;">
                   <span class="num">01</span>
                   <div class="rmain">
                     <span class="row-title">AI Credits Wallet</span>
                     <span class="rsub">End-to-end billing transparency for AI usage across the platform</span>
                   </div>
                   <span class="cat-tag">developer</span>
-                  <span class="row-year">2026</span>
-                  <span class="row-arr">View ↗</span>
+                  <span class="row-arr"><span class="link-label">View</span> →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-comp-block">
+            <span class="ds-comp-label">Featured row (homepage)</span>
+            <div class="ds-comp-demo" style="padding:0 24px;">
+              <div class="row-wrap open row-feat">
+                <div class="row row-feat" data-cat="monetisation" style="border-top:0.5px solid #d0d0d0;">
+                  <span class="num">01</span>
+                  <div class="rmain">
+                    <span class="row-title">AI Credits Wallet</span>
+                    <span class="rsub">One shared credits wallet for free and premium users, across Wix and Wixel.</span>
+                  </div>
+                  <span class="cat-tags"><span class="cat-tag">Monetization</span></span>
+                  <span class="row-arr"><span class="link-label">View</span> →</span>
                 </div>
               </div>
             </div>
@@ -262,7 +286,7 @@
             <div class="ds-comp-demo" style="display:flex;gap:16px;align-items:center;">
               <button class="filter-btn active">All projects</button>
               <button class="filter-btn">Developer tools</button>
-              <button class="filter-btn">Monetisation</button>
+              <button class="filter-btn">Monetization</button>
             </div>
           </div>
 
@@ -281,8 +305,8 @@
           <div class="ds-comp-block">
             <span class="ds-comp-label">Project nav buttons (prev / next)</span>
             <div class="ds-comp-demo" style="display:flex;gap:48px;align-items:center;">
-              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> AI Credits Wallet</span></a>
-              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name">App Reviews <i class="ti ti-arrow-right"></i></span></a>
+              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> <span class="link-label">AI Credits Wallet</span></span></a>
+              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name"><span class="link-label">App Reviews</span> <i class="ti ti-arrow-right"></i></span></a>
             </div>
           </div>
 
@@ -348,16 +372,16 @@
               <div style="max-width:300px;padding:20px 24px 24px;background:#fff;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;color:#0a0a0a;">Avigail Bahat</span>
-                  <button style="width:30px;height:30px;border-radius:8px;border:0.5px solid #ebebeb;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;background:none;cursor:pointer;">✕</button>
+                  <button style="width:30px;height:30px;border-radius:8px;border:0.5px solid #d0d0d0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;background:none;cursor:pointer;">✕</button>
                 </div>
                 <div>
-                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#0a0a0a;border-bottom:0.5px solid #ebebeb;">Home ↗</span>
-                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #ebebeb;">Work</span>
-                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #ebebeb;">About</span>
-                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #ebebeb;">Contact</span>
+                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#0a0a0a;border-bottom:0.5px solid #d0d0d0;">Home ↗</span>
+                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #d0d0d0;">Work</span>
+                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #d0d0d0;">About</span>
+                  <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;border-bottom:0.5px solid #d0d0d0;">Contact</span>
                   <span style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;padding:10px 0;color:#aaa;">Design system</span>
                 </div>
-                <div style="margin-top:16px;padding-top:16px;border-top:0.5px solid #ebebeb;">
+                <div style="margin-top:16px;padding-top:16px;border-top:0.5px solid #d0d0d0;">
                   <div style="display:flex;justify-content:space-between;font-size:14px;color:#555;padding:7px 0;">avigailba@gmail.com <span>↗</span></div>
                   <div style="display:flex;justify-content:space-between;font-size:14px;color:#555;padding:7px 0;">LinkedIn <span>↗</span></div>
                 </div>
@@ -368,7 +392,7 @@
           <div class="ds-comp-block">
             <span class="ds-comp-label">Work row (mobile)</span>
             <div class="ds-comp-demo" style="padding:0 16px;">
-              <div style="display:flex;align-items:center;gap:10px;padding:14px 0;border-top:0.5px solid #ebebeb;border-bottom:0.5px solid #ebebeb;">
+              <div style="display:flex;align-items:center;gap:10px;padding:14px 0;border-top:0.5px solid #d0d0d0;border-bottom:0.5px solid #d0d0d0;">
                 <span style="font-size:12px;font-weight:500;color:#555;min-width:22px;flex-shrink:0;">01</span>
                 <div style="flex:1;min-width:0;">
                   <span style="display:block;font-size:16px;font-weight:400;color:#0a0a0a;line-height:1.3;">AI Credits Wallet</span>
@@ -392,7 +416,7 @@
             <div class="ds-comp-demo" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
               <div>
                 <span style="display:block;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Closed</span>
-                <button style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#0a0a0a;padding:7px 13px;border:0.5px solid #ebebeb;border-radius:999px;background:none;cursor:pointer;font-family:inherit;">All projects <span style="font-size:10px;color:#555;">▾</span></button>
+                <button style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#0a0a0a;padding:7px 13px;border:0.5px solid #d0d0d0;border-radius:999px;background:none;cursor:pointer;font-family:inherit;">All projects <span style="font-size:10px;color:#555;">▾</span></button>
               </div>
               <div>
                 <span style="display:block;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Open</span>
@@ -421,7 +445,7 @@
   --ac: #0a0a0a;
 
   /* Borders */
-  --border: #ebebeb;
+  --border: #d0d0d0;
 
   /* Spacing */
   --sp-1: 4px;
@@ -439,8 +463,16 @@
         <span class="ds-section-title">Changelog</span>
         <div class="ds-changelog">
           <div class="ds-cl-row">
+      <span class="ds-cl-date">31 Oct 2026</span>
+      <span class="ds-cl-text">Homepage About me snippet below the project list: title, facts and links from the Notion Homepage page, summary from the first About paragraph. Bordered box with three fact blocks; stacks below 960px with no dividers. About, View and previous/next project links stay blue and underline only their text on hover</span>
+    </div>
+    <div class="ds-cl-row">
+      <span class="ds-cl-date">31 Oct 2026</span>
+      <span class="ds-cl-text">Homepage: separate featured cards removed; featured projects are the first, bigger rows of the list (.row-feat, Jakarta clamp(24-32px)/700, subtitle always visible). Years and feature stars removed from all rows. Row titles Plus Jakarta Sans 500. Regular rows get random hover colour pairs. Intro Jakarta 500 clamp(28-44px). Footer links and tagline white</span>
+    </div>
+    <div class="ds-cl-row">
       <span class="ds-cl-date">12 Oct 2026</span>
-      <span class="ds-cl-text">TL;DR box added to project pages: 0.5px #ebebeb border, 8px radius, 40px padding, label 14px uppercase #555, one column per sentence (up to three) in Plus Jakarta Sans 500, stacked on mobile</span>
+      <span class="ds-cl-text">TL;DR box added to project pages: 0.5px #d0d0d0 border, 8px radius, 40px padding, label 14px uppercase #555, one column per sentence (up to three) in Plus Jakarta Sans 500, stacked on mobile</span>
     </div>
     <div class="ds-cl-row">
       <span class="ds-cl-date">12 Oct 2026</span>
@@ -557,7 +589,7 @@
         </div>
       </div>
 
-      <p class="ds-updated">Last built: 26 October 2026</p>
+      <p class="ds-updated">Last built: 5 December 2026</p>
     </div>
   </main>
   <script>
@@ -587,38 +619,31 @@
   })();
   </script>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="script.js?v=b915519a91"></script>
+  <script src="script.js?v=6cc07053bc"></script>
 
 </body>
 </html>

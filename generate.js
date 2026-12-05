@@ -1162,6 +1162,8 @@ var CURRENT_SLUG = '${proj.slug}';
           <span class="pm">${year}</span>
           <span class="psep">·</span>
           ${catHtml}
+          <span class="psep">·</span>
+          <span class="pm">${proj.role || 'Sole designer'}</span>
         </div>
         <div class="proj-title-row">
           ${prevProj ? `<button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='${prevProj.slug}.html'">←</button>` : ''}

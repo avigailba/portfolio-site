@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>API Keys Page | Avigail Bahat</title>
+  <meta name="description" content="API key management that became the primary credential surface for developers building on Wix">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="API Keys Page | Avigail Bahat">
+  <meta property="og:description" content="API key management that became the primary credential surface for developers building on Wix">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-3b135a9ccf7a80e19e89ebf7fe30519b.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,15 +58,17 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="submit-publish-widget.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> Submit & Publish Widget</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="app-coupons.html" aria-label="Next project"><span class="proj-nav-name">Coupons Page <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="submit-publish-widget.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">Submit & Publish Widget</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="app-coupons.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">Coupons Page</span> →</span></a>
       </div>
-      <nav class="toc" aria-label="Contents" inert><span class="toc-title">API Keys Page</span><ol><li><a href="#sec-the-core-constraint"><span class="pa-num">01</span><span class="pa-label">The core constraint</span></a></li><li><a href="#sec-impact"><span class="pa-num">02</span><span class="pa-label">Impact</span></a></li><li><a href="#sec-screens"><span class="pa-num">03</span><span class="pa-label">Screens</span></a></li><li><a href="#sec-bottom-line"><span class="pa-num">04</span><span class="pa-label">Bottom line</span></a></li></ol></nav>
+      <nav class="toc" aria-label="Contents" inert><span class="toc-title">API Keys Page</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-delivery"><span class="pa-num">05</span><span class="pa-label">Delivery</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">06</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">2022</span>
           <span class="psep">·</span>
           <span class="pm">Developer tools</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
           <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='submit-publish-widget.html'">←</button>
@@ -71,64 +82,85 @@
           <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='app-coupons.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
+      <div class="proj-content" data-project="api-keys-page">
         <figure class="proj-img proj-hero">
-  <img src="../images/img-3b135a9ccf7a80e19e89ebf7fe30519b.jpg" alt="" loading="lazy">
+  <img src="../images/img-3b135a9ccf7a80e19e89ebf7fe30519b.jpg" alt="" width="3174" height="1008" loading="lazy">
 </figure>
-<p>API Keys are a critical part of <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix is a website builder and development platform used by millions of businesses and creators worldwide." aria-label="Wix" aria-describedby="term-tip-1" aria-expanded="false">Wix<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix is a website builder and development platform used by millions of businesses and creators worldwide.</span></span>’s platform strategy - enabling developers and third-party integrations to securely authenticate against Wix’s APIs. I designed the end-to-end UX for the API Keys management page, covering key generation, granular permission configuration, account verification, and ongoing key management. The core security constraint shaped the entire design: each key is visible only once at generation and can never be retrieved again.</p>
-<p>To handle the one-time visibility challenge, I designed a secure reveal flow that surfaces the key immediately after generation with clear copy prompts and confirmation messaging, so users understand they must save it before leaving. Beyond generation, the design included a full keys management table for viewing, editing, and revoking keys, with a granular permissions UI letting users define exactly what each key could access - giving teams precise security control over their Wix integrations.</p>
-<h2 id="sec-the-core-constraint">The core constraint</h2>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>API keys let developers and third-party integrations authenticate against Wix APIs, but a key can be shown only once and can never be retrieved again.</p><p><span class="proj-tldr-col-label">Process</span>I designed the end-to-end flow around that constraint: generation, granular permissions, account verification and key management.</p><p><span class="proj-tldr-col-label">The result</span>The page became the main place where developers building on Wix manage their credentials.</p></div></div>
+<h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">A key you can only see once</span></h2>
+<p>API keys are a critical part of the Wix platform strategy: they let developers and third-party integrations authenticate securely against Wix APIs. The first users were agencies, teams that manage many sites and want keys with some permissions and not others. One security constraint shaped the whole design: each key is visible only once, when it is generated, and can never be retrieved again.</p>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-c36b28b91384462c878dd0d7a0031c03.jpg" alt="One-time key reveal - the token is visible only at this moment and must be copied before closing" width="2568" height="1600" loading="lazy">
+  <figcaption class="proj-caption"><strong>One-time key reveal</strong> - the token is visible only at this moment and must be copied before closing</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">One moment to get it right</span></h2>
+<p>A key you can never retrieve is a security property, not a bug. It means the reveal screen has to do all the work. That screen went through more iterations than anything else in the project.</p>
 <ul>
-  <li>One-time key visibility — a key can never be retrieved after generation — shaped the entire reveal flow</li>
+  <li><strong>Urgency.</strong> Convey it without alarming.</li>
+  <li><strong>Action.</strong> Prompt the copy without being annoying.</li>
+  <li><strong>Clarity.</strong> Make the stakes clear before the user closes.</li>
 </ul>
-<h3>Designing it</h3>
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Early wireframes</span></h3>
+<p>I started from what a key is made of, a name and a set of permissions, and from what people need to do with a key once it exists.</p>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-d36e9946b1ab41709e9da0171236bbcd.jpg" alt="Wireframe, add a key - a name, a description and permissions by category" width="1700" height="957" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wireframe, add a key</strong> - a name, a description and permissions by category</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-afa0cd28c5fc48558e37306e25ab4744.jpg" alt="Wireframe, keys table - each key with its permissions and actions" width="1700" height="956" loading="lazy">
+  <figcaption class="proj-caption"><strong>Wireframe, keys table</strong> - each key with its permissions and actions</figcaption>
+</figure>
+</div></div>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-0274b94ba0634fb5a9bad0bbffbfe842.jpg" alt="Permissions - choosing what data the key can access" width="1284" height="899" loading="lazy">
+  <figcaption class="proj-caption"><strong>Permissions</strong> - choosing what data the key can access</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">Generate, verify, manage</span></h2>
+<p>I designed the end-to-end UX of the API Keys page, from the first key to ongoing management.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">Design decisions</span></h3>
 <ul>
-  <li>Designed the secure reveal screen, granular permission selection, and account verification step</li>
-  <li>Designed the key management table: view, edit, revoke, and update permissions for existing keys</li>
+  <li><strong>Secure reveal.</strong> The key shows right after generation, with clear copy prompts and a confirmation message.</li>
+  <li><strong>Granular permissions.</strong> Users define exactly what each key can access.</li>
+  <li><strong>Account verification.</strong> A code sent by email confirms identity before a key is generated.</li>
+  <li><strong>Management table.</strong> View, edit and revoke keys, and update their permissions.</li>
 </ul>
-<h2 id="sec-impact">Impact</h2>
-<ul>
-  <li>The API Keys page became the primary credential management surface for developers building on the Wix platform. It removed the need to manage keys outside of Wix and gave enterprise and agency developers a reliable, in-product way to authenticate integrations.</li>
-</ul>
-<h2 id="sec-screens">Screens</h2>
-<h3>Generation flow</h3>
-<figure class="proj-img">
-  <img src="../images/img-587ec52537f640108497a50519ec8e8f.jpg" alt="Empty state shown to first-time users before any API keys have been generated" loading="lazy">
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Generation flow</span></h3>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-587ec52537f640108497a50519ec8e8f.jpg" alt="Empty state shown to first-time users before any API keys have been generated" width="2568" height="1600" loading="lazy">
   <figcaption class="proj-caption">Empty state shown to first-time users before any API keys have been generated</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-0274b94ba0634fb5a9bad0bbffbfe842.jpg" alt="Permissions selection step during key generation — choosing what data the key can access" loading="lazy">
-  <figcaption class="proj-caption">Permissions selection step during key generation — choosing what data the key can access</figcaption>
-</figure>
-<figure class="proj-img">
-  <img src="../images/img-0e86c4a649cf496d981bdb248108c076.jpg" alt="Expanding a permission category to configure granular sub-permissions for the key" loading="lazy">
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-0e86c4a649cf496d981bdb248108c076.jpg" alt="Expanding a permission category to configure granular sub-permissions for the key" width="2568" height="2642" loading="lazy">
   <figcaption class="proj-caption">Expanding a permission category to configure granular sub-permissions for the key</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-ae36ec13c1df4a4ca07641ca1a5b4474.jpg" alt="Account verification prompt — a 6-digit code is sent to the user’s email before the key can be generated" loading="lazy">
-  <figcaption class="proj-caption">Account verification prompt — a 6-digit code is sent to the user’s email before the key can be generated</figcaption>
+</div></div>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-ae36ec13c1df4a4ca07641ca1a5b4474.jpg" alt="Account verification prompt - a 6-digit code is sent to the user’s email before the key can be generated" width="2568" height="1600" loading="lazy">
+  <figcaption class="proj-caption">Account verification prompt - a 6-digit code is sent to the user’s email before the key can be generated</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-90d05b031530441fb5a8eb4c8bdf9c4d.jpg" alt="Code entry step — user enters the emailed verification code to confirm their identity" loading="lazy">
-  <figcaption class="proj-caption">Code entry step — user enters the emailed verification code to confirm their identity</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-90d05b031530441fb5a8eb4c8bdf9c4d.jpg" alt="Code entry step - user enters the emailed verification code to confirm their identity" width="2568" height="1600" loading="lazy">
+  <figcaption class="proj-caption">Code entry step - user enters the emailed verification code to confirm their identity</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-c36b28b91384462c878dd0d7a0031c03.jpg" alt="One-time key reveal — the token is only visible at this moment and must be copied before closing" loading="lazy">
-  <figcaption class="proj-caption">One-time key reveal — the token is only visible at this moment and must be copied before closing</figcaption>
-</figure>
-<h3>Management</h3>
-<figure class="proj-img">
-  <img src="../images/img-e93554eda2e14d029c9c01b32988dc08.jpg" alt="Keys management table showing a generated key with its token, permissions breakdown, and the Account ID panel" loading="lazy">
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Management</span></h3>
+<div class="col-layout col-2"><div class="col"><figure class="proj-img">
+  <img src="../images/img-e93554eda2e14d029c9c01b32988dc08.jpg" alt="Keys management table showing a generated key with its token, permissions breakdown, and the Account ID panel" width="2568" height="1600" loading="lazy">
   <figcaption class="proj-caption">Keys management table showing a generated key with its token, permissions breakdown, and the Account ID panel</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-3ba60d36e8ba467887248b2f3ad3d0ad.jpg" alt="Expanded permissions view for an existing key, showing the assigned basic and account-level permissions" loading="lazy">
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-3ba60d36e8ba467887248b2f3ad3d0ad.jpg" alt="Expanded permissions view for an existing key, showing the assigned basic and account-level permissions" width="2568" height="1600" loading="lazy">
   <figcaption class="proj-caption">Expanded permissions view for an existing key, showing the assigned basic and account-level permissions</figcaption>
 </figure>
-<h2 id="sec-bottom-line">Bottom line</h2>
-<p>A key you can never retrieve is a security property, not a bug, but it means everything has to work in a single moment. The reveal screen had to convey urgency without alarming, prompt the right action without being annoying, and give users enough clarity that they understood the stakes before closing. That screen went through more iterations than anything else in the project.</p>
+</div></div>
+<h2 id="sec-delivery" class="proj-h2"><span class="proj-h2-label">Delivery</span><span class="proj-h2-title">Open questions first</span></h2>
+<p>Before designing, I worked through the open questions with the team: who the first users are (agencies), whether two keys can share a name (no), and why not one key for everything (an admin option exists, but many users want some permissions and not others).</p>
+<h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">The main place to manage credentials</span></h2>
+<p>The API Keys page became the primary credential management surface for developers building on the Wix platform. It removed the need to manage keys outside of Wix, and gave enterprise and agency developers a reliable, in-product way to authenticate integrations.</p>
 
-<p class="proj-updated">Last updated 15 August 2026</p>
+<p class="proj-updated">Last updated 12 November 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -154,52 +186,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'api-keys-page';
 (function() {
@@ -218,11 +243,9 @@ var CURRENT_SLUG = 'api-keys-page';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });

@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Collections Manager | Avigail Bahat</title>
+  <title>App Collections Manager | Avigail Bahat</title>
+  <meta name="description" content="Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="App Collections Manager | Avigail Bahat">
+  <meta property="og:description" content="Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-3b135a9ccf7a8031bd04e2962fd5d63b.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,19 +58,21 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="app-reviews-revamp.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> Reviews Revamp</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="payouts-page.html" aria-label="Next project"><span class="proj-nav-name">Payouts Page <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="app-reviews-revamp.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">AI Review Reporting</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="payouts-page.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">Payouts Page</span> →</span></a>
       </div>
-      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Collections Manager</span><ol><li><a href="#sec-before"><span class="pa-num">01</span><span class="pa-label">Before</span></a></li><li><a href="#sec-process"><span class="pa-num">02</span><span class="pa-label">Process</span></a></li><li><a href="#sec-impact"><span class="pa-num">03</span><span class="pa-label">Impact</span></a></li><li><a href="#sec-screens"><span class="pa-num">04</span><span class="pa-label">Screens</span></a></li><li><a href="#sec-bottom-line"><span class="pa-num">05</span><span class="pa-label">Bottom line</span></a></li></ol></nav>
+      <nav class="toc" aria-label="Contents" inert><span class="toc-title">App Collections Manager</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-delivery"><span class="pa-num">05</span><span class="pa-label">Delivery</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">06</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">2024</span>
           <span class="psep">·</span>
           <span class="pm">Internal tools</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
           <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='app-reviews-revamp.html'">←</button>
-          <h1 class="proj-title-m">Collections Manager</h1>
+          <h1 class="proj-title-m">App Collections Manager</h1>
           <button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='payouts-page.html'">→</button>
         </div>
         <p class="proj-subtitle-m">Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes</p>
@@ -71,101 +82,113 @@
           <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='payouts-page.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
+      <div class="proj-content" data-project="app-collections-internal-manager">
         <figure class="proj-img proj-hero">
-  <img src="../images/img-3b135a9ccf7a8031bd04e2962fd5d63b.jpg" alt="" loading="lazy">
+  <img src="../images/img-3b135a9ccf7a8031bd04e2962fd5d63b.jpg" alt="" width="3174" height="1398" loading="lazy">
 </figure>
-<p>App collections power the discovery experience inside <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix is a website builder and development platform used by millions of businesses and creators worldwide." aria-label="Wix" aria-describedby="term-tip-1" aria-expanded="false">Wix<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix is a website builder and development platform used by millions of businesses and creators worldwide.</span></span> Verticals - curated groups of apps that vertical teams embed in their products. The existing tooling was limited, forcing all collection operations through the <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics." aria-label="Wix App Market" aria-describedby="term-tip-2" aria-expanded="false">Wix App Market<span class="ctx-tip-pop" id="term-tip-2" role="tooltip" hidden>Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics.</span></span> team. </p>
-<p>I redesigned the end-to-end information architecture for an internal collections manager: a list page with search, filter, and reorder; a guided creation flow; and a detail view with tabs for apps, metadata, and contributors. The redesign introduced self-service for vertical teams and role-based access, removing a persistent operational bottleneck.</p>
-<h2 id="sec-before">Before</h2>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-35d35a9ccf7a80e59d48ee45bf2c8c7e.jpg" alt="Before state — the legacy collections manager with limited discoverability and a basic category editing form" loading="lazy">
-  <figcaption class="proj-caption">Before state — the legacy collections manager with limited discoverability and a basic category editing form</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-35d35a9ccf7a80cc8c5ef72de82adfe0.jpg" alt="Information architecture mapping the full system — categories, subcategories, and app lists with their creation, editing, and navigation flows" loading="lazy">
-  <figcaption class="proj-caption">Information architecture mapping the full system — categories, subcategories, and app lists with their creation, editing, and navigation flows</figcaption>
-</figure>
-</div></div>
-<h2 id="sec-process">Process</h2>
-<h3>Mapping the system</h3>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>The old tool for managing app collections was limited, and only the App Market team could use it, so every change went through them.</p><p><span class="proj-tldr-col-label">Process</span>I mapped the flow before any wireframes and designed a tool where vertical teams create and manage their own collections, manually or by component type.</p><p><span class="proj-tldr-col-label">The result</span>Vertical teams across Wix have used it since September 2022, managing their own collections without going through the App Market team.</p></div></div>
+<div class="col-layout col-2 proj-shot proj-para"><div class="col proj-fig"><div class="proj-pair"><div><figure class="proj-img">
+  <img src="../images/img-35d35a9ccf7a80e59d48ee45bf2c8c7e.jpg" alt="Old tool, market view - categories and collections in one table, with status, edit and preview" width="1436" height="782" loading="lazy">
+  <figcaption class="proj-caption"><strong>Old tool, market view</strong> - categories and collections in one table, with status, edit and preview</figcaption>
+</figure></div><div><figure class="proj-img">
+  <img src="../images/img-35d35a9ccf7a80cc8c5ef72de82adfe0.jpg" alt="Old tool, edit form - a basic form with general info, audience and marketing materials tabs" width="1436" height="805" loading="lazy">
+  <figcaption class="proj-caption"><strong>Old tool, edit form</strong> - a basic form with general info, audience and marketing materials tabs</figcaption>
+</figure></div></div></div><div class="col proj-text"><h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">Only one team could manage&nbsp;collections</span></h2>
+<div class="proj-body"><p>App collections are curated groups of apps that vertical teams embed in their products. The tool for managing them was limited, and the App Market team was its sole owner, so every change to a collection went through them.</p>
+<p>We also wanted verticals to create collections on their own, and to fill them automatically by component type, which the old tool could not do.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">What was missing</span></h3>
 <ul>
-  <li>Redesigned the information architecture: list page, creation flow, and collection detail with three tabs</li>
-  <li>Supported two generation modes (manual and automated) within a single structure</li>
+  <li><strong>Adding apps.</strong> An app could only be added one collection at a time, and a collection had to be created before any apps could be added.</li>
+  <li><strong>Roles.</strong> There were no permissions by role, so there was no way to let a vertical manage its own collection.</li>
+  <li><strong>Sync.</strong> The tool kept its own database, which caused sync problems with the App Market.</li>
 </ul>
-<h3>Designing it</h3>
+</div></div></div>
+<div class="col-layout col-2 proj-shot proj-para"><div class="col proj-fig"><div class="proj-pair"><div><figure class="proj-img">
+  <img src="../images/img-5e35ea884cbd447f9db52d09c1a2fa9e.jpg" alt="Flow chart - the areas and actions the tool needs, from the collections page to contributors" width="1532" height="898" loading="lazy">
+  <figcaption class="proj-caption"><strong>Flow chart</strong> - the areas and actions the tool needs, from the collections page to contributors</figcaption>
+</figure></div><div><figure class="proj-img">
+  <img src="../images/img-35d35a9ccf7a8057bd4bf7c01d652c1f.jpg" alt="Information architecture - how categories, subcategories and app lists connect, and how they are created and edited" width="3968" height="2816" loading="lazy">
+  <figcaption class="proj-caption"><strong>Information architecture</strong> - how categories, subcategories and app lists connect, and how they are created and edited</figcaption>
+</figure></div></div></div><div class="col proj-text"><h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">Mapping the flow first</span></h2>
+<div class="proj-body"><p>After understanding the product, I created a flow chart covering all the areas and actions we needed.</p>
+<p>The tool had to support two ways of filling a collection, by hand and by component type, without making either feel bolted on.</p>
 <ul>
-  <li>Designed the collections list with search, filter, and reorder</li>
-  <li>Built the creation flow (name → generation type → success state) and the detail page with apps, details, and contributors tabs</li>
-  <li>Added view-only mode for non-contributors</li>
+  <li><strong>One structure.</strong> Both modes share the same pages: a list, a creation flow and a collection with its own tabs.</li>
+  <li><strong>Self-service.</strong> Vertical teams manage their own collections, without going through the App Market team.</li>
 </ul>
-<h2 id="sec-impact">Impact</h2>
-<p>The tool has been in active use by vertical teams across Wix since September 2022, replacing a manual process that required App Market team intervention for every collection operation.</p>
-<h3>Structure &amp; scope</h3>
-<div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-5e35ea884cbd447f9db52d09c1a2fa9e.jpg" alt="Project scope map — all pages and flows covered: collections list, creation flow, detail view, and contributors" loading="lazy">
-  <figcaption class="proj-caption">Project scope map — all pages and flows covered: collections list, creation flow, detail view, and contributors</figcaption>
+</div></div></div>
+<div class="col-layout col-2 proj-shot proj-para"><div class="col proj-fig"><figure class="proj-img">
+  <img src="../images/img-fb77e28c4acf4d4fb6615db47cfe9ff2.jpg" alt="Collections list - every collection with its app count, how it is generated, last change and creator" width="1281" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Collections list</strong> - every collection with its app count, how it is generated, last change and creator</figcaption>
 </figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-35d35a9ccf7a8057bd4bf7c01d652c1f.jpg" alt="Information architecture mapping the full system — categories, subcategories, and app lists with their creation, editing, and navigation flows" loading="lazy">
-  <figcaption class="proj-caption">Information architecture mapping the full system — categories, subcategories, and app lists with their creation, editing, and navigation flows</figcaption>
-</figure>
-</div></div>
-<h2 id="sec-screens">Screens</h2>
-<h3>Collections list &amp; creation</h3>
-<figure class="proj-img">
-  <img src="../images/img-fb77e28c4acf4d4fb6615db47cfe9ff2.jpg" alt="Collections list — all collections with app count, generation type (manual or component), last changed date, and creator" loading="lazy">
-  <figcaption class="proj-caption">Collections list — all collections with app count, generation type (manual or component), last changed date, and creator</figcaption>
-</figure>
+</div><div class="col proj-text"><h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">Two ways to build a collection</span></h2>
+<div class="proj-body"><p>I designed the collections list, a short creation flow and a page for each collection. A collection is filled in one of two ways: manually, by choosing and ordering apps, or automatically, by component type.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">Design decisions</span></h3>
+<ul>
+  <li><strong>A clear list.</strong> Search by name, and see how each collection is generated, when it last changed and who created it.</li>
+  <li><strong>Creation in steps.</strong> Name, then generation mode, then a confirmation with a link to the collection and implementation instructions.</li>
+  <li><strong>Two ways, one page.</strong> Manual collections are filled by hand and reordered by dragging, and automatic collections are filled by component type.</li>
+  <li><strong>Separate pages.</strong> The apps list and the collection settings live on different pages, instead of everything in one.</li>
+  <li><strong>Roles.</strong> Contributors can edit a collection, and everyone else gets a view-only mode.</li>
+</ul>
+</div></div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Creating a collection</span></h3>
 <div class="col-layout col-3"><div class="col"><figure class="proj-img">
-  <img src="../images/img-9ccadf8927544468b8a642c291e58aaa.jpg" alt="Collection creation step 1 — enter a collection name and auto-generated slug before proceeding" loading="lazy">
-  <figcaption class="proj-caption">Collection creation step 1 — enter a collection name and auto-generated slug before proceeding</figcaption>
+  <img src="../images/img-9ccadf8927544468b8a642c291e58aaa.jpg" alt="Name - enter a collection name, and the slug is generated automatically" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Name</strong> - enter a collection name, and the slug is generated automatically</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-6678d9e558294b1c9d25538290d00172.jpg" alt="Collection creation step 2 — choose generation mode: manually curated or automatically by component type" loading="lazy">
-  <figcaption class="proj-caption">Collection creation step 2 — choose generation mode: manually curated or automatically by component type</figcaption>
+  <img src="../images/img-6678d9e558294b1c9d25538290d00172.jpg" alt="Generation mode - choose manual curation or automatic by component type, with a warning that this is set once" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Generation mode</strong> - choose manual curation or automatic by component type, with a warning that this is set once</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-c3183883ae04488e99489f1c751289ff.jpg" alt="Collection creation success state — confirmation modal with link to view the new collection and implementation instructions" loading="lazy">
-  <figcaption class="proj-caption">Collection creation success state — confirmation modal with link to view the new collection and implementation instructions</figcaption>
+  <img src="../images/img-c3183883ae04488e99489f1c751289ff.jpg" alt="Created - a confirmation with a link to the collection and implementation instructions" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Created</strong> - a confirmation with a link to the collection and implementation instructions</figcaption>
 </figure>
 </div></div>
-<h3>Collection detail</h3>
-<div class="col-layout col-4"><div class="col"><figure class="proj-img">
-  <img src="../images/img-dc90021a9cc74e149028002e4d772119.jpg" alt="Collection detail — apps tab empty state with tabs for Apps, Collection Details, and Contributors visible in sidebar" loading="lazy">
-  <figcaption class="proj-caption">Collection detail — apps tab empty state with tabs for Apps, Collection Details, and Contributors visible in sidebar</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-984268d9c6984dae80f4fb93ff08825c.jpg" alt="Add apps modal — search by name to find and select apps for the collection" loading="lazy">
-  <figcaption class="proj-caption">Add apps modal — search by name to find and select apps for the collection</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-b8f52c2002cb40d1a057c029b6a1613b.jpg" alt="Apps tab with apps added — numbered list with drag handles for reordering and app ID shown per entry" loading="lazy">
-  <figcaption class="proj-caption">Apps tab with apps added — numbered list with drag handles for reordering and app ID shown per entry</figcaption>
-</figure>
-</div><div class="col"><figure class="proj-img">
-  <img src="../images/img-0d0507cb189f4100a384fd29a7f5fdec.jpg" alt="Collection Details tab — edit name, slug, teaser, and description, with the collection ID available to copy for implementation" loading="lazy">
-  <figcaption class="proj-caption">Collection Details tab — edit name, slug, teaser, and description, with the collection ID available to copy for implementation</figcaption>
-</figure>
-</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">Managing a collection</span></h3>
 <div class="col-layout col-2"><div class="col"><figure class="proj-img">
-  <img src="../images/img-bcee7991d6e4409f8036cbe38aa511ca.jpg" alt="Contributors tab — manage who can edit the collection, showing name, email, and creator role" loading="lazy">
-  <figcaption class="proj-caption">Contributors tab — manage who can edit the collection, showing name, email, and creator role</figcaption>
+  <img src="../images/img-b8f52c2002cb40d1a057c029b6a1613b.jpg" alt="Apps tab - a numbered list with drag handles to reorder, and the app ID for each entry" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Apps tab</strong> - a numbered list with drag handles to reorder, and the app ID for each entry</figcaption>
 </figure>
 </div><div class="col"><figure class="proj-img">
-  <img src="../images/img-f3a6e00fc17d427d84c6b11726f9b494.jpg" alt="View-only mode — non-contributors see collection content with a banner explaining they can’t make edits" loading="lazy">
-  <figcaption class="proj-caption">View-only mode — non-contributors see collection content with a banner explaining they can’t make edits</figcaption>
+  <img src="../images/img-0d0507cb189f4100a384fd29a7f5fdec.jpg" alt="Collection details - edit the name, slug, teaser and description, and copy the collection ID" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Collection details</strong> - edit the name, slug, teaser and description, and copy the collection ID</figcaption>
 </figure>
 </div></div>
-<h3>Concept</h3>
-<figure class="proj-img">
-  <img src="../images/img-63b8fe692b98414785de46a911b05629.jpg" alt="Statistics tab concept — collection performance overview with impressions, installs, and per-app breakdowns" loading="lazy">
-  <figcaption class="proj-caption">Statistics tab concept — collection performance overview with impressions, installs, and per-app breakdowns</figcaption>
+<div class="col-layout col-4"><div class="col"><figure class="proj-img">
+  <img src="../images/img-dc90021a9cc74e149028002e4d772119.jpg" alt="Empty collection - the Apps tab, with Apps, Collection Details and Contributors in the side menu" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Empty collection</strong> - the Apps tab, with Apps, Collection Details and Contributors in the side menu</figcaption>
 </figure>
-<h2 id="sec-bottom-line">Bottom line</h2>
-<p>The internal ops team knew exactly what was broken, which made the brief unusually concrete. The tricky part was fitting two completely different generation modes, manual and automatic, into the same information architecture without making either feel bolted on. The tool replaced the spreadsheet workarounds and stuck.</p>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-984268d9c6984dae80f4fb93ff08825c.jpg" alt="Add apps - search by name and select apps for the collection" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Add apps</strong> - search by name and select apps for the collection</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-bcee7991d6e4409f8036cbe38aa511ca.jpg" alt="Contributors - manage who can edit a collection, with name, email and role" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Contributors</strong> - manage who can edit a collection, with name, email and role</figcaption>
+</figure>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-f3a6e00fc17d427d84c6b11726f9b494.jpg" alt="View-only mode - non-contributors can read a collection, and a banner explains they cannot edit" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>View-only mode</strong> - non-contributors can read a collection, and a banner explains they cannot edit</figcaption>
+</figure>
+</div></div>
+<h2 id="sec-delivery" class="proj-h2"><span class="proj-h2-label">Delivery</span><span class="proj-h2-title">Working in parallel with development</span></h2>
+<p>I worked with the product manager, who scoped the first phase to collections only, filled manually or by component type. Categories, other ordering types and A/B tests were left for later phases.</p>
+<h3>Challenges</h3>
+<ul>
+  <li><strong>Parallel work.</strong> We worked in milestones, so development started before I had wireframes. It was the first project where development and product worked in parallel.</li>
+  <li><strong>A different UI.</strong> The developers built their own UI in the meantime, with the app list and collection details together in one manage area. I wanted them separate, so I had to ask them to change it.</li>
+</ul>
+<div class="col-layout col-2 proj-half proj-quarters"><div class="col proj-left"><h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">In use by vertical teams since 2022</span></h2>
+<div class="proj-body"><p>The tool has been in active use by vertical teams across Wix since September 2022, replacing a process that required App Market team intervention for every collection operation.</p>
+<p>A Statistics tab was explored as a concept, showing how a collection performs, with impressions, installs and a breakdown per app.</p>
+</div></div><div class="col proj-right"><figure class="proj-img">
+  <img src="../images/img-63b8fe692b98414785de46a911b05629.jpg" alt="Statistics concept - collection performance with impressions, installs and a breakdown per app" width="1280" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Statistics concept</strong> - collection performance with impressions, installs and a breakdown per app</figcaption>
+</figure></div></div>
 
-<p class="proj-updated">Last updated 15 August 2026</p>
+<p class="proj-updated">Last updated 9 November 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -191,52 +214,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'app-collections-internal-manager';
 (function() {
@@ -255,11 +271,9 @@ var CURRENT_SLUG = 'app-collections-internal-manager';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });

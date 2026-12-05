@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reviews Revamp | Avigail Bahat</title>
+  <title>AI Review Reporting | Avigail Bahat</title>
+  <meta name="description" content="A review flagging flow with AI spam detection">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avigail Bahat">
+  <meta property="og:title" content="AI Review Reporting | Avigail Bahat">
+  <meta property="og:description" content="A review flagging flow with AI spam detection">
+  <meta property="og:image" content="https://www.avigailba.com/images/img-39b35a9ccf7a80ea9a8fcff559aee1ad.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=084be46f07">
+  <link rel="stylesheet" href="../style.css?v=f62833db26">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -19,8 +26,9 @@
       <span class="mob-logo-role">Senior Product Designer</span>
     </a>
     <nav>
-      <a href="../index.html">Projects</a>
-      <a href="../about.html">About & Contact</a>
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
     </nav>
     <button class="mob-burger" id="open-menu" aria-label="Open menu" aria-controls="mob-panel" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -34,13 +42,14 @@
     <button class="mob-panel-close" id="mob-panel-close" aria-label="Close">✕</button>
   </div>
   <nav class="mob-panel-nav">
-    <a href="../index.html" class="mob-panel-link">Projects</a>
-    <a href="../about.html" class="mob-panel-link">About & Contact</a>
+    <a href="../index.html" class="mob-panel-link">Work</a>
+    <a href="../about.html" class="mob-panel-link">About</a>
+    <a class="nav-email" href="mailto:avigailba@gmail.com">Email me</a>
   </nav>
   <div class="mob-panel-foot">
     <div class="mob-panel-social">
-      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗</span></a>
+      <a href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
+      <a href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span class="mob-arr" aria-hidden="true">↗︎</span></a>
     </div>
   </div>
 </aside>
@@ -49,82 +58,103 @@
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       <div class="proj-side-nav">
-        <a class="proj-nav-btn proj-nav-prev" href="developer-sale.html" aria-label="Previous project"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> Developer Sale</span></a>
-        <a class="proj-nav-btn proj-nav-next" href="app-collections-internal-manager.html" aria-label="Next project"><span class="proj-nav-name">Collections Manager <i class="ti ti-arrow-right"></i></span></a>
+        <a class="proj-nav-btn proj-nav-prev" href="developer-sale.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">Developer Sale</span></span></a>
+        <a class="proj-nav-btn proj-nav-next" href="app-collections-internal-manager.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">App Collections Manager</span> →</span></a>
       </div>
-      <nav class="toc" aria-label="Contents" inert><span class="toc-title">Reviews Revamp</span><ol><li><a href="#sec-impact"><span class="pa-num">01</span><span class="pa-label">Impact</span></a></li><li><a href="#sec-screens"><span class="pa-num">02</span><span class="pa-label">Screens</span></a></li><li><a href="#sec-bottom-line"><span class="pa-num">03</span><span class="pa-label">Bottom line</span></a></li></ol></nav>
+      <nav class="toc" aria-label="Contents" inert><span class="toc-title">AI Review Reporting</span><ol><li><a href="#sec-tldr"><span class="pa-num">01</span><span class="pa-label">TL;DR</span></a></li><li><a href="#sec-the-problem"><span class="pa-num">02</span><span class="pa-label">The problem</span></a></li><li><a href="#sec-approach"><span class="pa-num">03</span><span class="pa-label">Approach</span></a></li><li><a href="#sec-solution"><span class="pa-num">04</span><span class="pa-label">Solution</span></a></li><li><a href="#sec-delivery"><span class="pa-num">05</span><span class="pa-label">Delivery</span></a></li><li><a href="#sec-impact-and-next-steps"><span class="pa-num">06</span><span class="pa-label">Impact &amp; next steps</span></a></li></ol></nav>
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">2024</span>
           <span class="psep">·</span>
-          <span class="pm">Developer tools</span><span class="psep">·</span><span class="pm">CMS</span>
+          <span class="pm">Developer tools</span>
+          <span class="psep">·</span>
+          <span class="pm">Sole designer</span>
         </div>
         <div class="proj-title-row">
           <button class="proj-nav-arr" id="proj-prev" aria-label="Previous project" onclick="location.href='developer-sale.html'">←</button>
-          <h1 class="proj-title-m">Reviews Revamp</h1>
+          <h1 class="proj-title-m">AI Review Reporting</h1>
           <button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='app-collections-internal-manager.html'">→</button>
         </div>
-        <p class="proj-subtitle-m">Cross-app review management system designed to give developers with many apps unified control over their feedback</p>
+        <p class="proj-subtitle-m">A review flagging flow with AI spam detection</p>
         
         <div class="proj-meta-m">
           <button class="proj-nav-text" aria-label="Previous project" onclick="location.href='developer-sale.html'">← Previous</button>
           <button class="proj-nav-text proj-nav-text-next" aria-label="Next project" onclick="location.href='app-collections-internal-manager.html'">Next →</button>
         </div>
       </div>
-      <div class="proj-content">
+      <div class="proj-content" data-project="app-reviews-revamp">
         <figure class="proj-img proj-hero">
-  <img src="../images/img-39b35a9ccf7a80ea9a8fcff559aee1ad.jpg" alt="" loading="lazy">
+  <img src="../images/img-39b35a9ccf7a80ea9a8fcff559aee1ad.jpg" alt="" width="3174" height="1302" loading="lazy">
 </figure>
-<p>I initiated and led the UX redesign of the reviews management experience for <span class="ctx-tip" role="button" tabindex="0" data-tip="Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics." aria-label="Wix App Market" aria-describedby="term-tip-1" aria-expanded="false">Wix App Market<span class="ctx-tip-pop" id="term-tip-1" role="tooltip" hidden>Wix App Market is a marketplace where third-party developers publish apps for Wix site owners. Developers manage their apps through the Wix Developer Center, a dashboard covering submissions, reviews, payouts, and analytics.</span></span> developers. </p>
-<p>Starting with research to identify pain points, I designed a unified dashboard that aggregates feedback across all of a developer's apps, with filtering, sorting, response management, and an AI-assisted flow for reporting inappropriate reviews. Though not shipped, the work established a clear strategic direction for scalable cross-app review management.</p>
-<h3>Research and direction</h3>
+<div class="proj-tldr" id="sec-tldr"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>Developers had no way to flag spam or inappropriate reviews, so they emailed the account managers, who removed them manually.</p><p><span class="proj-tldr-col-label">Process</span>I designed a reporting flow with AI spam detection and account manager approval, and the redesign led to a review modal that can show up anywhere.</p><p><span class="proj-tldr-col-label">The result</span>The project was not shipped because we were missing developers, but it explored how reviews and AI detection could work.</p></div></div>
+<div class="col-layout col-2 proj-half proj-quarters"><div class="col proj-left"><h2 id="sec-the-problem" class="proj-h2"><span class="proj-h2-label">The problem</span><span class="proj-h2-title">No easy way to flag a review</span></h2>
+<div class="proj-body"><p>Developers had no way to flag spam or inappropriate reviews. They emailed the account managers and asked for a review to be removed, and our team removed it manually.</p>
+<p>We wanted to add a way to flag reviews, and along with it we wanted AI to go over reviews and let us know whether a review is spam or advertising.</p>
+<p>In parallel, we were also working on an account view that aggregates reviews across a developer's apps, which until then could only be seen one app at a time. That direction is not covered here.</p>
+<h3>What was missing</h3>
 <ul>
-  <li>I initiated this project based on research and conversations with account managers, mapping developer pain points around cross-app review management</li>
+  <li><strong>A way to flag.</strong> Developers could only send an email, and removals were manual.</li>
+  <li><strong>AI assistance.</strong> We also wanted AI to go over reviews and let us know whether a review is spam or advertising.</li>
 </ul>
-<h3>Designing the system</h3>
+</div></div><div class="col proj-right"><div class="proj-pair"><div><figure class="proj-img">
+  <img src="../images/img-4b82ea41c17e4fe7a5d696c469740a00.jpg" alt="Old reviews page, list - reviews with rating, date, helpful count and replied status, and an Open button on each" width="2000" height="1519" loading="lazy">
+  <figcaption class="proj-caption"><strong>Old reviews page, list</strong> - reviews with rating, date, helpful count and replied status, and an Open button on each</figcaption>
+</figure></div><div><figure class="proj-img">
+  <img src="../images/img-a6e68560059c4ae59a5ccddbe9a26edf.jpg" alt="Old reviews page, open review - a review opens as an accordion, with the reply box below it" width="2000" height="1519" loading="lazy">
+  <figcaption class="proj-caption"><strong>Old reviews page, open review</strong> - a review opens as an accordion, with the reply box below it</figcaption>
+</figure></div></div></div></div>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-31135a9ccf7a80f4b6f0cb569bd3ad6e.jpg" alt="Decision matrix - outcomes based on the AI detection result and team approval" width="1007" height="736" loading="lazy">
+  <figcaption class="proj-caption"><strong>Decision matrix</strong> - outcomes based on the AI detection result and team approval</figcaption>
+</figure>
+</div><div class="col"><h2 id="sec-approach" class="proj-h2"><span class="proj-h2-label">Approach</span><span class="proj-h2-title">Using the feature for a small redesign</span></h2>
+<p>I used the reporting feature as an opportunity to do a small redesign of the reviews page.</p>
+<p>The decision matrix shows what happens to a review for each result of the AI detection and the team approval.</p>
 <ul>
-  <li>Designed a unified dashboard aggregating reviews across all apps, with filtering, sorting, and response management</li>
-  <li>Moved the review-reading experience from an inline accordion to a modal, so it could be opened from multiple entry points across the platform</li>
-  <li>Planned an AI-assisted flow for flagging and reporting inappropriate reviews</li>
+  <li><strong>The flow.</strong> The developer reports a review, AI checks whether it is spam, and the account managers also decide whether the review stays.</li>
+  <li><strong>Key insight.</strong> While redesigning, I realized the review should be a modal. That way the same modal can show up anywhere, in the Wix App Market and maybe other places.</li>
 </ul>
-<h2 id="sec-impact">Impact</h2>
-<p>The project was not shipped, but it set the direction for how cross-app review management should work at scale.</p>
-<h2 id="sec-screens">Screens</h2>
-<h3>Dashboard &amp; navigation</h3>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a809f8de5c0e3d8a2a8ad.jpg" alt="Reviews dashboard — ratings, pending replies, and feedback aggregated across all of a developer&#39;s apps." loading="lazy">
-  <figcaption class="proj-caption"><strong>Reviews dashboard</strong> — ratings, pending replies, and feedback aggregated across all of a developer's apps.</figcaption>
+</div></div>
+<div class="col-layout col-2 proj-shot"><div class="col"><figure class="proj-img">
+  <img src="../images/img-31135a9ccf7a8077a9e3d5a284e5bba8.jpg" alt="Report flow - reason selection and submission for removal" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Report flow</strong> - reason selection and submission for removal</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a80eb81ddfdfeaaa6e9ec.jpg" alt="Per-app menu — view all reviews or export data." loading="lazy">
-  <figcaption class="proj-caption"><strong>Per-app menu</strong> — view all reviews or export data.</figcaption>
+</div><div class="col"><h2 id="sec-solution" class="proj-h2"><span class="proj-h2-label">Solution</span><span class="proj-h2-title">A report flow with AI detection</span></h2>
+<p>I designed the full flow, with AI spam detection and account manager approval.</p>
+<h3 class="proj-h3"><span class="proj-h3-title">Design decisions</span></h3>
+<ul>
+  <li><strong>A new flow.</strong> Developers can flag a review in its own modal, instead of emailing the account managers.</li>
+  <li><strong>Spam detection.</strong> With the PM, I worked out a logic that uses AI to detect spam reviews.</li>
+  <li><strong>Account manager approval.</strong> The account managers decide whether a flagged review stays or is removed.</li>
+  <li><strong>A modal, not an accordion.</strong> The review opens in a modal, so the same modal can be opened from multiple entry points, including the Wix App Market.</li>
+</ul>
+</div></div>
+<h3 class="proj-h3"><span class="proj-h3-title">The new review&nbsp;modal</span></h3>
+<div class="col-layout col-3"><div class="col"><figure class="proj-img">
+  <img src="../images/img-31135a9ccf7a8064b862c79f2dac9b7f.jpg" alt="Reply state - reading a review and drafting a response" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Reply state</strong> - reading a review and drafting a response</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a80e48747e5dfb2dd0d63.jpg" alt="All reviews tab — filterable, sortable list across every app." loading="lazy">
-  <figcaption class="proj-caption"><strong>All reviews tab</strong> — filterable, sortable list across every app.</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-31135a9ccf7a80c4ba73ff1cffd5bb1b.jpg" alt="View-only state - non-collaborators can read but not reply" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>View-only state</strong> - non-collaborators can read but not reply</figcaption>
 </figure>
-<h3>Review management modal</h3>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a8064b862c79f2dac9b7f.jpg" alt="Reply state — reading a review and drafting a response." loading="lazy">
-  <figcaption class="proj-caption"><strong>Reply state</strong> — reading a review and drafting a response.</figcaption>
+</div><div class="col"><figure class="proj-img">
+  <img src="../images/img-048fb1915b7643eeb6001c4c00f09922.jpg" alt="Missing reason - the reason field is marked and a message says some fields are missing" width="1366" height="800" loading="lazy">
+  <figcaption class="proj-caption"><strong>Missing reason</strong> - the reason field is marked and a message says some fields are missing</figcaption>
 </figure>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a80c4ba73ff1cffd5bb1b.jpg" alt="View-only state — non-collaborators can read but not reply." loading="lazy">
-  <figcaption class="proj-caption"><strong>View-only state</strong> — non-collaborators can read but not reply.</figcaption>
-</figure>
-<h3>AI-assisted reporting</h3>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a8077a9e3d5a284e5bba8.jpg" alt="Report flow — reason selection and submission for removal." loading="lazy">
-  <figcaption class="proj-caption"><strong>Report flow</strong> — reason selection and submission for removal.</figcaption>
-</figure>
-<figure class="proj-img">
-  <img src="../images/img-31135a9ccf7a80f4b6f0cb569bd3ad6e.jpg" alt="Decision matrix — outcomes based on AI detection result and team approval" loading="lazy">
-  <figcaption class="proj-caption"><strong>Decision matrix</strong> — outcomes based on AI detection result and team approval</figcaption>
-</figure>
-<h2 id="sec-bottom-line">Bottom line</h2>
-<p>The reply UI wasn't the hard part. A developer with many apps needs to see reviews aggregated in a way that doesn't require switching between ten different contexts. Getting that architecture right was the actual design problem. The AI reporting flow raised a question I didn't have a clean answer to: how much do you trust a model's judgment on something that has real consequences for another person?</p>
+</div></div>
+<h2 id="sec-delivery" class="proj-h2"><span class="proj-h2-label">Delivery</span><span class="proj-h2-title">Mostly independent work</span></h2>
+<p>I worked with the PM on the flow and the spam detection logic.</p>
+<h3>Challenges</h3>
+<ul>
+  <li><strong>Priority.</strong> The project was not prioritized.</li>
+  <li><strong>A lot at once.</strong> The new flow, the redesign and the aggregation of reviews were all in progress in parallel.</li>
+  <li><strong>Developers.</strong> There were no developers available to build it.</li>
+</ul>
+<h2 id="sec-impact-and-next-steps" class="proj-h2"><span class="proj-h2-label">Impact &amp; next steps</span><span class="proj-h2-title">Not shipped, but explored the direction</span></h2>
+<p>The project was not shipped because we were missing developers, and this was before AI tools, so I could not build it myself. It explored how reviews and AI detection could work.</p>
 
-<p class="proj-updated">Last updated 16 August 2026</p>
+<p class="proj-updated">Last updated 5 December 2026</p>
       </div>
     </main>
     <div class="proj-gutter proj-gutter-right"></div>
@@ -150,52 +180,45 @@
     </div>
   </div>
   <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <p class="footer-statement">Open to new work.</p>
-      <div class="footer-tags">
-        <span class="ftag">Developer tools</span>
-        <span class="ftag">AI products</span>
-        <span class="ftag">Complex systems</span>
-        <span class="ftag">B2B SaaS</span>
-        <span class="ftag">Platform design</span>
-        <span class="ftag">Marketplace</span>
-        <span class="ftag">Design systems</span>
-        <span class="ftag">Developer experience</span>
-        <span class="ftag">Monetisation</span>
-        <span class="ftag">Internal tools</span>
-      </div>
-      <p class="footer-tagline">Based in Tel Aviv · Open to opportunities</p>
+  <div class="footer-grid">
+    <div class="ft-main">
+      <h2 class="ft-big">Avigail Bahat</h2>
+      <p class="ft-sum">Senior Product Designer designing developer platforms, monetization, and AI products. I'm hands-on with code through AI tools and work closely with product and engineering.</p>
+      <ul class="ft-tags" aria-label="Areas of focus"><li>Developer tools</li><li>AI products</li><li>Complex systems</li><li>B2B SaaS</li><li>Platform design</li><li>Marketplace</li><li>Design systems</li><li>Developer experience</li><li>Monetization</li><li>Internal tools</li></ul>
+      <a class="ft-link ft-more" href="../about.html"><span>Read more</span> →</a>
     </div>
-    <div class="footer-right">
-      <a href="mailto:avigailba@gmail.com" class="footer-link">
-        <span>avigailba@gmail.com</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://www.linkedin.com/in/avigailbahat/" class="footer-link">
-        <span>LinkedIn</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
-      <a href="../design-system.html" class="footer-link">
-        <span>Design system</span><span class="footer-arr" aria-hidden="true">↗</span>
-      </a>
+    <div class="ft-facts">
+      <div>
+        <h2 class="ft-label">Experience</h2>
+        <div class="ft-xp"><p class="ft-big">10+ years</p><p class="ft-sm">Product designer at Wix.com</p></div><div class="ft-xp"><p class="ft-big">5 years</p><p class="ft-sm">Sole designer at Wix Developer Center</p></div><div class="ft-xp"><p class="ft-big">4 years</p><p class="ft-sm">Founding designer at Wix ADI</p></div>
+      </div>
+      <div class="ft-contact">
+        <h2 class="ft-label">Contact</h2>
+        <div class="ft-links">
+          <a class="ft-link" href="mailto:avigailba@gmail.com"><span>avigailba@gmail.com</span> ↗︎</a>
+          <a class="ft-link" href="https://www.linkedin.com/in/avigailbahat/" target="_blank" rel="noopener"><span>LinkedIn</span> ↗︎</a>
+          <a class="ft-link" href="https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf" target="_blank" rel="noopener"><span>Download CV</span> ↓</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion &amp; Claude.</div>
+  <div class="footer-bottom">© 2026 Avigail Bahat. Built using Notion, Codex &amp; Claude.</div>
 </footer>
-  <script src="../script.js?v=b915519a91"></script>
+  <script src="../script.js?v=6cc07053bc"></script>
 <script>
 var ALL_PROJECTS = [
-  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetisation', cats: 'monetisation', year: 2026, featured: true },
   { slug: 'app-installation-page-for-developers', title: 'Installations Page', sub: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cat: 'Developer tools', cats: 'developer cms', year: 2025, featured: true },
   { slug: 'internal-app-review-system', title: 'App Review Platform', sub: 'Ground-up rebuild of Wix App Market’s internal review platform that shortened review cycles.', cat: 'Internal tools', cats: 'internal cms', year: 2022, featured: true },
-  { slug: 'developer-sale', title: 'Developer Sale', sub: 'Sales infrastructure that made market-wide promotions possible and drove strong growth in subscriptions and upgrade revenue', cat: 'Monetisation', cats: 'developer monetisation cms', year: 2024, featured: false },
-  { slug: 'app-reviews-revamp', title: 'App Reviews Revamp', sub: 'Cross-app review management system designed to give developers with many apps unified control over their feedback', cat: 'Developer tools', cats: 'developer cms', year: 2024, featured: false },
+  { slug: 'ai-credits-wallet', title: 'AI Credits Wallet', sub: 'One shared credits wallet for free and premium users, across Wix and Wixel.', cat: 'Monetization', cats: 'monetisation', year: 2026, featured: true },
+  { slug: 'developer-sale', title: 'Developer Sale', sub: 'A sales framework that made market-wide promotions possible for the Wix App Market and let developers run their own sales', cat: 'Monetization', cats: 'developer monetisation cms', year: 2024, featured: false },
+  { slug: 'app-reviews-revamp', title: 'AI Review Reporting', sub: 'A review flagging flow with AI spam detection', cat: 'Developer tools', cats: 'developer', year: 2024, featured: false },
   { slug: 'app-collections-internal-manager', title: 'App Collections Manager', sub: 'Internal curation tool that replaced manual workflows and scaled App Market collection management across two generation modes', cat: 'Internal tools', cats: 'internal cms', year: 2024, featured: false },
-  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetisation', cats: 'monetisation cms', year: 2023, featured: false },
-  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual Dev Relations intervention and scaled with the platform', cat: 'Monetisation', cats: 'monetisation', year: 2023, featured: false },
-  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Pricing page redesigns across three shipping cycles, including a free trial migration that drove a measurable lift in conversion', cat: 'Monetisation', cats: 'developer monetisation', year: 2023, featured: false },
+  { slug: 'payouts-page', title: 'Payouts Page', sub: 'The first dedicated payout page for App Market developers, giving them visibility into what they\'d earned and when they\'d get paid.', cat: 'Monetization', cats: 'monetisation cms', year: 2020, featured: false },
+  { slug: 'refund-flow', title: 'Refund Flow', sub: 'Self-serve refund flow that eliminated manual account manager intervention and scaled with the platform', cat: 'Monetization', cats: 'monetisation', year: 2023, featured: false },
+  { slug: 'app-pricing-page-projects', title: 'App Pricing Page Projects', sub: 'Five pricing projects for Wix App Market developers, led by a free trial where about 70% of completed trials converted to paid', cat: 'Monetization', cats: 'developer monetisation', year: 2023, featured: false },
   { slug: 'submit-publish-widget', title: 'Submit & Publish Widget', sub: 'Submission widget that surfaced blockers earlier, reduced rejections, and later enabled auto-publishing for live apps', cat: 'Developer tools', cats: 'developer', year: 2022, featured: false },
   { slug: 'api-keys-page', title: 'API Keys Page', sub: 'API key management that became the primary credential surface for developers building on Wix', cat: 'Developer tools', cats: 'developer cms', year: 2022, featured: false },
-  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetisation', cats: 'monetisation cms', year: 2021, featured: false }
+  { slug: 'app-coupons', title: 'App Coupons', sub: 'Self-serve coupon platform that shifted promotions from employee-gated to fully developer-controlled', cat: 'Monetization', cats: 'monetisation cms', year: 2021, featured: false }
 ];
 var CURRENT_SLUG = 'app-reviews-revamp';
 (function() {
@@ -214,11 +237,9 @@ var CURRENT_SLUG = 'app-reviews-revamp';
           '<span class="row-title">' + p.title + '</span>' +
           '<span class="rsub">' + p.sub + '</span>' +
         '</div>' +
-        (p.featured ? '<span class="feat-tag" title="Featured project">★</span>' : '') +
         '<span class="cat-tag">' + p.cat + '</span>' +
-        '<span class="row-year">' + p.year + '</span>' +
-        '<span class="row-arr">View ↗</span>' +
-        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm">View ↗</span></div>' +
+        '<span class="row-arr"><span class="link-label">View</span> →</span>' +
+        '<div class="mob-row-foot"><span class="mob-view-btn mob-view-sm"><span class="link-label">View</span> →</span></div>' +
       '</a>';
     list.appendChild(wrap);
   });
