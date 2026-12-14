@@ -836,94 +836,75 @@ if (document.getElementById('playFrame')) {
   }, { passive: true });
 })();
 
-// Scroll-linked title and contents rail on wide project pages
+// Project contents: visible from the top, centered in the left gutter.
 (function() {
-  var toc = document.querySelector('.toc');
-  var block = document.querySelector('.title-block');
-  if (!toc || !block) return;
-
-  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var toc = document.querySelector('.proj-page .toc');
+  if (!toc) return;
+  var links = Array.from(toc.querySelectorAll('a[href^="#"]'));
   var sections = links.map(function(a) {
-    return document.getElementById(a.getAttribute('href').slice(1));
+    return document.getElementById(a.hash.slice(1));
   }).filter(Boolean);
   if (!sections.length) return;
 
-  var root = document.documentElement.style;
   var header = document.getElementById('site-header');
-  var titleStart = 0;
-  function measure() {
-    var headerHeight = header ? header.offsetHeight : 0;
-    root.setProperty('--site-header-height', headerHeight + 'px');
-    titleStart = block.getBoundingClientRect().top + window.scrollY - headerHeight;
-  }
-
-  function update() {
-    var y = window.scrollY;
-    var t = Math.min(1, Math.max(0, (y - titleStart) / 250));
-    var r = Math.min(1, Math.max(0, (t - 0.12) / 0.88));
-    root.setProperty('--t', t.toFixed(3));
-    root.setProperty('--r', r.toFixed(3));
-    document.body.classList.toggle('scrolled', r > 0.5);
-    toc.inert = r <= 0.5;
-    // The rail rides up with the page once the footer would reach it, so it never overlaps the footer
-    var footer = document.querySelector('.site-footer');
-    if (footer) {
-      var railBottom = (header ? header.offsetHeight : 0) + 16 + toc.offsetHeight;
-      var lift = Math.max(0, railBottom + 16 - footer.getBoundingClientRect().top);
-      root.setProperty('--toc-lift', lift.toFixed(1) + 'px');
-    }
-  }
-
-  // Update straight from the scroll event: the work is a few style writes, and a
-  // requestAnimationFrame hop is never delivered in hidden or throttled panes,
-  // which left the rail at zero opacity and inert.
-  function requestUpdate() {
-    update();
-  }
+  var footer = document.querySelector('.site-footer');
+  var wide = window.matchMedia('(min-width: 1200px)');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var destination = null;
+  var lockUntil = 0;
 
   function activate(section) {
     links.forEach(function(a) {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + section.id);
+      var active = a.hash === '#' + section.id;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
   }
 
-  // A clicked item is selected at once; the scroll observer stays quiet while the
-  // page travels there, so sections passed on the way don't flash as selected.
-  var lockUntil = 0;
+  function update() {
+    var headerHeight = header ? header.offsetHeight : 0;
+    var top = Math.max(headerHeight + 16, (window.innerHeight - toc.offsetHeight) / 2);
+    toc.style.setProperty('--project-toc-top', top + 'px');
+    document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
+    var visible = wide.matches && (!footer || footer.getBoundingClientRect().top > top + toc.offsetHeight + 120);
+    toc.classList.toggle('is-on', visible);
+    toc.inert = !visible;
+
+    // Keep the clicked destination selected while smooth scrolling past other sections.
+    if (destination && Date.now() < lockUntil && Math.abs(destination.getBoundingClientRect().top - (headerHeight + 24)) > 4) return;
+    destination = null;
+    var current = sections[0];
+    sections.forEach(function(section) {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) current = section;
+    });
+    activate(current);
+  }
+
   links.forEach(function(a) {
-    a.addEventListener('click', function() {
-      var target = document.getElementById(a.getAttribute('href').slice(1));
+    a.addEventListener('click', function(event) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = document.getElementById(a.hash.slice(1));
       if (!target) return;
-      lockUntil = Date.now() + 1200;
+      event.preventDefault();
+      destination = target;
+      lockUntil = Date.now() + 1500;
       activate(target);
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+      history.replaceState(null, '', a.hash);
     });
   });
 
-  measure();
-  update();
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', function() { measure(); requestUpdate(); }, { passive: true });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
   if (window.ResizeObserver) {
-    var resizeObserver = new ResizeObserver(function() { measure(); requestUpdate(); });
-    resizeObserver.observe(document.querySelector('.proj-content'));
-    if (header) resizeObserver.observe(header);
+    var observer = new ResizeObserver(update);
+    observer.observe(toc);
+    var content = document.querySelector('.proj-content');
+    if (content) observer.observe(content);
+    if (header) observer.observe(header);
   }
-
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (!entry.isIntersecting || Date.now() < lockUntil) return;
-        activate(entry.target);
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach(function(section) { observer.observe(section); });
-  }
-
-  var current = sections[0];
-  sections.forEach(function(section) {
-    if (section.getBoundingClientRect().top <= window.innerHeight * 0.2) current = section;
-  });
-  activate(current);
+  update();
 })();
 
 

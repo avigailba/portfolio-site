@@ -1060,7 +1060,7 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
         ? `<li class="pa-sub"><a href="#${i.id}"><span class="pa-label">${i.text}</span></a></li>`
         : `<li><a href="#${i.id}"><span class="pa-num">${String(++n).padStart(2, '0')}</span><span class="pa-label">${i.text}</span></a></li>`
       ).join('');
-      anchorNavHtml = `<nav class="toc" aria-label="Contents" inert><span class="toc-title">${titleCase(proj.title || meta.title || 'Project')}</span><ol>${lis}</ol></nav>`;
+      anchorNavHtml = `<nav class="toc" aria-label="Project sections"><ol>${lis}</ol></nav>`;
     }
   }
 
@@ -1106,8 +1106,6 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   const catHtml = (meta.cats || '').split(' ').filter(Boolean)
     .map(c => `<span class="pm">${CAT_LABELS[c] || c}</span>`).join('<span class="psep">·</span>')
     || `<span class="pm">${meta.display || 'Product design'}</span>`;
-  const prevTitle = prevProj ? titleCase(prevProj.title || PROJECT_META[prevProj.slug]?.title || 'Project') : null;
-  const nextTitle = nextProj ? titleCase(nextProj.title || PROJECT_META[nextProj.slug]?.title || 'Project') : null;
 
   const allProjectsJs = Object.entries(PROJECT_META)
     .filter(([slug]) => !SKIP_SLUGS.has(slug))
@@ -1152,10 +1150,6 @@ var CURRENT_SLUG = '${proj.slug}';
   <div class="proj-page-grid">
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
-      <div class="proj-side-nav">
-        ${prevProj ? `<a class="proj-nav-btn proj-nav-prev" href="${prevProj.slug}.html" aria-label="Previous project"><span class="proj-nav-name">← <span class="link-label">${prevTitle}</span></span></a>` : '<span></span>'}
-        ${nextProj ? `<a class="proj-nav-btn proj-nav-next" href="${nextProj.slug}.html" aria-label="Next project"><span class="proj-nav-name"><span class="link-label">${nextTitle}</span> →</span></a>` : '<span></span>'}
-      </div>
       ${anchorNavHtml}
       <div class="title-block proj-title-sticky" id="proj-title-sticky">
         <div class="proj-tags-m">
@@ -1207,32 +1201,30 @@ var CURRENT_SLUG = '${proj.slug}';
 (function(){
   var sticky = document.getElementById('proj-title-sticky');
   if (!sticky) return;
-  var isMobile = window.innerWidth <= 768;
-  if (isMobile) {
-    var hdrElM = document.getElementById('site-header');
-    function syncTopM(){ if (hdrElM) sticky.style.top = hdrElM.offsetHeight + 'px'; }
-    syncTopM();
-    if (hdrElM && window.ResizeObserver) new ResizeObserver(syncTopM).observe(hdrElM);
-    window.addEventListener('scroll', function(){
-      syncTopM();
-      sticky.classList.toggle('condensed', window.scrollY > 56);
-    }, { passive: true });
-    window.addEventListener('resize', syncTopM, { passive: true });
-    var titleEl2 = sticky.querySelector('.proj-title-m');
-    var origTitle = titleEl2 ? titleEl2.textContent : '';
-    var sentinel = document.querySelector('.more-section');
-    if (sentinel && titleEl2 && window.IntersectionObserver) {
-      new IntersectionObserver(function(entries){
-        if (entries[0].isIntersecting) {
-          titleEl2.textContent = 'More work';
-          sticky.classList.add('at-bottom');
-        } else {
-          titleEl2.textContent = origTitle;
-          sticky.classList.remove('at-bottom');
-        }
-      }, { threshold: 0.1 }).observe(sentinel);
-    }
+  var mobile = window.matchMedia('(max-width: 768px)');
+  var header = document.getElementById('site-header');
+  var title = sticky.querySelector('.proj-title-m');
+  var originalTitle = title ? title.textContent : '';
+  var more = document.querySelector('.more-section');
+  var moreVisible = false;
+  function update(){
+    var narrow = mobile.matches;
+    if (narrow && header) sticky.style.top = header.offsetHeight + 'px';
+    else sticky.style.removeProperty('top');
+    sticky.classList.toggle('condensed', narrow && window.scrollY > 56);
+    sticky.classList.toggle('at-bottom', narrow && moreVisible);
+    if (title) title.textContent = narrow && moreVisible ? 'More work' : originalTitle;
   }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  if (header && window.ResizeObserver) new ResizeObserver(update).observe(header);
+  if (more && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      moreVisible = entries[0].isIntersecting;
+      update();
+    }, { threshold: 0.1 }).observe(more);
+  }
+  update();
 })();
 </script>`, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">\n  ', 'proj-page');
 }

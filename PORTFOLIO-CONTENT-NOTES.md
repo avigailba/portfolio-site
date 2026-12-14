@@ -5,6 +5,13 @@ Last updated: 2026-11-14 (homepage hover covers on the three featured rows, see 
 
 > **START HERE for any new page: the section "RECIPE FOR A NEW AGENT" right below, then "PROJECT PAGE SYSTEM" (called DECK-STYLE PAGE SYSTEM before 2026-11-04).** It overrides older parts of this file (the "Standard page structure" table, the goal-first numbered list rule, the Bottom line, Inter as body font, presentation decks). Older sections are kept as history.
 
+## Project section menu (2026-12-14)
+- Requested reference: https://varunkhandelwal.in/emr, menu behavior only. Reviewed locally and authorized for publication on 2026-12-14.
+- Desktop project pages: numbered section links centered in the left gutter from the top, on screens at least 1200px wide. Current section follows scrolling; links scroll to sections and update the URL hash. Reduced motion jumps directly. The menu uses only a 120ms opacity fade, starting when the footer is 120px below the menu bottom.
+- Removed desktop previous/next project links. Mobile retains the original shrinking header and previous/next controls; detection now updates when resizing or loading already scrolled. More work stays below each case study. Project title no longer fades away to reveal the menu.
+- Shared project CSS, JavaScript and generator changed; About keeps its existing menu. No Notion content edits. Deploy rebuilds every page from current Notion content.
+- Behavior checks pass for visibility, highlighting, navigation, footer fading, responsive state and reduced motion. Full site validation has two pre-existing issues: an outdated homepage featured-link assertion, and installations-demo.html referencing an absent image. Browser host unavailable; Avigail reviewed screenshots in the local preview. Trial history is preserved in the dated notes below.
+
 ## Hiring-manager deck (2026-11-18)
 A neutral presentation deck of the three featured projects, built from the Intuit deck and the site: Claude Slides artifact "Portfolio Presentation" https://claude.ai/artifact/9BhEHPFqcD3uwpNs4WCJbn (private). Each project follows the site's page order, plus Key decision slides. Her rules for decks: no speaker notes, real numbers are fine (the site's no-numbers rule does not apply), 6 text styles only (display 120, slide title 80, sub-title 40, body 32, small 24, label 24 caps). Hidden TL;DR slides and the upgrade flow sit in an Archive section at the end. AI Credits cover role says "Product designer": she confirmed 2026-12-05 she was the sole designer, change it to match. Project durations not added.
 
@@ -874,3 +881,23 @@ Refund Flow, Pricing Page Projects, Submit & Publish Widget, API Keys page, Coup
   - Notion again hoisted column blocks to the top on the first `replace_content` with uploads; the second full replace with `notion-file-block://` refs fixed the order.
 - 2026-11-22 TL;DR problem sentences (her rule: the first TL;DR sentence states the problem, not what she did). Rewritten in Notion: App Review Platform ("The internal app review tool was stale, with an unclear structure and without features reviewers needed, so it needed a rebuild."), Installations ("Developers had no way to see who installed their apps, so they emailed support for basic usage data."), AI Credits (problem = a new credits billing model to explain; the "runs in all of them" line moved to the result sentence). The other converted pages already open on the problem. Pushed on her word.
 - 2026-11-29: Homepage hero words: the drum roll was replaced by the spring slide from the "animated hero" component she picked (old phrase up and out, new phrase springs in from below). Only the motion was ported, in plain JS in script.js; no React, Tailwind or framer-motion. Phones, tablets and Reduce Motion keep the fade. She approved it in the local preview.
+
+- Side-menu follow-up (2026-12-13): removed the end-of-page visibility cutoff. The desktop menu remains available at every scroll position.
+
+- Mobile header follow-up (2026-12-13): restored reliable minimization after 56px of scrolling, including when the browser is resized from desktop to mobile or the page loads already scrolled. The compact header shows the 22px project title and collapses tags, subtitle and presentation link. No mobile section dropdown added.
+
+- Mobile footer follow-up (2026-12-13): compact project header hides and becomes inert when the footer reaches the bottom of the pinned title bar; it returns when scrolling back up. Desktop menu behavior unchanged.
+
+- Desktop footer correction (2026-12-13): her screenshot clarified that the desktop side menu should disappear at the footer. It remains visible through More work, then fades out when the footer approaches the menu bottom and returns on upward scrolling. Removed the white menu background that cut into the dark footer. This supersedes the earlier always-visible footer trial.
+
+- Mobile restoration (2026-12-13): she requested mobile exactly as before this task. Restored the original project title markup and mobile scroll script from the starting revision, including previous/next buttons, title minimization and More work behavior. Removed the new mobile footer-hiding rule. Desktop retains the new centered section menu, no side previous/next links, and hiding before the footer. This supersedes the mobile trial notes above.
+
+- Original mobile scroll fix (2026-12-13): retained original mobile markup, arrows, styling and More work observer. Corrected the initialization bug: mobile detection now runs on scroll and resize, with an initial update, instead of being captured once at page load. This restores the compact header when resizing a desktop preview to mobile or opening at a scrolled position.
+
+- Menu animation (2026-12-14): shortened desktop section menu fade and slide transitions to 120ms, from 300ms opacity and 400ms movement, for a quicker disappearance at the footer.
+
+- Menu animation follow-up (2026-12-14): removed sideways movement. Desktop menu now uses only a 120ms opacity fade.
+
+- Earlier menu fade (2026-12-14): desktop menu now starts its 120ms fade when the footer is 120px below the menu bottom, previously 16px.
+
+- Publication authorized (2026-12-14): she asked to make the reviewed menu live. Final desktop behavior: numbered section menu centered from the top; no desktop previous/next project links; fade only, 120ms, starting 120px before the footer reaches the menu bottom. Mobile retains original title and previous/next controls, with reliable minimization after resizing. No Notion content writes required for this code-only change. Deploy rebuilds all pages from current Notion content.
