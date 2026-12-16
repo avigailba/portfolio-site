@@ -1061,7 +1061,11 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
         ? `<li class="pa-sub"><a href="#${i.id}"><span class="pa-label">${i.text}</span></a></li>`
         : `<li><a href="#${i.id}"><span class="pa-num">${String(++n).padStart(2, '0')}</span><span class="pa-label">${i.text}</span></a></li>`
       ).join('');
-      anchorNavHtml = `<nav class="toc" aria-label="Project sections"><span class="toc-title">${title}</span><ol>${lis}</ol></nav>`;
+      const projectLinks = `<div class="toc-project-links">
+        ${nextProj ? `<a href="${nextProj.slug}.html"><span class="pa-num" aria-hidden="true">→</span><span class="pa-label">Next project</span></a>` : ''}
+        ${prevProj ? `<a href="${prevProj.slug}.html"><span class="pa-num" aria-hidden="true">←</span><span class="pa-label">Previous project</span></a>` : ''}
+      </div>`;
+      anchorNavHtml = `<nav class="toc" aria-label="Project sections"><span class="toc-title">${title}</span><ol>${lis}</ol>${projectLinks}</nav>`;
     }
   }
 

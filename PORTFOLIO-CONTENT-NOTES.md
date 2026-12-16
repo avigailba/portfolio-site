@@ -933,3 +933,9 @@ Refund Flow, Pricing Page Projects, Submit & Publish Widget, API Keys page, Coup
 - 2026-12-16 (local right navigation trial removed): removed the right-gutter previous/next project buttons and their CSS/JS at her request. Existing mobile navigation and left section menu retained. Not committed or published.
 
 - 2026-12-16 publication authorized: she requested “make it live” after removing the right-gutter buttons. Final changes: left-aligned project headers; project title above the top-aligned section rail; wider inner-page gutters; normal-case 16px Roboto section labels and matching 14px metadata. Full Notion build completed (16 pages, no fetch/download errors). JavaScript syntax, menu positioning checks and diff checks pass. Site validation reports only the documented missing installations demo image and outdated homepage featured-link assertion.
+
+- 2026-12-16 (new local trial, not published): added blue “→ Next project” and “← Previous project” links below the desktop left section menu, next first. A thin #ebebeb divider separates them from section links. Uses existing project order and navigation hover styles; no right-gutter buttons. Not committed or published.
+
+- 2026-12-16 (local menu item refinement): next/previous project links now use the same muted color, typography and hover behavior as section navigation items. Retained the divider and leading arrows. Not committed or published.
+
+- 2026-12-16 publication authorized for the left-menu project navigation (her “nice push”): next then previous, leading arrows, same muted styling as section items, thin divider above. Full Notion build completed with 16 pages and no fetch/download errors; all 12 project destination pairs match existing project order. Syntax and diff checks pass; site validation retains only the two documented existing issues.
