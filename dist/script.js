@@ -836,7 +836,7 @@ if (document.getElementById('playFrame')) {
   }, { passive: true });
 })();
 
-// Project contents: visible from the top, centered in the left gutter.
+// Project contents: project label aligned with the eyebrow in the left gutter.
 (function() {
   var toc = document.querySelector('.proj-page .toc');
   if (!toc) return;
@@ -847,6 +847,7 @@ if (document.getElementById('playFrame')) {
   if (!sections.length) return;
 
   var header = document.getElementById('site-header');
+  var eyebrow = document.querySelector('.proj-tags-m');
   var footer = document.querySelector('.site-footer');
   var wide = window.matchMedia('(min-width: 1200px)');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -864,7 +865,10 @@ if (document.getElementById('playFrame')) {
 
   function update() {
     var headerHeight = header ? header.offsetHeight : 0;
-    var top = Math.max(headerHeight + 16, (window.innerHeight - toc.offsetHeight) / 2);
+    // Desktop eyebrow stays in normal flow. Its document position keeps the rail
+    // pinned at the same height when scrolling.
+    var eyebrowTop = eyebrow ? eyebrow.getBoundingClientRect().top + window.scrollY : headerHeight + 28;
+    var top = Math.max(headerHeight + 16, eyebrowTop);
     toc.style.setProperty('--project-toc-top', top + 'px');
     document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
     var visible = wide.matches && (!footer || footer.getBoundingClientRect().top > top + toc.offsetHeight + 120);

@@ -825,6 +825,7 @@ function buildProblemColumns(html, statementLead = false, preserveBullets = fals
 function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   const prefix = '../';
   const meta  = PROJECT_META[proj.slug] || {};
+  const title = titleCase(proj.title || meta.title || 'Project');
 
   // Per-slug content post-processing
   let contentHtml = proj.contentHtml;
@@ -1060,7 +1061,7 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
         ? `<li class="pa-sub"><a href="#${i.id}"><span class="pa-label">${i.text}</span></a></li>`
         : `<li><a href="#${i.id}"><span class="pa-num">${String(++n).padStart(2, '0')}</span><span class="pa-label">${i.text}</span></a></li>`
       ).join('');
-      anchorNavHtml = `<nav class="toc" aria-label="Project sections"><ol>${lis}</ol></nav>`;
+      anchorNavHtml = `<nav class="toc" aria-label="Project sections"><span class="toc-title">${title}</span><ol>${lis}</ol></nav>`;
     }
   }
 
@@ -1100,7 +1101,6 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
     contentHtml = contentHtml.replace('One wallet skeleton, two tiers, three platforms', 'One wallet skeleton, two tiers, three&nbsp;platforms');
   }
 
-  const title = titleCase(proj.title || meta.title || 'Project');
   const year  = meta.year  || proj.year;
   const CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetization', cms: 'CMS', internal: 'Internal tools' };
   const catHtml = (meta.cats || '').split(' ').filter(Boolean)

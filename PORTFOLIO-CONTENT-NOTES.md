@@ -901,3 +901,35 @@ Refund Flow, Pricing Page Projects, Submit & Publish Widget, API Keys page, Coup
 - Earlier menu fade (2026-12-14): desktop menu now starts its 120ms fade when the footer is 120px below the menu bottom, previously 16px.
 
 - Publication authorized (2026-12-14): she asked to make the reviewed menu live. Final desktop behavior: numbered section menu centered from the top; no desktop previous/next project links; fade only, 120ms, starting 120px before the footer reaches the menu bottom. Mobile retains original title and previous/next controls, with reliable minimization after resizing. No Notion content writes required for this code-only change. Deploy rebuilds all pages from current Notion content.
+
+- 2026-12-16 (local trial): left-aligned project header titles, subtitles, tags and presentation links with the case-study content in shared CSS. Applies to expanded and compact headers on desktop and mobile. No content edits, commit or publication.
+
+- 2026-12-16 (local trial follow-up): moved the desktop project section rail from vertical center to align its first link with the project title. It stays pinned at that height while scrolling; existing section selection and footer fade retained. Mobile and About navigation unchanged. Not committed or published.
+
+- 2026-12-16 (local alignment correction): her screenshot clarified that the first navigation item should align with the eyebrow (year and tags), above the project title. Updated the rail anchor accordingly. Not committed or published.
+
+- 2026-12-16 (local navigation label trial): added the project title as a small bold label above the desktop section links, aligned with the eyebrow. Updated the generator and existing local project HTML for preview. Not committed or published.
+
+- 2026-12-16 (local navigation label sizing): increased the project label from 14px to 18px and used Plus Jakarta Sans to match the title typography. Section links stay at 14px. Not committed or published.
+
+- 2026-12-16 (local navigation label adjustment): moved the project title label up 2px without shifting the section links. Not committed or published.
+
+- 2026-12-16 (local navigation label adjustment): moved the project title label up another 1px, now 3px above its original position. Not committed or published.
+
+- 2026-12-16 (local baseline alignment): she clarified that the year, category and role should share the navigation title text baseline. Raised the navigation label another 3px based on her screenshot, now top: -6px. Section links stay in place. Not committed or published.
+
+- 2026-12-16 (local section label typography trial): her reference uses small muted monospace labels in normal capitalization. Applied a system monospace stack at 14px with 0.04em tracking to project section eyebrows, TL;DR labels and screen explanation labels; removed uppercase transforms. This requested trial overrides the usual Roboto label font. Large headings unchanged. Not committed or published.
+
+- 2026-12-16 (local project metadata typography): matched the year, category and role labels to the section labels using the same system monospace stack, 14px size, normal weight, 0.04em tracking and muted gray. Not committed or published.
+
+- 2026-12-16 (local label font correction): she requested Roboto as in the design system. Replaced the trial monospace font with Roboto for project section labels, TL;DR labels, screen explanation labels and year/category/role metadata. Retained 14px size, normal capitalization, muted gray and 0.04em tracking. Supersedes the monospace trial notes above. Not committed or published.
+
+- 2026-12-16 (local spacing and label sizing): widened inner-page side margins to clamp(64px, 22vw, 280px) on desktop and 28px on mobile, including project titles and More work. Increased project section and TL;DR labels from 14px to 16px in Roboto; year/category/role remain 14px. Not committed or published.
+
+- 2026-12-16 (local right gutter navigation trial): added stacked Previous project and Next project text links in the right gutter at desktop widths (1200px+), aligned with the eyebrow. Destination names appear in native hover tooltips. Navigation follows existing project order and fades with the section rail before the footer. Mobile retains its existing controls. Moved title initialization before navigation generation so the local project-label addition builds correctly. Not committed or published.
+
+- 2026-12-16 (local right navigation styling correction): reused the design system project navigation button classes (proj-nav-btn, proj-nav-name, link-label) for blue text and underline on hover. Both arrows now follow their labels, using the design system Tabler icons. Removed the custom muted text style. Not committed or published.
+
+- 2026-12-16 (local right navigation trial removed): removed the right-gutter previous/next project buttons and their CSS/JS at her request. Existing mobile navigation and left section menu retained. Not committed or published.
+
+- 2026-12-16 publication authorized: she requested “make it live” after removing the right-gutter buttons. Final changes: left-aligned project headers; project title above the top-aligned section rail; wider inner-page gutters; normal-case 16px Roboto section labels and matching 14px metadata. Full Notion build completed (16 pages, no fetch/download errors). JavaScript syntax, menu positioning checks and diff checks pass. Site validation reports only the documented missing installations demo image and outdated homepage featured-link assertion.
