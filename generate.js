@@ -657,7 +657,12 @@ function coverHtml(slug) {
   return mount ? `<span class="hp-cover">${img}${mount}</span>` : img;
 }
 
-// Design principles as numbered cards (the layout from her Intuit deck).
+// Shared TL;DR-style principle card. Number and tag use the small-text style.
+function principleCard(title, text, tag, index) {
+  return `<p><span class="pr-num">${String(index + 1).padStart(2, '0')}</span><span class="proj-tldr-col-label">${title}</span>${text}${tag ? `<span class="pr-tag">${tag}</span>` : ''}</p>`;
+}
+
+// Design principles reuse the TL;DR component in four desktop columns.
 // Notion shape: an "h3 Design principles", an optional bridge line, then a list whose items read
 // "**Title** sentence | Tag" (the tag after " | " is optional). The cards run full width, so a
 // two-column "Research | Design principles" block is split: Research stays, the cards go under it.
@@ -680,9 +685,9 @@ function splitRules(html) {
     if (sm) { title = sm[1]; text = sm[2]; }
     else { const dm = /^([^.]+?)\.\s+([\s\S]*)$/.exec(it); title = dm ? dm[1] : it; text = dm ? dm[2] : ''; }
     title = title.replace(/[.:]\s*$/, '').trim();
-    return `<div class="pr-card"><span class="pr-num">${String(i + 1).padStart(2, '0')}</span><p class="pr-title">${title}</p><p class="pr-text">${text.trim()}</p>${tag ? `<span class="pr-tag">${tag}</span>` : ''}</div>`;
+    return principleCard(title, text.trim(), tag, i);
   }).join('');
-  const cardsHtml = `<h3>Design principles</h3>\n${between.trim() ? between : ''}<div class="proj-rules" data-cols="${items.length}">${cards}</div>\n`;
+  const cardsHtml = `<h3>Design principles</h3>\n${between.trim() ? between : ''}<div class="proj-tldr proj-principles"><div class="proj-tldr-grid" data-cols="${items.length}">${cards}</div></div>\n`;
   return { before: html.slice(0, hm.index), after: html.slice(afterH + lm.index + lm[0].length), cards: cardsHtml };
 }
 
@@ -1416,15 +1421,13 @@ function designSystemPage(notionConnected) {
     { hex: '#22c55e', name: 'Available', usage: 'Availability dot only' },
   ];
   const typeRows = [
-    { sample: 'AI Credits Wallet',           spec: '54px / 700 / −0.03em / Plus Jakarta Sans', where: 'Project page title (.proj-title-m)',                                  style: 'font-size:54px;font-weight:700;letter-spacing:-0.03em;color:#0a0a0a;line-height:1.1;font-family:Plus Jakarta Sans,sans-serif' },
-    { sample: 'Featured project',            spec: 'clamp(24–40px) / 700 / −0.03em / Plus Jakarta Sans', where: 'Featured project title (.feat-title)',                        style: 'font-size:40px;font-weight:700;letter-spacing:-0.03em;color:#0a0a0a;line-height:1.1;font-family:Plus Jakarta Sans,sans-serif' },
-    { sample: 'Design system',               spec: '32px / 700 / −0.02em / Roboto',             where: 'Inner page h1, footer statement, project section headings (.inner-content h1, .footer-statement, .proj-content h2)', style: 'font-size:32px;font-weight:700;letter-spacing:-0.02em;color:#0a0a0a' },
-    { sample: 'Senior UX designer.',         spec: '28px / 500 / −0.01em / Plus Jakarta Sans', where: 'Homepage lede (.lede)',                                               style: 'font-size:28px;font-weight:500;letter-spacing:-0.01em;color:#0a0a0a;font-family:Plus Jakarta Sans,sans-serif' },
-    { sample: 'I planned and rebuilt a stale internal review tool.', spec: '16px / 400 / Roboto / lh 1.7 / #555, on grey #f5f5f5 cards, title 16px / 600 / Plus Jakarta Sans', where: 'TL;DR cards (.proj-tldr p)', style: 'font-size:16px;color:#555;line-height:1.7' },
-    { sample: 'Transparent AI usage billing across the platform.', spec: '20px / 500 / Roboto (sub-headings in Plus Jakarta Sans)', where: 'Project subtitle, CV role titles (.proj-subtitle, .cv-title). Project sub-headings (.proj-content h3) are Plus Jakarta Sans 20px / 700', style: 'font-size:20px;font-weight:500;color:#0a0a0a;line-height:1.4' },
-    { sample: 'Body copy — project content, about, contact, work rows.', spec: '16px / 400 / Roboto / lh 1.7 / #555', where: 'All body and secondary text (.proj-intro, .proj-content p, .proj-body, .row-title, .cv-desc, .cv-years, .contact-intro)', style: 'font-size:16px;color:#555;line-height:1.7' },
-    { sample: 'FEATURED WORK · EXPERIENCE',  spec: '14px / 400 / uppercase / 0.07–0.08em',   where: 'Section labels, about page section labels, TL;DR label (.section-label, .more-label, .about-notion h2, .proj-tldr-label)', style: 'font-size:14px;letter-spacing:0.07em;text-transform:uppercase;color:#555' },
-    { sample: 'Nav links, years, tags, meta', spec: '14px / 400 / Roboto',                    where: 'Nav links, row meta, tag labels, footer text',                          style: 'font-size:14px;color:#555' },
+    { sample: 'Project page title', spec: '48px / 700 / Plus Jakarta Sans / lh 1.1', where: 'Page title. On phones, reuses 32px section title; condensed header reuses 20px subheading.', style: "font:700 48px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.03em;color:#0a0a0a" },
+    { sample: 'Section title', spec: '32px / 700 / Plus Jakarta Sans / lh 1.2', where: 'All project section titles, including titles inside columns (.proj-h2-title).', style: "font:700 32px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#0a0a0a" },
+    { sample: 'Subheading', spec: '20px / 700 / Plus Jakarta Sans / lh 1.3', where: 'Project subheadings and Design principles heading.', style: "font:700 20px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#0a0a0a" },
+    { sample: 'Card title', spec: '16px / 600 / Plus Jakarta Sans / lh 1.4', where: 'TL;DR, principle and product-area card titles; result labels.', style: "font:600 16px/1.4 'Plus Jakarta Sans',sans-serif;color:#0a0a0a" },
+    { sample: 'Body text and project subtitles.', spec: '16px / 400 / Roboto / lh 1.7', where: 'Project body, bullets, descriptions, quotations and subtitles.', style: 'font:400 16px/1.7 Roboto,sans-serif;color:#555' },
+    { sample: 'Body emphasis', spec: '16px / 700 / Roboto / lh 1.7', where: 'Bold text in bullets and product-area emphasis.', style: 'font:700 16px/1.7 Roboto,sans-serif;color:#555' },
+    { sample: 'Small text: 01, captions, tags and section labels', spec: '14px / 400 / Roboto / lh 1.5', where: 'Principle numbers, section labels, captions, metadata, tags and updated date.', style: 'font:400 14px/1.5 Roboto,sans-serif;color:#555' },
   ];
   const spacings = [
     { token: '--sp-1', val: '4px',  usage: 'Tight gaps' },
@@ -1471,6 +1474,7 @@ function designSystemPage(notionConnected) {
   const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const changelog = [
+    { date: '16 Dec 2026', change: 'Projects use seven text styles with 32px section titles. Design principles reuse gray TL;DR cards with small numbers and four desktop columns, two on tablets and one on phones. About uses the shared numbered section navigation.' },
     { date: '31 Oct 2026', change: 'Homepage About me snippet below the project list: title, facts and links from the Notion Homepage page, summary from the first About paragraph. Bordered box with three fact blocks; stacks below 960px with no dividers. About, View and previous/next project links stay blue and underline only their text on hover' },
     { date: '31 Oct 2026', change: 'Homepage: separate featured cards removed; featured projects are the first, bigger rows of the list (.row-feat, Jakarta clamp(24-32px)/700, subtitle always visible). Years and feature stars removed from all rows. Row titles Plus Jakarta Sans 500. Regular rows get random hover colour pairs. Intro Jakarta 500 clamp(28-44px). Footer links and tagline white' },
     { date: '12 Oct 2026', change: 'TL;DR box added to project pages: 0.5px #d0d0d0 border, 8px radius, 40px padding, label 14px uppercase #555, one column per sentence (up to three) in Plus Jakarta Sans 500, stacked on mobile' },
@@ -1537,7 +1541,7 @@ function designSystemPage(notionConnected) {
       </div>
 
       <div class="ds-section">
-        <span class="ds-section-title">Typography</span>
+        <span class="ds-section-title">Project typography: seven styles</span>
         ${typeHtml}
       </div>
 
@@ -1630,9 +1634,21 @@ function designSystemPage(notionConnected) {
           </div>
 
           <div class="ds-comp-block">
-            <span class="ds-comp-label">TL;DR box (project page, one column per sentence, up to three)</span>
+            <span class="ds-comp-label">TL;DR cards: gray surface, 20px padding, 8px corners, 24px gap</span>
             <div class="ds-comp-demo proj-content" style="padding:24px;">
-              <div class="proj-tldr" style="margin:0;"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p>What was done, in one sentence.</p><p>How it was reached, in one sentence.</p><p>The outcome, in one sentence.</p></div></div>
+              <div class="proj-tldr" style="margin:0;"><span class="proj-tldr-label">TL;DR</span><div class="proj-tldr-grid" data-cols="3"><p><span class="proj-tldr-col-label">The problem</span>What needed to change, in one sentence.</p><p><span class="proj-tldr-col-label">Process</span>How it was reached, in one sentence.</p><p><span class="proj-tldr-col-label">The result</span>The outcome, in one sentence.</p></div></div>
+            </div>
+          </div>
+
+          <div class="ds-comp-block" id="principle-cards">
+            <span class="ds-comp-label">Design principles: TL;DR cards, four columns on desktop</span>
+            <div class="ds-comp-demo proj-content" style="padding:24px;">
+              <div class="proj-tldr proj-principles"><div class="proj-tldr-grid" data-cols="4">${[
+                ['Start with the user', 'Base the direction on observed needs.', 'Relevance'],
+                ['Make it clear', 'Explain choices and the next step.', 'Clarity'],
+                ['Keep it consistent', 'Reuse familiar patterns across surfaces.', 'Consistency'],
+                ['Keep it focused', 'Show what the user needs for this task.', 'Simplicity'],
+              ].map((item, i) => principleCard(...item, i)).join('')}</div></div>
             </div>
           </div>
 

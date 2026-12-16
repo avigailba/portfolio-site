@@ -836,9 +836,9 @@ if (document.getElementById('playFrame')) {
   }, { passive: true });
 })();
 
-// Project contents: project label aligned with the eyebrow in the left gutter.
+// Shared contents rail: numbered sections for project and About pages.
 (function() {
-  var toc = document.querySelector('.proj-page .toc');
+  var toc = document.querySelector('.proj-page .toc, .about-toc');
   if (!toc) return;
   var links = Array.from(toc.querySelectorAll('a[href^="#"]'));
   var sections = links.map(function(a) {
@@ -847,7 +847,7 @@ if (document.getElementById('playFrame')) {
   if (!sections.length) return;
 
   var header = document.getElementById('site-header');
-  var eyebrow = document.querySelector('.proj-tags-m');
+  var eyebrow = document.querySelector('.proj-tags-m, .cv-page h1');
   var footer = document.querySelector('.site-footer');
   var wide = window.matchMedia('(min-width: 1200px)');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -904,54 +904,13 @@ if (document.getElementById('playFrame')) {
   if (window.ResizeObserver) {
     var observer = new ResizeObserver(update);
     observer.observe(toc);
-    var content = document.querySelector('.proj-content');
+    var content = document.querySelector('.proj-content, .cv-page');
     if (content) observer.observe(content);
     if (header) observer.observe(header);
   }
   update();
 })();
 
-
-// About page contents rail: highlight the section in view, select a clicked item at once
-(function() {
-  var toc = document.querySelector('.about-toc');
-  if (!toc) return;
-  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
-  var sections = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
-  if (!sections.length) return;
-  var lockUntil = 0;
-  function activate(section) {
-    links.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + section.id); });
-  }
-  links.forEach(function(a) {
-    a.addEventListener('click', function() {
-      var target = document.getElementById(a.getAttribute('href').slice(1));
-      if (!target) return;
-      lockUntil = Date.now() + 1200;
-      activate(target);
-    });
-  });
-  // Line the rail's title up with the page title, then let it stick under the header once the page scrolls past
-  var h1 = document.querySelector('.cv-page h1');
-  var hdr = document.getElementById('site-header');
-  function place() {
-    if (!h1) return;
-    var base = h1.getBoundingClientRect().top + window.scrollY + 4;
-    var min = (hdr ? hdr.offsetHeight : 102) + 16;
-    toc.style.top = Math.max(base - window.scrollY, min) + 'px';
-  }
-  place();
-  window.addEventListener('scroll', place, { passive: true });
-  window.addEventListener('resize', place, { passive: true });
-  function update() {
-    if (Date.now() < lockUntil) return;
-    var current = sections[0];
-    sections.forEach(function(s) { if (s.getBoundingClientRect().top <= window.innerHeight * 0.3) current = s; });
-    activate(current);
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-})();
 
 // Homepage hero word drum: the bold role on line 1 changes, then the bold phrase after "working".
 // The old phrase slides up and fades while the new one springs in from below (spring motion, see roll()).
