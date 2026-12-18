@@ -1700,6 +1700,8 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
   :is(.proj-page, .about-page) .toc .pa-num { min-width: 2ch; opacity: .7; }
   :is(.proj-page, .about-page) .toc-project-links { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ebebeb; display: grid; gap: 2px; }
   :is(.proj-page, .about-page) .toc a.active .pa-num { color: #2b6cff; opacity: 1; }
+  :is(.proj-page, .about-page) .toc a.toc-adj, :is(.proj-page, .about-page) .toc a.toc-adj:hover { gap: 4px; color: #2b6cff; }
+  :is(.proj-page, .about-page) .toc a.toc-adj:hover .pa-label { text-decoration: underline; text-underline-offset: 3px; }
   .proj-page .proj-content h2[id], .proj-page .proj-content h3[id], .proj-page .proj-content #sec-tldr {
     scroll-margin-top: calc(var(--site-header-height, 102px) + 24px);
   }
