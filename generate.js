@@ -34,6 +34,7 @@ const REVIEW_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(p
 const INSTALLS_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.css'))).digest('hex').slice(0, 10);
 
 const notion = new Client({ auth: process.env.NOTION_API_KEY });
+const VTB_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'vtb/vtb.js'))).update(fs.readFileSync(path.join(__dirname, 'vtb/vtb.css'))).digest('hex').slice(0, 10);
 const ROOT_PAGE_ID      = '9e31791fdedf4048bb784d0cbae06e51';
 const ABOUT_PAGE_ID     = '36e35a9ccf7a81f6953dcab2aebb27fc';
 const CV_EXPORT_URL     = 'https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf';
@@ -59,6 +60,7 @@ const NOTION_ID_TO_SLUG = {
   '9053adab5f3144159fc991711d4e82f7': 'custom-element-component-settings',
   'af4b341536b44d5495d067982a1b358c': 'api-keys-page',
   '84911e6052cd480c807e6591b58833a9': 'development-site-creation',
+  '43935a9ccf7a818ea6a2e131b96a8770': 'voice-to-brief',
 };
 const DIST        = 'dist';
 const PROJECTS_DIR = path.join(DIST, 'projects');
@@ -70,6 +72,7 @@ const stats = { pages: 0, images: 0, errors: [] };
 const PROJECT_META = {
   'app-installation-page-for-developers': { title: 'Installations Page',      subtitle: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cats: 'developer cms',         display: 'Developer tools', year: 2025, featured: true },
   'internal-app-review-system':          { title: 'App Review Platform',   subtitle: 'Replaced a spreadsheet-based review process with a structured tool', cats: 'internal cms',       display: 'Internal tools',  year: 2022, featured: true },
+  'voice-to-brief':                       { title: 'Voice to Brief Concept', homeSub: 'A mobile concept where buyers say what they need and AI turns it into a brief.', cats: 'mobile', display: 'Mobile', year: 2026, featured: true, tags: ['Mobile Concept', 'AI'], keepTitle: true },
   'ai-credits-wallet':                    { title: 'AI Credits Wallet',        subtitle: 'Transparent AI usage billing across Wix\'s developer platform', cats: 'monetisation',          display: 'Monetization',    year: 2026, featured: true },
   'developer-sale':                      { title: 'Developer Sale',           subtitle: 'A monetization campaign tool for app developers',                cats: 'developer monetisation cms', display: 'Monetization', year: 2024, featured: false },
   'app-reviews-revamp':                  { title: 'AI Review Reporting',           cats: 'developer',          display: 'Developer tools', year: 2024, featured: false },
@@ -88,6 +91,7 @@ const FEAT_ORDER = [
   'app-installation-page-for-developers',
   'internal-app-review-system',
   'ai-credits-wallet',
+  'voice-to-brief',
 ];
 
 
@@ -208,6 +212,11 @@ async function toHtml(blocks, imgPrefix = '') {
       case 'heading_3': {
         html += `<h3>${rt(b.heading_3.rich_text)}</h3>\n`;
         if (b.has_children) { const ch = await fetchBlocks(b.id); html += await toHtml(ch, imgPrefix); }
+        break;
+      }
+      case 'heading_4': {
+        // Notion's smallest heading. Only Voice to Brief uses it (screen titles inside its columns).
+        html += `<h4>${rt(b.heading_4.rich_text)}</h4>\n`;
         break;
       }
       case 'bulleted_list_item': {
@@ -589,10 +598,10 @@ function indexPage(projects, tagline, homepageBlocks = [], aboutBlocks = []) {
     const proj = bySlug[slug];
     const title   = proj?.title   || meta?.title   || slug;
     const cats    = meta?.cats    || '';
-    const catLabels = { developer: 'Developer tools', monetisation: 'Monetization', internal: 'Internal tools', cms: 'CMS' };
+    const catLabels = { developer: 'Developer tools', monetisation: 'Monetization', internal: 'Internal tools', cms: 'CMS', mobile: 'Mobile' };
     const badges = cats.split(/\s+/).filter(Boolean).map(cat => catLabels[cat] || cat);
     const year    = meta?.year    || proj?.year    || '';
-    const summary = proj?.subtitle || proj?.summary || '';
+    const summary = meta?.homeSub || proj?.subtitle || proj?.summary || ''; // homeSub: a shorter line for the home row only
     const featured = meta?.featured || false;
     const featCls = featured ? ' row-feat' : '';
     const hasCover = featured && fs.existsSync(path.join('covers', `${slug}.jpg`));
@@ -625,6 +634,7 @@ function indexPage(projects, tagline, homepageBlocks = [], aboutBlocks = []) {
           <button class="filter-btn" data-filter="monetisation">Monetization</button>
           <button class="filter-btn" data-filter="internal">Internal tools</button>
           <button class="filter-btn" data-filter="cms">CMS</button>
+          <button class="filter-btn" data-filter="mobile">Mobile</button>
         </div>
         <div class="mob-filter" id="mob-filter">
           <button class="mob-filter-btn" id="mob-filter-btn">All projects <span class="mob-filter-caret">▼</span></button>
@@ -634,6 +644,7 @@ function indexPage(projects, tagline, homepageBlocks = [], aboutBlocks = []) {
             <button class="mob-filter-opt" data-filter="monetisation">Monetization</button>
             <button class="mob-filter-opt" data-filter="internal">Internal tools</button>
             <button class="mob-filter-opt" data-filter="cms">CMS</button>
+            <button class="mob-filter-opt" data-filter="mobile">Mobile</button>
           </div>
         </div>
       </div>
@@ -653,6 +664,8 @@ const HP_COVER_MOUNTS = {
 };
 function coverHtml(slug) {
   const img = `<img class="row-cover-img" src="images/cover-${slug}.jpg" alt="" width="340" height="158" loading="lazy">`;
+  // Voice to Brief: the recording plays inside the frame on hover (hp-covers.js starts and stops it)
+  if (slug === 'voice-to-brief') return `<span class="hp-cover vtb-cov">${img}<video class="vtb-cov-anim" data-hover-play src="images/cover-voice-to-brief-rec.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></span>`;
   const mount = HP_COVER_MOUNTS[slug];
   return mount ? `<span class="hp-cover">${img}${mount}</span>` : img;
 }
@@ -827,10 +840,121 @@ function buildProblemColumns(html, statementLead = false, preserveBullets = fals
   return html.slice(0, start) + seg + html.slice(end);
 }
 
+// Voice to Brief Concept: its own layout, built from the Notion page as written (text edits stay in Notion).
+// Notion shapes it reads, section by section:
+// - The problem / Impact: text (paragraphs and a list) and one illustration last -> text and illustration side by side.
+// - "### Research": a list of "**Title** text" items -> three cards.
+// - "### Principles | ...": a list of "**Title** text | Tag" items -> numbered principle cards.
+// - "### My main bet | ...": paragraphs -> two text columns.
+// - "### The role of AI | ...": a 4-column block, each column an illustration and a "**Title** text" paragraph -> cards.
+// - "### Flow | ..." and "### UI | ...": an intro paragraph, then one 2-column block per screen:
+//   left column "#### Screen title", a short paragraph and a list; right column the screen image(s).
+//   Flow becomes a slideshow (vtb.js), UI becomes framed rows. Delivery: paragraphs in one column.
+function buildVoiceToBrief(html) {
+  const img = fig => {
+    const m = /<img ([^>]*?)\s*\/?>/.exec(fig);
+    return m ? m[1] : '';
+  };
+  const illus = (fig, cls) => {
+    const a = img(fig);
+    const src = (/src="([^"]*)"/.exec(a) || [])[1] || '';
+    const wh = (/ width="\d+" height="\d+"/.exec(a) || [''])[0];
+    return `<img class="${cls}" src="${src}" alt=""${wh} loading="lazy">`;
+  };
+  const items = ul => [...ul.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1].trim());
+  const titled = it => { const m = /^\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*)$/.exec(it); return m ? [m[1].trim(), m[2].trim()] : ['', it]; };
+  const cards = (cols, list) => `<div class="proj-tldr proj-principles vtb-cards"><div class="proj-tldr-grid" data-cols="${cols}">${list.join('')}</div></div>`;
+  const bulletList = h => h.replace(/<ul>/g, '<ul class="vtb-bet-list">');
+  const tight = h => h.replace(/\s*\n\s*/g, ' ').trim();
+
+  // Text plus the section's last figure, side by side
+  const illRow = body => {
+    const figs = body.match(/<figure class="proj-img">[\s\S]*?<\/figure>/g);
+    if (!figs) return body;
+    const last = figs[figs.length - 1];
+    const text = tight(body.replace(last, ''));
+    const left = /<p>/.test(text) ? `<div class="vtb-bet-copy vtb-prob">${bulletList(text)}</div>` : bulletList(text);
+    return `<div class="vtb-illrow vtb-illrow-wide">${left}${illus(last, 'vtb-ill-wide')}</div>\n`;
+  };
+
+  // One 2-column Notion block per screen
+  const steps = body => [...body.matchAll(/<div class="col-layout col-2"><div class="col">([\s\S]*?)<\/div><div class="col">([\s\S]*?)<\/div><\/div>/g)].map(m => {
+    const left = m[1];
+    const title = ((/<h4>([\s\S]*?)<\/h4>/.exec(left) || [])[1] || '').trim();
+    const rest = left.replace(/<h4>[\s\S]*?<\/h4>/, '').trim();
+    const sub = /^<p>([\s\S]*?)<\/p>/.exec(rest);
+    const after = sub ? rest.slice(sub[0].length) : rest;
+    const figs = m[2].match(/<figure class="proj-img">[\s\S]*?<\/figure>/g) || [];
+    return {
+      title,
+      text: tight(`<h3>${title}</h3> ${sub ? `<p class="vtb-step-sub">${sub[1]}</p>` : ''} ${after}`),
+      figs: figs.map(tight).join(''),
+      n: figs.length
+    };
+  });
+  const introOf = body => (/^\s*(<p>[\s\S]*?<\/p>)/.exec(body) || ['', ''])[1];
+
+  const sub = {
+    research: body => {
+      const intro = introOf(body);
+      const ul = (/<ul>([\s\S]*?)<\/ul>/.exec(body) || [])[0] || '';
+      return `${intro}\n${cards(3, items(ul).map(it => { const [t, x] = titled(it); return `<p><span class="proj-tldr-col-label">${t}</span>${x}</p>`; }))}\n`;
+    },
+    principles: body => {
+      const ul = (/<ul>([\s\S]*?)<\/ul>/.exec(body) || [])[0] || '';
+      const list = items(ul).map((it, i) => {
+        const parts = it.split(/\s+\|\s+/); const tag = parts.length > 1 ? parts.pop().replace(/<[^>]+>/g, '').trim() : '';
+        const [t, x] = titled(parts.join(' | '));
+        return principleCard(t.replace(/[.:]\s*$/, ''), x, tag, i);
+      });
+      return `<div class="proj-tldr proj-principles"><div class="proj-tldr-grid" data-cols="${list.length}">${list.join('')}</div></div>\n`;
+    },
+    bet: body => `<div class="vtb-bet-copy vtb-2col">${tight(body)}</div>\n`,
+    ai: body => {
+      const cols = [...body.matchAll(/<div class="col">([\s\S]*?)<\/div>(?=<div class="col">|<\/div>)/g)].map(m => m[1]);
+      return cards(cols.length, cols.map(c => {
+        const f = (/<figure class="proj-img">[\s\S]*?<\/figure>/.exec(c) || [''])[0];
+        const p = (/<p>([\s\S]*?)<\/p>/.exec(c) || [])[1] || '';
+        const [t, x] = titled(p);
+        return `<p>${f ? illus(f, 'vtb-robot') : ''}<span class="proj-tldr-col-label">${t}</span>${x}</p>`;
+      })) + '\n';
+    },
+    flow: body => {
+      const st = steps(body);
+      const chips = st.map((s, i) => `<button class="vtb-chip" data-i="${i}">${i + 1} &#183; ${s.title}</button>`).join('');
+      const texts = st.map((s, i) => `<div class="vtb-step-text vtb-slide" data-i="${i}">${s.text}</div>`).join('');
+      const pics = st.map((s, i) => `<div class="vtb-ph vtb-slide-p" data-i="${i}" data-n="${s.n}">${s.figs}</div>`).join('');
+      return `${introOf(body)}\n<div class="vtb-ss"><div class="vtb-ss-left"><div class="vtb-chips">${chips}</div><div class="vtb-ss-texts">${texts}</div><div class="vtb-ss-nav"><button class="vtb-ss-btn" data-d="-1" aria-label="Previous screen">&#8592;</button><span class="vtb-ss-count"></span><button class="vtb-ss-btn" data-d="1" aria-label="Next screen">&#8594;</button></div></div><div class="vtb-ss-pics">${pics}</div></div>\n`;
+    },
+    ui: body => `${introOf(body)}\n<div class="vtb-uiset">${steps(body).map(s => `<div class="vtb-step"><div class="vtb-step-text">${s.text}</div><div class="vtb-ph" data-n="${s.n}">${s.figs}</div></div>`).join('')}</div>\n`
+  };
+  const subKind = h3 => {
+    const t = h3.replace(/<[^>]+>/g, '').split(/\s+\|\s+/)[0].trim().toLowerCase();
+    return { 'research': 'research', 'principles': 'principles', 'my main bet': 'bet', 'the role of ai': 'ai', 'flow': 'flow', 'ui': 'ui' }[t];
+  };
+
+  // Walk the h2 sections; inside each, the h3 sub-sections
+  return html.replace(/(<h2>([\s\S]*?)<\/h2>\n?)([\s\S]*?)(?=<h2>|$)/g, (m, h2, h2text, body) => {
+    const label = h2text.replace(/<[^>]+>/g, '').split(/\s+\|\s+/)[0].trim().toLowerCase();
+    if (!/<h3>/.test(body)) {
+      if (label === 'the problem' || label.startsWith('impact')) return h2 + illRow(body);
+      if (label === 'delivery') return h2 + `<div class="vtb-bet-copy">${tight(body)}</div>\n`;
+      return m;
+    }
+    const lead = body.slice(0, body.indexOf('<h3>'));
+    const parts = body.slice(lead.length).replace(/(<h3>[\s\S]*?<\/h3>\n?)([\s\S]*?)(?=<h3>|$)/g, (mm, h3, sb) => {
+      const k = subKind(h3);
+      return k ? h3 + sub[k](sb) : mm;
+    });
+    return h2 + lead + parts;
+  });
+}
+
 function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   const prefix = '../';
   const meta  = PROJECT_META[proj.slug] || {};
-  const title = titleCase(proj.title || meta.title || 'Project');
+  // Voice to Brief keeps its title as written ("Voice to Brief Concept", small "to")
+  const title = meta.keepTitle ? meta.title : titleCase(proj.title || meta.title || 'Project');
 
   // Per-slug content post-processing
   let contentHtml = proj.contentHtml;
@@ -890,7 +1014,9 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
     }
   }
   // Design principles written flat (not in columns) also become cards; Results become a lead plus labelled rows
-  if (contentHtml) {
+  if (contentHtml && proj.slug === 'voice-to-brief') {
+    contentHtml = buildVoiceToBrief(contentHtml);
+  } else if (contentHtml) {
     const rules = splitRules(contentHtml);
     if (rules) contentHtml = rules.before + rules.cards + rules.after;
     contentHtml = markShotLayouts(contentHtml);
@@ -995,6 +1121,16 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   }
 
 
+  // Voice to Brief Concept: the recording-to-cards video plays in the hero on desktop; the page's own CSS and JS (vtb/).
+  // The Notion hero image stays right after it as the fallback: phones, reduced motion, or if the video fails.
+  if (contentHtml && proj.slug === 'voice-to-brief' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
+    contentHtml = contentHtml.replace('<figure class="proj-img proj-hero">',
+      '<link rel="stylesheet" href="../vtb/vtb.css?v=' + VTB_VERSION + '">' +
+      '<div class="proj-img proj-hero proj-hero-live vtb-hv"><video muted loop playsinline preload="none" aria-hidden="true" data-src="../vtb/vtb-hero.mp4" width="1440" height="770"></video></div>' +
+      '<script src="../vtb/vtb.js?v=' + VTB_VERSION + '" defer></script>\n' +
+      '<figure class="proj-img proj-hero proj-hero-still">');
+  }
+
   // "Last updated" line under the Bottom line section (project pages only), from the page's Notion last-edited time
   if (contentHtml && proj.lastEdited) {
     const d = new Date(proj.lastEdited);
@@ -1012,7 +1148,7 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   // followed by a figcaption or proj-img, which marks the transition from process text to screens).
   // Skip pages that already have a Screens heading, have a custom layout, or are numbered-feature pages.
   // Pages that keep a "Solution" heading as written in Notion (not renamed to Screens).
-  const SKIP_SCREENS = new Set(['ai-credits-wallet', 'app-pricing-page-projects', 'app-installation-page-for-developers']);
+  const SKIP_SCREENS = new Set(['voice-to-brief', 'ai-credits-wallet', 'app-pricing-page-projects', 'app-installation-page-for-developers']);
   if (contentHtml && !SKIP_SCREENS.has(proj.slug) && !/>\s*Screens\s*</.test(contentHtml) && !/<h2>\s*Solution[^<]*<\/h2>/.test(contentHtml)) {
     if (contentHtml.includes('<h2><strong>Solution</strong></h2>')) {
       contentHtml = contentHtml.replace('<h2><strong>Solution</strong></h2>', '<h2>Screens</h2>');
@@ -1093,6 +1229,7 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
     if (proj.slug === 'app-collections-internal-manager') ['Design decisions', 'What was missing', 'Creating a collection', 'Managing a collection', 'Next steps'].forEach(t => subsectionTitles.add(t));
     if (proj.slug === 'payouts-page') ['How developers got their data', 'What developers asked for', 'Design decisions', 'Transactions and exports', 'Empty states', 'Challenges', 'Next steps'].forEach(t => subsectionTitles.add(t));
     if (proj.slug === 'refund-flow') ['What had to be decided', 'Design decisions', 'The flow, step by step', 'Closer look at the modal', 'Challenges', 'Next steps'].forEach(t => subsectionTitles.add(t));
+    if (proj.slug === 'voice-to-brief') ['Research', 'Flowchart'].forEach(t => subsectionTitles.add(t));
     if (proj.slug === 'ai-credits-wallet') {
       subsectionTitles.add('Where users see their credits');
       subsectionTitles.add('Behind the scenes');
@@ -1111,8 +1248,8 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   }
 
   const year  = meta.year  || proj.year;
-  const CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetization', cms: 'CMS', internal: 'Internal tools' };
-  const catHtml = (meta.cats || '').split(' ').filter(Boolean)
+  const CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetization', cms: 'CMS', internal: 'Internal tools', mobile: 'Mobile' };
+  const catHtml = meta.tags ? meta.tags.map(t => `<span class="pm">${t}</span>`).join('<span class="psep">·</span>') : (meta.cats || '').split(' ').filter(Boolean)
     .map(c => `<span class="pm">${CAT_LABELS[c] || c}</span>`).join('<span class="psep">·</span>')
     || `<span class="pm">${meta.display || 'Product design'}</span>`;
 
@@ -1961,6 +2098,14 @@ async function build() {
     if (!fs.existsSync(hpDst)) fs.mkdirSync(hpDst, { recursive: true });
     fs.readdirSync(hpSrc).forEach(f => fs.copyFileSync(path.join(hpSrc, f), path.join(hpDst, f)));
     console.log('  ✓ hp-covers/');
+  }
+  // Voice to Brief Concept: page CSS, JS and hero video
+  const vtbSrc = path.join(__dirname, 'vtb');
+  if (fs.existsSync(vtbSrc)) {
+    const vtbDst = path.join(DIST, 'vtb');
+    if (!fs.existsSync(vtbDst)) fs.mkdirSync(vtbDst, { recursive: true });
+    fs.readdirSync(vtbSrc).forEach(f => fs.copyFileSync(path.join(vtbSrc, f), path.join(vtbDst, f)));
+    console.log('  ✓ vtb/');
   }
   // AI Credits Wallet hero animation files
   const chSrc = path.join(__dirname, 'credits-hero');

@@ -1,13 +1,14 @@
 /* Homepage covers on the featured rows (desktop).
-   At rest: the original cover image in its frame. On hover: the image fades out and a frameless, full-height
-   grid of the project's screens fades in and drifts. Phones keep the image only. */
+   At rest: the original cover image in its frame. On hover: the image fades out and a grid of the project's
+   screens fades in and drifts inside the same frame. Phones keep the image only. */
 .row-cover { position: relative; }
-.hp-cover { flex: none; width: 340px; height: 158px; margin-left: 8px; }
+.hp-cover { position: relative; flex: none; width: 340px; height: 158px; margin-left: 8px; }
 .hp-cover .row-cover-img { width: 100%; height: 100%; margin: 0; transition: opacity 0.3s ease; }
 
-/* The live layer sits on the row, border to border (left and width are set by hp-covers.js) */
-.hp-cover .hg, .hp-cover .ch.is-cover {
-  position: absolute; top: 0; bottom: 0; left: var(--l, auto); width: var(--w, 400px); height: auto; right: auto; /* --l and --w from hp-covers.js */
+/* The live layer fills the cover's frame: same box, corner radius and hairline as the still image */
+.hp-cover .hg, .hp-cover .ch.is-cover, .hp-cover .vtb-cov-anim {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  border-radius: 6px; box-shadow: inset 0 0 0 0.5px #ebebeb;
   opacity: 0; transition: opacity 0.3s ease; pointer-events: none; overflow: hidden;
 }
 .row-cover:hover .hp-cover .is-built { opacity: 0.6; }
@@ -27,6 +28,11 @@
 .hg-card { display: block; height: auto; max-width: none; border-radius: 8px; border: 0; box-shadow: 0 0 0 0.5px rgba(0, 6, 36, 0.08), 0 8px 20px -6px rgba(16, 28, 72, 0.22); }
 
 /* AI Credits uses the wallet grid from credits-hero in cover mode, without its own backdrop */
-.hp-cover .ch.is-cover { background: transparent; border-radius: 0; margin: 0; aspect-ratio: auto; }
+.hp-cover .ch.is-cover { background: transparent; border-radius: 6px; margin: 0; aspect-ratio: auto; }
 
-@media (max-width: 768px) { .hp-cover { display: contents; } .hp-cover .hg, .hp-cover .ch { display: none; } }
+/* Voice to Brief: a video of the recording screen instead of a grid (started and stopped on hover by hp-covers.js) */
+.hp-cover .vtb-cov-anim { object-fit: cover; object-position: center top; }
+.hp-cover .vtb-cov-anim.is-on { opacity: 1; }
+.row-cover:hover .hp-cover:has(.vtb-cov-anim.is-on) .row-cover-img { opacity: 0; }
+
+@media (max-width: 768px) { .hp-cover { display: contents; } .hp-cover .hg, .hp-cover .ch, .hp-cover .vtb-cov-anim { display: none; } }

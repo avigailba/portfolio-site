@@ -78,41 +78,21 @@
     }
     go();
     if (mq.addEventListener) mq.addEventListener('change', go);
-    // Re-place whenever a row changes size (window resize, fonts loading)
-    place();
-    window.addEventListener('resize', place);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(place);
-      document.querySelectorAll('.row-cover').forEach(function (r) { ro.observe(r); });
-    }
-    // And right when a row is hovered, so the grid always appears in the right place
-    document.querySelectorAll('.row-cover').forEach(function (r) { r.addEventListener('mouseenter', place); });
+    // Video covers (Voice to Brief): play while the row is hovered, from the start; stop on leave
+    document.querySelectorAll('.hp-cover video[data-hover-play]').forEach(function (v) {
+      var row = v.closest('.row') || v;
+      row.addEventListener('mouseenter', function () {
+        if (!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        v.preload = 'auto';
+        try { v.currentTime = 0; } catch (e) {}
+        v.classList.add('is-on');
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.classList.remove('is-on'); });
+      });
+      row.addEventListener('mouseleave', function () { v.pause(); v.classList.remove('is-on'); });
+    });
   }
 
-  // The live layer runs the row's full height and fills the width between the text and "View →"
-  // Every featured row gets the same box, starting after the widest text, so the grids line up row to row
-  // (set as --l and --w on .hp-cover, used by hp-covers.css)
-  function place() {
-    var covers = document.querySelectorAll('.hp-cover'), textRight = 0;
-    covers.forEach(function (m) {
-      var row = m.closest('.row');
-      if (!row) return;
-      var rr = row.getBoundingClientRect();
-      row.querySelectorAll('.rmain > *').forEach(function (el) { textRight = Math.max(textRight, el.getBoundingClientRect().right - rr.left); });
-    });
-    covers.forEach(function (m) {
-      var row = m.closest('.row');
-      if (!row) return;
-      var rr = row.getBoundingClientRect();
-      var arr = row.querySelector('.row-arr');
-      var right = arr ? arr.getBoundingClientRect().left - rr.left - 24 : rr.width;
-      // Never cover "View →"; if the space is narrow, the grid moves closer to the text instead
-      var left = Math.max(0, Math.min(textRight + 56, right - 340));
-      m.style.setProperty('--l', left + 'px');
-      m.style.setProperty('--w', (right - left) + 'px');
-      m.classList.add('is-placed');
-    });
-  }
+  // The live layers fill the cover's frame (hp-covers.css), so nothing needs placing
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

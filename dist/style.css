@@ -329,6 +329,7 @@ nav .nav-email:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; 
 .row[data-cat~="monetisation"] { --accent: #0aa17a; --accent-2: #00c896; }
 .row[data-cat~="internal"]     { --accent: #8b5cf6; --accent-2: #ec4899; }
 .row[data-cat~="cms"]          { --accent: #f4660b; --accent-2: #ffb000; }
+.row[data-cat~="mobile"]       { --accent: #e5484d; --accent-2: #f59e0b; }
 /* Featured rows take their first category's colours (Installations blue, App Review purple), not the shared CMS orange */
 .row.row-feat[data-cat^="developer"] { --accent: #2b6cff; --accent-2: #0ea5e9; }
 .row.row-feat[data-cat^="internal"]  { --accent: #8b5cf6; --accent-2: #ec4899; }
@@ -390,6 +391,10 @@ nav .nav-email:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; 
 .row:hover .rsub { opacity: 1; }
 .row-year { font-size: 14px; color: #555; flex-shrink: 0; min-width: 36px; text-align: right; }
 .row-arr { font-size: 14px; color: #2b6cff; opacity: 1; flex-shrink: 0; }
+/* No "View" on desktop: the whole row is the link (phones keep .mob-row-foot) */
+.row-arr { display: none; }
+/* Side padding inside rows (desktop), now that there is no "View" column */
+@media (min-width: 769px) { .row, .row.row-feat { padding-left: 24px; padding-right: 24px; } }
 .cat-tag {
   font-size: 15px;
   color: #555;
