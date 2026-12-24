@@ -439,6 +439,14 @@ nav .nav-email:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; 
 .ft-contact .ft-link { display: block; padding: 8px 0; }
 .ft-more { display: inline; }
 .footer-bottom { margin: 56px 0 0; font: 400 14px/1.5 Roboto, sans-serif; color: #fff; }
+/* Match the desktop content grid: intro 6 columns, experience 3, contact 3. */
+@media (min-width: 769px) {
+  .site-footer { padding-inline: var(--inner-page-inset); }
+  .footer-grid { column-gap: 32px; }
+  .ft-main { grid-column: 1 / span 6; }
+  .ft-facts { grid-column: 7 / span 6; column-gap: 32px; }
+  .ft-contact { padding-left: 0; }
+}
 @media (max-width: 768px) {
   .ft-main, .ft-facts { grid-column: span 12; }
   .ft-facts { grid-template-columns: minmax(0, 1fr); }

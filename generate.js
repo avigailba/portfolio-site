@@ -1618,6 +1618,7 @@ function designSystemPage(notionConnected) {
   const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const changelog = [
+    { date: '24 Dec 2026', change: 'Desktop footer uses the content inset and the shared 12-column grid with 32px gutters: intro spans six columns, Experience and Contact span three each. Mobile footer remains unchanged. Fixed the desktop section-menu anchor so hidden mobile tags cannot move it while scrolling.' },
     { date: '24 Dec 2026', change: 'Desktop project headers use large fluid titles, bold summaries and a Role / Focus / Year row. Left section menus align with the visible title top; Next and Previous use arrow prefixes beneath the sections with text-only hover. Collections Manager text/screens layouts use equal halves. Mobile headers remain unchanged.' },
     { date: '16 Dec 2026', change: 'Projects use seven text styles with 32px section titles. Design principles reuse gray TL;DR cards with small numbers and four desktop columns, two on tablets and one on phones. About uses the shared numbered section navigation.' },
     { date: '31 Oct 2026', change: 'Homepage About me snippet below the project list: title, facts and links from the Notion Homepage page, summary from the first About paragraph. Bordered box with three fact blocks; stacks below 960px with no dividers. About, View and previous/next project links stay blue and underline only their text on hover' },
