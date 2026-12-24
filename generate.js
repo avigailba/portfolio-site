@@ -1163,6 +1163,10 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   // Side anchor navigation (left margin, wide screens only). Trial: only pages listed here.
   // All project pages get the menu. Pages with fewer than three sections get none (nothing to list).
   const ANCHOR_NAV = { has: () => true };
+  const projectLinks = `<div class="toc-project-links">
+        ${nextProj ? `<a class="toc-adj" href="${nextProj.slug}.html"><span class="toc-adj-arr" aria-hidden="true">→</span><span class="pa-label">Next project</span></a>` : ''}
+        ${prevProj ? `<a class="toc-adj" href="${prevProj.slug}.html"><span class="toc-adj-arr" aria-hidden="true">←</span><span class="pa-label">Previous project</span></a>` : ''}
+  </div>`;
   let anchorNavHtml = '';
   if (contentHtml && ANCHOR_NAV.has(proj.slug)) {
     const items = [];
@@ -1202,10 +1206,6 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
         ? `<li class="pa-sub"><a href="#${i.id}"><span class="pa-label">${i.text}</span></a></li>`
         : `<li><a href="#${i.id}"><span class="pa-num">${String(++n).padStart(2, '0')}</span><span class="pa-label">${i.text}</span></a></li>`
       ).join('');
-      const projectLinks = `<div class="toc-project-links">
-        ${nextProj ? `<a class="toc-adj" href="${nextProj.slug}.html"><span class="pa-label">Next project</span><span class="toc-adj-arr" aria-hidden="true">→</span></a>` : ''}
-        ${prevProj ? `<a class="toc-adj" href="${prevProj.slug}.html"><span class="toc-adj-arr" aria-hidden="true">←</span><span class="pa-label">Previous project</span></a>` : ''}
-      </div>`;
       anchorNavHtml = `<nav class="toc" aria-label="Project sections"><span class="toc-title">${title}</span><ol>${lis}</ol>${projectLinks}</nav>`;
     }
   }
@@ -1249,9 +1249,9 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
 
   const year  = meta.year  || proj.year;
   const CAT_LABELS = { developer: 'Developer tools', monetisation: 'Monetization', cms: 'CMS', internal: 'Internal tools', mobile: 'Mobile' };
-  const catHtml = meta.tags ? meta.tags.map(t => `<span class="pm">${t}</span>`).join('<span class="psep">·</span>') : (meta.cats || '').split(' ').filter(Boolean)
-    .map(c => `<span class="pm">${CAT_LABELS[c] || c}</span>`).join('<span class="psep">·</span>')
-    || `<span class="pm">${meta.display || 'Product design'}</span>`;
+  const focusTags = meta.tags || (meta.cats || '').split(' ').filter(Boolean).map(c => CAT_LABELS[c] || c);
+  const focus = focusTags.length ? focusTags.join(', ') : (meta.display || 'Product design');
+  const catHtml = (focusTags.length ? focusTags : [meta.display || 'Product design']).map(t => `<span class="pm">${t}</span>`).join('<span class="psep">·</span>');
 
   const allProjectsJs = Object.entries(PROJECT_META)
     .filter(([slug]) => !SKIP_SLUGS.has(slug))
@@ -1297,7 +1297,7 @@ var CURRENT_SLUG = '${proj.slug}';
     <div class="proj-gutter proj-gutter-left"></div>
     <main class="proj-main">
       ${anchorNavHtml}
-      <div class="title-block proj-title-sticky" id="proj-title-sticky">
+      <div class="title-block proj-title-sticky proj-header-editorial" id="proj-title-sticky">
         <div class="proj-tags-m">
           <span class="pm">${year}</span>
           <span class="psep">·</span>
@@ -1310,7 +1310,12 @@ var CURRENT_SLUG = '${proj.slug}';
           <h1 class="proj-title-m">${title}</h1>
           ${nextProj ? `<button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='${nextProj.slug}.html'">→</button>` : ''}
         </div>
-        ${proj.subtitle ? `<p class="proj-subtitle-m">${proj.subtitle}</p>` : ''}
+        ${proj.subtitle ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${proj.subtitle.replace(/\s+(\S+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
+        <dl class="proj-facts">
+          <div><dt>Role</dt><dd>${proj.role || 'Sole designer'}</dd></div>
+          <div><dt>Focus</dt><dd>${focus}</dd></div>
+          <div><dt>Year</dt><dd>${year}</dd></div>
+        </dl>
         ${PROJECT_DECKS[proj.slug] ? `<div class="proj-deck-wrap"><a class="proj-deck-btn" href="${PROJECT_DECKS[proj.slug]}" target="_blank" rel="noopener">Presentation mode ↗</a></div>` : ''}
         <div class="proj-meta-m">
           ${prevProj ? `<button class="proj-nav-text" aria-label="Previous project" onclick="location.href='${prevProj.slug}.html'">← Previous</button>` : ''}

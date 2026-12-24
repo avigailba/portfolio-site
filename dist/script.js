@@ -847,7 +847,10 @@ if (document.getElementById('playFrame')) {
   if (!sections.length) return;
 
   var header = document.getElementById('site-header');
-  var eyebrow = document.querySelector('.proj-tags-m, .cv-page h1');
+  var titleAnchor = document.querySelector('.proj-header-editorial .proj-title-row, .proj-tags-m, .cv-page h1');
+  var displayTitle = document.querySelector('.proj-header-editorial .proj-title-m');
+  var menuTitle = toc.querySelector('.toc-title');
+  var textMetrics = document.createElement('canvas').getContext('2d');
   var footer = document.querySelector('.site-footer');
   var wide = window.matchMedia('(min-width: 1200px)');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -863,12 +866,25 @@ if (document.getElementById('playFrame')) {
     });
   }
 
+  // Text line boxes include extra space above the visible letters. Measure that
+  // space for both font sizes to align their ink, rather than their boxes.
+  function inkOffset(element) {
+    if (!element || !textMetrics) return 0;
+    var style = getComputedStyle(element);
+    textMetrics.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    var metrics = textMetrics.measureText(element.textContent.trim());
+    if (!Number.isFinite(metrics.fontBoundingBoxAscent) || !Number.isFinite(metrics.fontBoundingBoxDescent)) return 0;
+    var lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+    return (lineHeight - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2 + metrics.fontBoundingBoxAscent - metrics.actualBoundingBoxAscent;
+  }
+
   function update() {
     var headerHeight = header ? header.offsetHeight : 0;
-    // Desktop eyebrow stays in normal flow. Its document position keeps the rail
+    // Align the rail with the title row. Its document position keeps the rail
     // pinned at the same height when scrolling.
-    var eyebrowTop = eyebrow ? eyebrow.getBoundingClientRect().top + window.scrollY : headerHeight + 28;
-    var top = Math.max(headerHeight + 16, eyebrowTop);
+    var titleTop = titleAnchor ? titleAnchor.getBoundingClientRect().top + window.scrollY : headerHeight + 28;
+    if (displayTitle && menuTitle) titleTop += inkOffset(displayTitle) - inkOffset(menuTitle);
+    var top = Math.max(headerHeight + 16, titleTop);
     toc.style.setProperty('--project-toc-top', top + 'px');
     document.documentElement.style.setProperty('--site-header-height', headerHeight + 'px');
     var visible = wide.matches && (!footer || footer.getBoundingClientRect().top > top + toc.offsetHeight + 120);
@@ -907,7 +923,9 @@ if (document.getElementById('playFrame')) {
     var content = document.querySelector('.proj-content, .cv-page');
     if (content) observer.observe(content);
     if (header) observer.observe(header);
+    if (displayTitle) observer.observe(displayTitle);
   }
+  if (document.fonts) document.fonts.ready.then(update);
   update();
 })();
 

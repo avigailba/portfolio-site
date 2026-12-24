@@ -636,9 +636,9 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 }
 .proj-subtitle-m { font-size: 20px; font-weight: 500; color: #0a0a0a; margin: 12px 0 0; line-height: 1.4; max-width: 68ch; text-align: left; overflow: hidden; max-height: 80px; transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease; }
 @media (min-width: 1200px) {
-  .proj-main:has(.proj-content[data-project="internal-app-review-system"]) .proj-subtitle-m,
-  .proj-main:has(.proj-content[data-project="app-installation-page-for-developers"]) .proj-subtitle-m { max-width: none; text-wrap: wrap; }
-  .proj-main:has(.proj-content[data-project="app-installation-page-for-developers"]) .proj-subtitle-m { font-size: clamp(18px, 1.25vw, 20px); }
+  .proj-main:has(.proj-content[data-project="internal-app-review-system"]) .proj-title-sticky:not(.proj-header-editorial) .proj-subtitle-m,
+  .proj-main:has(.proj-content[data-project="app-installation-page-for-developers"]) .proj-title-sticky:not(.proj-header-editorial) .proj-subtitle-m { max-width: none; text-wrap: wrap; }
+  .proj-main:has(.proj-content[data-project="app-installation-page-for-developers"]) .proj-title-sticky:not(.proj-header-editorial) .proj-subtitle-m { font-size: clamp(18px, 1.25vw, 20px); }
 }
 .proj-deck-wrap { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 12px; flex-shrink: 0; overflow: hidden; max-height: 40px; opacity: 1; transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease; }
 .proj-deck-btn { font-size: 13px; font-weight: 500; color: #555; background: none; border: 0.5px solid #d0d0d0; border-radius: 3px; padding: 5px 12px; cursor: pointer; font-family: inherit; text-decoration: none; transition: border-color 0.15s, color 0.15s; }
@@ -1694,13 +1694,16 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
   }
   :is(.proj-page, .about-page) .toc.is-on { opacity: 1; transform: none; pointer-events: auto; }
   :is(.proj-page, .about-page) .toc .toc-title { position: relative; top: -6px; margin-bottom: 12px; font: 600 18px/1.3 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; text-wrap: balance; }
+  /* Keep the project menu title inside its scroll container so it cannot clip. */
+  .proj-page .toc .toc-title { top: 0; }
   :is(.proj-page, .about-page) .toc ol { padding: 0; display: grid; gap: 2px; }
   :is(.proj-page, .about-page) .toc a { gap: 10px; margin-left: 0; padding: 5px 0; background: none; }
   :is(.proj-page, .about-page) .toc a:hover, :is(.proj-page, .about-page) .toc a.active { background: none; }
   :is(.proj-page, .about-page) .toc .pa-num { min-width: 2ch; opacity: .7; }
   :is(.proj-page, .about-page) .toc-project-links { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ebebeb; display: grid; gap: 2px; }
   :is(.proj-page, .about-page) .toc a.active .pa-num { color: #2b6cff; opacity: 1; }
-  :is(.proj-page, .about-page) .toc a.toc-adj, :is(.proj-page, .about-page) .toc a.toc-adj:hover { gap: 4px; color: #2b6cff; }
+  :is(.proj-page, .about-page) .toc a.toc-adj, :is(.proj-page, .about-page) .toc a.toc-adj:hover { gap: 10px; color: #2b6cff; }
+  :is(.proj-page, .about-page) .toc .toc-adj-arr { min-width: 2ch; flex-shrink: 0; }
   :is(.proj-page, .about-page) .toc a.toc-adj:hover .pa-label { text-decoration: underline; text-underline-offset: 3px; }
   .proj-page .proj-content h2[id], .proj-page .proj-content h3[id], .proj-page .proj-content #sec-tldr {
     scroll-margin-top: calc(var(--site-header-height, 102px) + 24px);
@@ -1839,9 +1842,9 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .proj-content[data-project="app-collections-internal-manager"] figcaption { text-wrap: pretty; }
 .proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para { align-items: start; row-gap: 0; }
 .proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para > .col.proj-text { display: contents; }
-.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para > .col.proj-text > h2 { grid-column: 1 / span 4; grid-row: 1; margin-top: 0; }
-.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para .proj-body { grid-column: 1 / span 4; grid-row: 2; }
-.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para > .col.proj-fig { grid-column: 5 / span 8; grid-row: 2; }
+.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para > .col.proj-text > h2 { grid-column: 1 / span 6; grid-row: 1; margin-top: 0; }
+.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para .proj-body { grid-column: 1 / span 6; grid-row: 2; }
+.proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para > .col.proj-fig { grid-column: 7 / span 6; grid-row: 2; }
 .proj-content[data-project="app-collections-internal-manager"] .proj-body > :first-child { margin-top: 0; }
 .proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para .proj-body p,
 .proj-content[data-project="app-collections-internal-manager"] .col-layout.proj-para .proj-body > h3 + p { font-family: 'Roboto', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: normal; color: #555; margin: 0 0 16px; }
@@ -1940,6 +1943,19 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
   .proj-main .proj-title-sticky.condensed .proj-title-m { font-size: 20px !important; line-height: 1.3; }
 }
 
+
+/* Spacious, type-led project headers on desktop only. */
+.proj-summary-desktop, .proj-facts { display: none; }
+@media (min-width: 769px) {
+.proj-summary-desktop { display: inline; }
+.proj-summary-mobile, .proj-header-editorial .proj-tags-m { display: none; }
+.proj-header-editorial { padding-top: 28px; padding-bottom: 40px; }
+.proj-main .proj-header-editorial .proj-title-m { font-size: clamp(64px, 7.2vw, 120px) !important; line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; overflow-wrap: anywhere; }
+.proj-main .proj-header-editorial .proj-subtitle-m { font: 700 clamp(24px, 2.3vw, 36px)/1.35 'Plus Jakarta Sans', sans-serif !important; letter-spacing: -.025em; margin-top: 36px; max-width: 38ch; text-wrap: balance; }
+.proj-facts { display: grid; grid-template-columns: 1.2fr 1.2fr .6fr; gap: 24px; margin-top: 40px; }
+.proj-facts dt { font-size: 14px; line-height: 1.5; color: #555; margin-bottom: 6px; }
+.proj-facts dd { font: 600 16px/1.5 'Plus Jakarta Sans', sans-serif; text-wrap: balance; }
+}
 
 /* TL;DR card appearance, four columns on desktop. */
 .proj-content .proj-principles .proj-tldr-grid,
