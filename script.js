@@ -847,7 +847,9 @@ if (document.getElementById('playFrame')) {
   if (!sections.length) return;
 
   var header = document.getElementById('site-header');
-  var titleAnchor = document.querySelector('.proj-header-editorial .proj-title-row, .proj-tags-m, .cv-page h1');
+  // Query the desktop anchor first: a selector list would pick the earlier, hidden mobile tags.
+  var titleAnchor = document.querySelector('.proj-header-editorial .proj-title-row')
+    || document.querySelector('.proj-tags-m, .cv-page h1');
   var displayTitle = document.querySelector('.proj-header-editorial .proj-title-m');
   var menuTitle = toc.querySelector('.toc-title');
   var textMetrics = document.createElement('canvas').getContext('2d');

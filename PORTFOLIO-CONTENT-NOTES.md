@@ -5,6 +5,9 @@ Last updated: 2026-12-18 (Voice to Brief Concept added and live, see "Voice to B
 
 > **START HERE for any new page: the section "RECIPE FOR A NEW AGENT" right below, then "PROJECT PAGE SYSTEM" (called DECK-STYLE PAGE SYSTEM before 2026-11-04).** It overrides older parts of this file (the "Standard page structure" table, the goal-first numbered list rule, the Bottom line, Inter as body font, presentation decks). Older sections are kept as history.
 
+## Desktop menu scroll fix (2026-12-24)
+- Restoring mobile tags introduced an earlier hidden element matching the combined anchor selector. Its zero viewport top plus scrollY moved the desktop menu downward during scrolling. Query the desktop title row first, then fall back to legacy tags/About heading, so the menu keeps a stable viewport position. Mobile remains unchanged.
+
 ## Design system synchronized (2026-12-24)
 - Updated project typography to nine styles, including desktop display titles, bold summaries and metadata values. Added a shared-CSS header specimen and replaced the old previous/next button example with the left section menu and arrow-prefix project links. Documented breakpoints, spacing, wrapping, hover and unchanged mobile behavior; added the release to the design-system changelog.
 
