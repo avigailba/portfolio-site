@@ -5,6 +5,9 @@ Last updated: 2026-12-18 (Voice to Brief Concept added and live, see "Voice to B
 
 > **START HERE for any new page: the section "RECIPE FOR A NEW AGENT" right below, then "PROJECT PAGE SYSTEM" (called DECK-STYLE PAGE SYSTEM before 2026-11-04).** It overrides older parts of this file (the "Standard page structure" table, the goal-first numbered list rule, the Bottom line, Inter as body font, presentation decks). Older sections are kept as history.
 
+## Mobile header motion (2026-12-24, approved for publication)
+- Avigail explicitly requested faster and smoother mobile scroll transitions, superseding the earlier instruction to preserve mobile behavior for this follow-up. Unified motion at 160ms, animated arrow grid tracks rather than switching block/flex layouts, measured subtitle height for a real collapse transition, and grouped scroll updates with requestAnimationFrame. Collapse above 48px and expand below 16px to avoid threshold flicker; reduced motion is instant. Desktop unchanged. Avigail approved the local preview and requested publication.
+
 ## Desktop footer alignment (2026-12-24)
 - Footer now shares `--inner-page-inset` with project content and More work, plus the same 12-column grid and 32px gutters. Intro spans six columns; Experience and Contact each span three, with the old extra Contact inset removed. Desktop only; original mobile footer unchanged. Design-system changelog updated.
 

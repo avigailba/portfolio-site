@@ -1359,23 +1359,47 @@ var CURRENT_SLUG = '${proj.slug}';
   var originalTitle = title ? title.textContent : '';
   var more = document.querySelector('.more-section');
   var moreVisible = false;
-  function update(){
-    var narrow = mobile.matches;
-    if (narrow && header) sticky.style.top = header.offsetHeight + 'px';
-    else sticky.style.removeProperty('top');
-    sticky.classList.toggle('condensed', narrow && window.scrollY > 56);
-    sticky.classList.toggle('at-bottom', narrow && moreVisible);
-    if (title) title.textContent = narrow && moreVisible ? 'More work' : originalTitle;
+  var condensed = false;
+  var pendingFrame = false;
+  var summary = sticky.querySelector('.proj-subtitle-m');
+  function measureSummary(){
+    if (mobile.matches && summary) {
+      sticky.style.setProperty('--mobile-summary-height', summary.scrollHeight + 'px');
+    }
   }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  if (header && window.ResizeObserver) new ResizeObserver(update).observe(header);
+  function update(){
+    pendingFrame = false;
+    var narrow = mobile.matches;
+    if (narrow && header) {
+      var top = header.offsetHeight + 'px';
+      if (sticky.style.top !== top) sticky.style.top = top;
+    } else sticky.style.removeProperty('top');
+    // Separate thresholds keep a shrinking header from immediately expanding again.
+    if (!narrow) condensed = false;
+    else if (window.scrollY > 48) condensed = true;
+    else if (window.scrollY < 16) condensed = false;
+    sticky.classList.toggle('condensed', condensed);
+    sticky.classList.toggle('at-bottom', narrow && moreVisible);
+    var nextTitle = narrow && moreVisible ? 'More work' : originalTitle;
+    if (title && title.textContent !== nextTitle) title.textContent = nextTitle;
+  }
+  function schedule(){
+    if (!pendingFrame) {
+      pendingFrame = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function(){ measureSummary(); schedule(); }, { passive: true });
+  if (header && window.ResizeObserver) new ResizeObserver(schedule).observe(header);
   if (more && window.IntersectionObserver) {
     new IntersectionObserver(function(entries){
       moreVisible = entries[0].isIntersecting;
-      update();
+      schedule();
     }, { threshold: 0.1 }).observe(more);
   }
+  if (document.fonts) document.fonts.ready.then(function(){ measureSummary(); schedule(); });
+  measureSummary();
   update();
 })();
 </script>`, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">\n  ', 'proj-page');
@@ -1619,6 +1643,7 @@ function designSystemPage(notionConnected) {
   const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const changelog = [
+    { date: '24 Dec 2026', change: 'Mobile project headers condense with a 160ms transition. Title and arrow tracks animate together, subtitle height is measured, scroll updates run once per frame, and separate collapse/expand thresholds prevent flicker. Reduced motion skips the animation. Desktop layout unchanged.' },
     { date: '24 Dec 2026', change: 'Desktop footer uses the content inset and the shared 12-column grid with 32px gutters: intro spans six columns, Experience and Contact span three each. Mobile footer remains unchanged. Fixed the desktop section-menu anchor so hidden mobile tags cannot move it while scrolling.' },
     { date: '24 Dec 2026', change: 'Desktop project headers use large fluid titles, bold summaries and a Role / Focus / Year row. Left section menus align with the visible title top; Next and Previous use arrow prefixes beneath the sections with text-only hover. Collections Manager text/screens layouts use equal halves. Mobile headers remain unchanged.' },
     { date: '16 Dec 2026', change: 'Projects use seven text styles with 32px section titles. Design principles reuse gray TL;DR cards with small numbers and four desktop columns, two on tablets and one on phones. About uses the shared numbered section navigation.' },

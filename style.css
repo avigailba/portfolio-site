@@ -2025,3 +2025,44 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .ds-content .ds-type-meta { grid-column: 2; min-width: 0; max-width: 100%; text-align: left; align-items: flex-start; }
 .ds-content .ds-type-spec { flex-wrap: wrap; }
 .ds-content .ds-type-where { max-width: 60ch; }
+
+/* Mobile header motion trial: one short transition and stable arrow tracks. */
+@media (max-width: 768px) {
+  .proj-main .proj-title-sticky {
+    --mobile-header-motion: 160ms cubic-bezier(.2, 0, .2, 1);
+    transition: padding var(--mobile-header-motion), border-color var(--mobile-header-motion), background var(--mobile-header-motion);
+  }
+  .proj-main .proj-title-sticky .proj-title-row,
+  .proj-main .proj-title-sticky.condensed .proj-title-row {
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+    column-gap: 0;
+    align-items: center;
+    transition: grid-template-columns var(--mobile-header-motion), column-gap var(--mobile-header-motion);
+  }
+  .proj-main .proj-title-sticky.condensed:not(.at-bottom) .proj-title-row {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    column-gap: 10px;
+  }
+  .proj-main .proj-title-sticky .proj-title-m {
+    grid-column: 2; grid-row: 1; min-width: 0;
+    transition: font-size var(--mobile-header-motion), line-height var(--mobile-header-motion);
+  }
+  .proj-main .proj-title-sticky .proj-nav-arr {
+    display: flex; grid-row: 1; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity var(--mobile-header-motion), visibility var(--mobile-header-motion);
+  }
+  .proj-main .proj-title-sticky #proj-prev { grid-column: 1; }
+  .proj-main .proj-title-sticky #proj-next { grid-column: 3; }
+  .proj-main .proj-title-sticky.condensed:not(.at-bottom) .proj-nav-arr { opacity: 1; visibility: visible; pointer-events: auto; }
+  .proj-main .proj-title-sticky .proj-tags-m,
+  .proj-main .proj-title-sticky .proj-subtitle-m,
+  .proj-main .proj-title-sticky .proj-meta-m,
+  .proj-main .proj-title-sticky .proj-deck-wrap {
+    transition: max-height var(--mobile-header-motion), opacity var(--mobile-header-motion), margin var(--mobile-header-motion), padding var(--mobile-header-motion);
+  }
+  .proj-main .proj-title-sticky:not(.condensed) .proj-subtitle-m { max-height: var(--mobile-summary-height, 240px); }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .proj-main .proj-title-sticky { --mobile-header-motion: 0ms; }
+}

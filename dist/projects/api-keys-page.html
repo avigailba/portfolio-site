@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="../style.css?v=606ba1f5d1">
+  <link rel="stylesheet" href="../style.css?v=60cc9fb197">
 </head>
 <body class="proj-page">
   <header id="site-header">
@@ -267,23 +267,47 @@ var CURRENT_SLUG = 'api-keys-page';
   var originalTitle = title ? title.textContent : '';
   var more = document.querySelector('.more-section');
   var moreVisible = false;
-  function update(){
-    var narrow = mobile.matches;
-    if (narrow && header) sticky.style.top = header.offsetHeight + 'px';
-    else sticky.style.removeProperty('top');
-    sticky.classList.toggle('condensed', narrow && window.scrollY > 56);
-    sticky.classList.toggle('at-bottom', narrow && moreVisible);
-    if (title) title.textContent = narrow && moreVisible ? 'More work' : originalTitle;
+  var condensed = false;
+  var pendingFrame = false;
+  var summary = sticky.querySelector('.proj-subtitle-m');
+  function measureSummary(){
+    if (mobile.matches && summary) {
+      sticky.style.setProperty('--mobile-summary-height', summary.scrollHeight + 'px');
+    }
   }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  if (header && window.ResizeObserver) new ResizeObserver(update).observe(header);
+  function update(){
+    pendingFrame = false;
+    var narrow = mobile.matches;
+    if (narrow && header) {
+      var top = header.offsetHeight + 'px';
+      if (sticky.style.top !== top) sticky.style.top = top;
+    } else sticky.style.removeProperty('top');
+    // Separate thresholds keep a shrinking header from immediately expanding again.
+    if (!narrow) condensed = false;
+    else if (window.scrollY > 48) condensed = true;
+    else if (window.scrollY < 16) condensed = false;
+    sticky.classList.toggle('condensed', condensed);
+    sticky.classList.toggle('at-bottom', narrow && moreVisible);
+    var nextTitle = narrow && moreVisible ? 'More work' : originalTitle;
+    if (title && title.textContent !== nextTitle) title.textContent = nextTitle;
+  }
+  function schedule(){
+    if (!pendingFrame) {
+      pendingFrame = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', function(){ measureSummary(); schedule(); }, { passive: true });
+  if (header && window.ResizeObserver) new ResizeObserver(schedule).observe(header);
   if (more && window.IntersectionObserver) {
     new IntersectionObserver(function(entries){
       moreVisible = entries[0].isIntersecting;
-      update();
+      schedule();
     }, { threshold: 0.1 }).observe(more);
   }
+  if (document.fonts) document.fonts.ready.then(function(){ measureSummary(); schedule(); });
+  measureSummary();
   update();
 })();
 </script>
