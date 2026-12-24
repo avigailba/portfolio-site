@@ -1340,7 +1340,9 @@ var CURRENT_SLUG = '${proj.slug}';
           <h1 class="proj-title-m">${title}</h1>
           ${nextProj ? `<button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='${nextProj.slug}.html'">→</button>` : ''}
         </div>
-        ${pageSub ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
+        ${header.sub
+          ? `<p class="proj-subtitle-m proj-subtitle-head">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</p>` // same "Page headers" line on desktop and phones
+          : pageSub ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
         ${pageDesc ? `<p class="proj-desc-m">${headTips.desc}</p>` : ''}
         <dl class="proj-facts${meta.worked ? ' proj-facts-4' : ''}">
           <div><dt>Role</dt><dd>${proj.role || 'Sole designer'}</dd></div>

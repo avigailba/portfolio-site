@@ -11,7 +11,8 @@ Last updated: 2026-12-18 (Voice to Brief Concept added and live, see "Voice to B
 ## Project headers: subtitle + description (2026-12-24, live)
 - Desktop project headers now show a plain subtitle, then a short description that starts with what she did (planned and designed..., owned..., mapped...), then Role / Worked with / Focus / Year. Inspired by a FinIQ case study she liked. Her rules: short, not markety, no repeated wording between title and subtitle.
 - Source: Notion page "Page headers" (44035a9ccf7a81ea91a8eb0c596f8ff5) under the portfolio root. One heading per project title (must match the Notion page title or PROJECT_META title), then the subtitle line, then the description line (separate lines or paragraphs). generate.js reads it (`parsePageHeaders`, `headerFor`); the slug `page-headers` is skipped as a project.
-- Phones are unchanged: the mobile subtitle is still each page's own italic Notion subtitle, and there is no description on mobile.
+- Phones show the same subtitle and description (her ask, same day): subtitle in the sub-heading style (Jakarta 700 20px), description 16px Roboto; both fold away when the sticky header condenses. The pages' own italic Notion subtitles no longer show when a Page headers entry exists (`.proj-subtitle-head`).
+- Desktop width: subtitle and description span two thirds of the content width (`calc(200% / 3)`); full width from 769 to 1100px.
 - Header text gets the same term tooltips as the body (Wix App Market, Wix, Wixel...). The subtitle had `overflow: hidden` for the condensed collapse, which cut tooltips: now `overflow: visible` on the open editorial header.
 - Link previews (meta/og description) now use only the desktop subtitle (the old one joined desktop + mobile text).
 
