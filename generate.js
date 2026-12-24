@@ -70,19 +70,19 @@ const stats = { pages: 0, images: 0, errors: [] };
 
 // Project metadata: categories, display title overrides, years, featured status
 const PROJECT_META = {
-  'app-installation-page-for-developers': { title: 'Installations Page',      subtitle: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cats: 'developer cms',         display: 'Developer tools', year: 2025, featured: true },
-  'internal-app-review-system':          { title: 'App Review Platform',   subtitle: 'Replaced a spreadsheet-based review process with a structured tool', cats: 'internal cms',       display: 'Internal tools',  year: 2022, featured: true },
-  'voice-to-brief':                       { title: 'Voice to Brief Concept', homeSub: 'A mobile concept where buyers say what they need and AI turns it into a brief.', cats: 'mobile', display: 'Mobile', year: 2026, featured: true, tags: ['Mobile Concept', 'AI'], keepTitle: true },
-  'ai-credits-wallet':                    { title: 'AI Credits Wallet',        subtitle: 'Transparent AI usage billing across Wix\'s developer platform', cats: 'monetisation',          display: 'Monetization',    year: 2026, featured: true },
-  'developer-sale':                      { title: 'Developer Sale',           subtitle: 'A monetization campaign tool for app developers',                cats: 'developer monetisation cms', display: 'Monetization', year: 2024, featured: false },
-  'app-reviews-revamp':                  { title: 'AI Review Reporting',           cats: 'developer',          display: 'Developer tools', year: 2024, featured: false },
-  'app-collections-internal-manager':    { title: 'App Collections Manager',      cats: 'internal cms',           display: 'Internal tools',  year: 2024, featured: false },
-  'payouts-page':                        { title: 'Payouts Page',                 cats: 'monetisation cms',       display: 'Monetization',    year: 2020, featured: false },
-  'refund-flow':                         { title: 'Refund Flow',                  cats: 'monetisation',           display: 'Monetization',    year: 2023, featured: false },
-  'app-pricing-page-projects':           { title: 'App Pricing Page Projects',    cats: 'developer monetisation', display: 'Monetization',    year: 2023, featured: false },
-  'submit-publish-widget':               { title: 'Submit & Publish Widget',      cats: 'developer',              display: 'Developer tools', year: 2022, featured: false },
-  'api-keys-page':                       { title: 'API Keys Page',                cats: 'developer cms',          display: 'Developer tools', year: 2022, featured: false },
-  'app-coupons':                         { title: 'App Coupons',                  cats: 'monetisation cms',       display: 'Monetization',    year: 2021, featured: false },
+  'app-installation-page-for-developers': { title: 'Installations Page',      subtitle: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cats: 'developer cms',         display: 'Developer tools', year: 2025, featured: true, worked: 'Product, data, legal' },
+  'internal-app-review-system':          { title: 'App Review Platform',   subtitle: 'Replaced a spreadsheet-based review process with a structured tool', cats: 'internal cms',       display: 'Internal tools',  year: 2022, featured: true, worked: 'Product, account managers' },
+  'voice-to-brief':                       { title: 'Voice to Brief Concept', homeSub: 'A mobile concept where buyers say what they need and AI turns it into a brief.', cats: 'mobile', display: 'Mobile', year: 2026, featured: true, worked: 'Independent, AI tools', tags: ['Mobile Concept', 'AI'], keepTitle: true },
+  'ai-credits-wallet':                    { title: 'AI Credits Wallet',        subtitle: 'Transparent AI usage billing across Wix\'s developer platform', cats: 'monetisation',          display: 'Monetization',    year: 2026, featured: true, worked: 'Product, designers, legal' },
+  'developer-sale':                      { title: 'Developer Sale',           subtitle: 'A monetization campaign tool for app developers',                cats: 'developer monetisation cms', display: 'Monetization', year: 2024, featured: false, worked: 'Product, account managers' },
+  'app-reviews-revamp':                  { title: 'AI Review Reporting',           cats: 'developer',          display: 'Developer tools', year: 2024, featured: false, worked: 'Independent project' },
+  'app-collections-internal-manager':    { title: 'App Collections Manager',      cats: 'internal cms',           display: 'Internal tools',  year: 2024, featured: false, worked: 'Product, other product teams' },
+  'payouts-page':                        { title: 'Payouts Page',                 cats: 'monetisation cms',       display: 'Monetization',    year: 2020, featured: false, worked: 'Product, Design System team' },
+  'refund-flow':                         { title: 'Refund Flow',                  cats: 'monetisation',           display: 'Monetization',    year: 2023, featured: false, worked: 'Product, billing team, legal' },
+  'app-pricing-page-projects':           { title: 'App Pricing Page Projects',    cats: 'developer monetisation', display: 'Monetization',    year: 2023, featured: false, worked: 'Product, billing team, legal' },
+  'submit-publish-widget':               { title: 'Submit & Publish Widget',      cats: 'developer',              display: 'Developer tools', year: 2022, featured: false, worked: 'Product, account managers, content' },
+  'api-keys-page':                       { title: 'API Keys Page',                cats: 'developer cms',          display: 'Developer tools', year: 2022, featured: false, worked: 'Product, developers, content' },
+  'app-coupons':                         { title: 'App Coupons',                  cats: 'monetisation cms',       display: 'Monetization',    year: 2021, featured: false, worked: 'Product, account managers' },
   'development-site-creation':           { title: 'Development Site Creation',    cats: 'developer',              display: 'Developer tools', year: 2021, featured: false },
 };
 
@@ -1311,8 +1311,9 @@ var CURRENT_SLUG = '${proj.slug}';
           ${nextProj ? `<button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='${nextProj.slug}.html'">→</button>` : ''}
         </div>
         ${proj.subtitle ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${proj.subtitle.replace(/\s+(\S+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
-        <dl class="proj-facts">
+        <dl class="proj-facts${meta.worked ? ' proj-facts-4' : ''}">
           <div><dt>Role</dt><dd>${proj.role || 'Sole designer'}</dd></div>
+          ${meta.worked ? `<div><dt>Worked with</dt><dd>${meta.worked}</dd></div>` : ''}
           <div><dt>Focus</dt><dd>${focus}</dd></div>
           <div><dt>Year</dt><dd>${year}</dd></div>
         </dl>

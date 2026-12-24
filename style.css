@@ -1961,8 +1961,12 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .proj-main .proj-header-editorial .proj-title-m { font-size: clamp(64px, 7.2vw, 120px) !important; line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; overflow-wrap: anywhere; }
 .proj-main .proj-header-editorial .proj-subtitle-m { font: 700 clamp(24px, 2.3vw, 36px)/1.35 'Plus Jakarta Sans', sans-serif !important; letter-spacing: -.025em; margin-top: 36px; max-width: 38ch; text-wrap: balance; }
 .proj-facts { display: grid; grid-template-columns: 1.2fr 1.2fr .6fr; gap: 24px; margin-top: 40px; }
+.proj-facts.proj-facts-4 { grid-template-columns: 1fr 1.5fr 1fr .5fr; }
 .proj-facts dt { font-size: 14px; line-height: 1.5; color: #555; margin-bottom: 6px; }
 .proj-facts dd { font: 600 16px/1.5 'Plus Jakarta Sans', sans-serif; text-wrap: balance; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+.proj-facts.proj-facts-4 { grid-template-columns: 1fr 1fr; row-gap: 24px; }
 }
 
 /* TL;DR card appearance, four columns on desktop. */
