@@ -8,6 +8,13 @@ Last updated: 2026-12-18 (Voice to Brief Concept added and live, see "Voice to B
 ## Mobile header motion (2026-12-24, approved for publication)
 - Avigail explicitly requested faster and smoother mobile scroll transitions, superseding the earlier instruction to preserve mobile behavior for this follow-up. Unified motion at 160ms, animated arrow grid tracks rather than switching block/flex layouts, measured subtitle height for a real collapse transition, and grouped scroll updates with requestAnimationFrame. Collapse above 48px and expand below 16px to avoid threshold flicker; reduced motion is instant. Desktop unchanged. Avigail approved the local preview and requested publication.
 
+## Project headers: subtitle + description (2026-12-24, live)
+- Desktop project headers now show a plain subtitle, then a short description that starts with what she did (planned and designed..., owned..., mapped...), then Role / Worked with / Focus / Year. Inspired by a FinIQ case study she liked. Her rules: short, not markety, no repeated wording between title and subtitle.
+- Source: Notion page "Page headers" (44035a9ccf7a81ea91a8eb0c596f8ff5) under the portfolio root. One heading per project title (must match the Notion page title or PROJECT_META title), then the subtitle line, then the description line (separate lines or paragraphs). generate.js reads it (`parsePageHeaders`, `headerFor`); the slug `page-headers` is skipped as a project.
+- Phones are unchanged: the mobile subtitle is still each page's own italic Notion subtitle, and there is no description on mobile.
+- Header text gets the same term tooltips as the body (Wix App Market, Wix, Wixel...). The subtitle had `overflow: hidden` for the condensed collapse, which cut tooltips: now `overflow: visible` on the open editorial header.
+- Link previews (meta/og description) now use only the desktop subtitle (the old one joined desktop + mobile text).
+
 ## Desktop footer alignment (2026-12-24)
 - Footer now shares `--inner-page-inset` with project content and More work, plus the same 12-column grid and 32px gutters. Intro spans six columns; Experience and Contact each span three, with the old extra Contact inset removed. Desktop only; original mobile footer unchanged. Design-system changelog updated.
 

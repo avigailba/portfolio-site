@@ -40,9 +40,10 @@ const ABOUT_PAGE_ID     = '36e35a9ccf7a81f6953dcab2aebb27fc';
 const CV_EXPORT_URL     = 'https://docs.google.com/document/d/1k96v_RDnLF1MwT3K43FXrcU0St67WObuXRArSz6AqSw/export?format=pdf';
 const CONTACT_PAGE_ID   = '36e35a9ccf7a8188a447fd3e36ee88cd';
 const HOMEPAGE_PAGE_ID  = '37135a9ccf7a81b2a7a7c0a2702d8c98';
+const HEADERS_PAGE_ID   = '44035a9ccf7a81ea91a8eb0c596f8ff5'; // Notion "Page headers": desktop subtitle + description per project
 
 const SKIP_IDS   = new Set([ABOUT_PAGE_ID, CONTACT_PAGE_ID, HOMEPAGE_PAGE_ID]);
-const SKIP_SLUGS = new Set(['about', 'contact', 'about-contact', 'cv', 'resume', 'homepage', 'development-site-creation', 'tooltip-glossary', 'custom-element-component-settings']);
+const SKIP_SLUGS = new Set(['about', 'contact', 'about-contact', 'cv', 'resume', 'homepage', 'development-site-creation', 'tooltip-glossary', 'page-headers', 'custom-element-component-settings']);
 
 // Stable slug overrides by Notion page ID — prevents slug changes when Notion titles change
 const NOTION_ID_TO_SLUG = {
@@ -328,6 +329,26 @@ function firstSubtitle(blocks) {
   return b ? b.paragraph.rich_text.map(t => t.plain_text).join('').trim() : '';
 }
 
+// "Page headers" Notion page: a heading per project title, then the subtitle paragraph, then the description paragraph
+let PAGE_HEADERS = {};
+function parsePageHeaders(blocks) {
+  const out = {};
+  let cur = null;
+  for (const b of blocks) {
+    if (/^heading_/.test(b.type)) { cur = plainText(b[b.type].rich_text).trim().toLowerCase(); out[cur] = []; continue; }
+    if (cur && b.type === 'paragraph') {
+      // Lines in one Notion paragraph count as separate entries (subtitle, then description)
+      for (const line of plainText(b.paragraph.rich_text).split('\n')) if (line.trim()) out[cur].push(escapeAttr(line.trim()));
+    }
+  }
+  return out;
+}
+function headerFor(proj, meta) {
+  const keys = [proj.title, meta.title].filter(Boolean).map(t => t.trim().toLowerCase());
+  for (const k of keys) if (PAGE_HEADERS[k]) return { sub: PAGE_HEADERS[k][0] || '', desc: PAGE_HEADERS[k][1] || '' };
+  return { sub: '', desc: '' };
+}
+
 function firstCallout(blocks) {
   const c = blocks.find(b => b.type === 'callout' && b.callout.rich_text.length);
   if (!c) return '';
@@ -465,7 +486,7 @@ function wrap(prefix, title, body, extraScript = '', extraHead = '', bodyClass =
   // Link previews (LinkedIn, Slack, search): description from the project subtitle, image from the page's first screen
   const subM = body.match(/<p class="proj-subtitle[^"]*">([\s\S]*?)<\/p>/);
   const metaDesc = escapeAttr(subM
-    ? subM[1].replace(/<[^>]+>/g, '').replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, '&').trim()
+    ? subM[1].replace(/<span class="ctx-tip-pop"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<span class="proj-summary-mobile">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;/g, "'").replace(/&amp;/g, '&').trim()
     : 'Avigail Bahat, Senior Product Designer with 10+ years at Wix, designing developer platforms, monetization experiences and AI products.');
   const imgM = prefix ? body.match(/<img[^>]+src="\.\.\/(images\/[^"]+)"/) : null;
   const metaImg = imgM ? `\n  <meta property="og:image" content="https://www.avigailba.com/${imgM[1]}">` : '';
@@ -953,6 +974,15 @@ function buildVoiceToBrief(html) {
 function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
   const prefix = '../';
   const meta  = PROJECT_META[proj.slug] || {};
+  const header = headerFor(proj, meta);
+  const pageSub = header.sub || proj.subtitle; // desktop subtitle from the Notion "Page headers" page, else the page's own subtitle
+  const pageDesc = header.desc;
+  // Header tooltips: same terms as the body (first use of each term across subtitle + description)
+  const headTips = (() => {
+    const SEP = '<i data-sep></i>';
+    const out = injectTooltips(`${pageSub || ''}${SEP}${pageDesc || ''}`).split(SEP);
+    return { sub: out[0], desc: out[1] || '' };
+  })();
   // Voice to Brief keeps its title as written ("Voice to Brief Concept", small "to")
   const title = meta.keepTitle ? meta.title : titleCase(proj.title || meta.title || 'Project');
 
@@ -1310,7 +1340,8 @@ var CURRENT_SLUG = '${proj.slug}';
           <h1 class="proj-title-m">${title}</h1>
           ${nextProj ? `<button class="proj-nav-arr" id="proj-next" aria-label="Next project" onclick="location.href='${nextProj.slug}.html'">→</button>` : ''}
         </div>
-        ${proj.subtitle ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${proj.subtitle.replace(/\s+(\S+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
+        ${pageSub ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
+        ${pageDesc ? `<p class="proj-desc-m">${headTips.desc}</p>` : ''}
         <dl class="proj-facts${meta.worked ? ' proj-facts-4' : ''}">
           <div><dt>Role</dt><dd>${proj.role || 'Sole designer'}</dd></div>
           ${meta.worked ? `<div><dt>Worked with</dt><dd>${meta.worked}</dd></div>` : ''}
@@ -2048,6 +2079,8 @@ async function build() {
   let homepageBlocks = [];
 
   try {
+    PAGE_HEADERS = parsePageHeaders(await fetchBlocks(HEADERS_PAGE_ID));
+    console.log(`Page headers from Notion: ${Object.keys(PAGE_HEADERS).length}`);
     console.log('Fetching project pages from Notion...');
     const raw = (await collectPages(ROOT_PAGE_ID))
       .filter(p => !SKIP_IDS.has(p.id) && !SKIP_SLUGS.has(slugify(p.title)));
