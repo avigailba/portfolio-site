@@ -2008,7 +2008,8 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .ds-menu-projects a, .ds-menu-projects a:hover { color: #2b6cff; background: none; }
 .ds-menu-projects a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .ds-section-menu a:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; }
-.ds-content .ds-type-row { flex-wrap: wrap; }
-.ds-content .ds-type-meta { max-width: 100%; }
-.ds-content .ds-type-spec { flex-wrap: wrap; justify-content: flex-end; }
+.ds-content .ds-type-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px 24px; }
+.ds-content .ds-type-sample { overflow-wrap: anywhere; }
+.ds-content .ds-type-meta { grid-column: 2; min-width: 0; max-width: 100%; text-align: left; align-items: flex-start; }
+.ds-content .ds-type-spec { flex-wrap: wrap; }
 .ds-content .ds-type-where { max-width: 60ch; }
