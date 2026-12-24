@@ -1563,11 +1563,13 @@ function designSystemPage(notionConnected) {
     { hex: '#22c55e', name: 'Available', usage: 'Availability dot only' },
   ];
   const typeRows = [
-    { sample: 'Project page title', spec: '48px / 700 / Plus Jakarta Sans / lh 1.1', where: 'Page title. On phones, reuses 32px section title; condensed header reuses 20px subheading.', style: "font:700 48px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.03em;color:#0a0a0a" },
+    { sample: 'Project title', spec: 'clamp(64px, 7.2vw, 120px) / 700 / Plus Jakarta Sans / lh 1.05', where: 'Desktop project header above 768px; tracking -0.055em. Phone title stays 32px; condensed title stays 20px.', style: "font:700 clamp(64px,7.2vw,120px)/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.055em;color:#0a0a0a" },
+    { sample: 'Project summary', spec: 'clamp(24px, 2.3vw, 36px) / 700 / Plus Jakarta Sans / lh 1.35', where: 'Desktop header summary; tracking -0.025em, balanced wrapping, 38ch maximum width. Final two words stay together.', style: "font:700 clamp(24px,2.3vw,36px)/1.35 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.025em;color:#0a0a0a" },
+    { sample: 'Sole designer', spec: '16px / 600 / Plus Jakarta Sans / lh 1.5', where: 'Desktop header metadata values: Role, Focus and Year. Labels use 14px Roboto in #555.', style: "font:600 16px/1.5 'Plus Jakarta Sans',sans-serif;color:#0a0a0a" },
     { sample: 'Section title', spec: '32px / 700 / Plus Jakarta Sans / lh 1.2', where: 'All project section titles, including titles inside columns (.proj-h2-title).', style: "font:700 32px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;color:#0a0a0a" },
     { sample: 'Subheading', spec: '20px / 700 / Plus Jakarta Sans / lh 1.3', where: 'Project subheadings and Design principles heading.', style: "font:700 20px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:-0.01em;color:#0a0a0a" },
     { sample: 'Card title', spec: '16px / 600 / Plus Jakarta Sans / lh 1.4', where: 'TL;DR, principle and product-area card titles; result labels.', style: "font:600 16px/1.4 'Plus Jakarta Sans',sans-serif;color:#0a0a0a" },
-    { sample: 'Body text and project subtitles.', spec: '16px / 400 / Roboto / lh 1.7', where: 'Project body, bullets, descriptions, quotations and subtitles.', style: 'font:400 16px/1.7 Roboto,sans-serif;color:#555' },
+    { sample: 'Body text and mobile project subtitles.', spec: '16px / 400 / Roboto / lh 1.7', where: 'Project body, bullets, descriptions, quotations and mobile subtitles. Desktop summaries use the larger title-font style.', style: 'font:400 16px/1.7 Roboto,sans-serif;color:#555' },
     { sample: 'Body emphasis', spec: '16px / 700 / Roboto / lh 1.7', where: 'Bold text in bullets and product-area emphasis.', style: 'font:700 16px/1.7 Roboto,sans-serif;color:#555' },
     { sample: 'Small text: 01, captions, tags and section labels', spec: '14px / 400 / Roboto / lh 1.5', where: 'Principle numbers, section labels, captions, metadata, tags and updated date.', style: 'font:400 14px/1.5 Roboto,sans-serif;color:#555' },
   ];
@@ -1616,6 +1618,7 @@ function designSystemPage(notionConnected) {
   const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const changelog = [
+    { date: '24 Dec 2026', change: 'Desktop project headers use large fluid titles, bold summaries and a Role / Focus / Year row. Left section menus align with the visible title top; Next and Previous use arrow prefixes beneath the sections with text-only hover. Collections Manager text/screens layouts use equal halves. Mobile headers remain unchanged.' },
     { date: '16 Dec 2026', change: 'Projects use seven text styles with 32px section titles. Design principles reuse gray TL;DR cards with small numbers and four desktop columns, two on tablets and one on phones. About uses the shared numbered section navigation.' },
     { date: '31 Oct 2026', change: 'Homepage About me snippet below the project list: title, facts and links from the Notion Homepage page, summary from the first About paragraph. Bordered box with three fact blocks; stacks below 960px with no dividers. About, View and previous/next project links stay blue and underline only their text on hover' },
     { date: '31 Oct 2026', change: 'Homepage: separate featured cards removed; featured projects are the first, bigger rows of the list (.row-feat, Jakarta clamp(24-32px)/700, subtitle always visible). Years and feature stars removed from all rows. Row titles Plus Jakarta Sans 500. Regular rows get random hover colour pairs. Intro Jakarta 500 clamp(28-44px). Footer links and tagline white' },
@@ -1683,7 +1686,7 @@ function designSystemPage(notionConnected) {
       </div>
 
       <div class="ds-section">
-        <span class="ds-section-title">Project typography: seven styles</span>
+        <span class="ds-section-title">Project typography: nine styles</span>
         ${typeHtml}
       </div>
 
@@ -1704,6 +1707,24 @@ function designSystemPage(notionConnected) {
 
         <!-- Desktop tab -->
         <div class="ds-tab-panel active" id="ds-tab-desktop">
+
+          <div class="ds-comp-block">
+            <span class="ds-comp-label">Desktop project header</span>
+            <div class="ds-comp-demo">
+              <div class="proj-main" style="padding:0;animation:none;">
+                <div class="proj-header-editorial">
+                  <div class="proj-title-row"><div class="proj-title-m">AI Credits Wallet</div></div>
+                  <p class="proj-subtitle-m">One shared credits wallet for free and premium users, across Wix and&nbsp;Wixel.</p>
+                  <dl class="proj-facts">
+                    <div><dt>Role</dt><dd>Sole designer</dd></div>
+                    <div><dt>Focus</dt><dd>Monetization</dd></div>
+                    <div><dt>Year</dt><dd>2026</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <p class="ds-component-note">Desktop only, above 768px. Title to summary: 36px. Summary to metadata: 40px. Metadata columns: 1.2 / 1.2 / 0.6 with 24px gaps. Header bottom padding: 40px. Mobile retains its original tags, 32px title, 16px Roboto subtitle and condensed navigation.</p>
+          </div>
 
           <div class="ds-comp-block">
             <span class="ds-comp-label">Work item row</span>
@@ -1761,11 +1782,20 @@ function designSystemPage(notionConnected) {
           </div>
 
           <div class="ds-comp-block">
-            <span class="ds-comp-label">Project nav buttons (prev / next)</span>
-            <div class="ds-comp-demo" style="display:flex;gap:48px;align-items:center;">
-              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name"><i class="ti ti-arrow-left"></i> <span class="link-label">AI Credits Wallet</span></span></a>
-              <a href="#" class="proj-nav-btn" style="position:static;opacity:1;text-decoration:none;"><span class="proj-nav-name"><span class="link-label">App Reviews</span> <i class="ti ti-arrow-right"></i></span></a>
+            <span class="ds-comp-label">Project section menu and adjacent projects</span>
+            <div class="ds-comp-demo">
+              <nav class="ds-section-menu" aria-label="Project menu example">
+                <span class="ds-menu-title">AI Credits Wallet</span>
+                <a href="projects/ai-credits-wallet.html#sec-tldr" class="ds-menu-active"><span class="ds-menu-marker">01</span><span>TL;DR</span></a>
+                <a href="projects/ai-credits-wallet.html#sec-the-problem"><span class="ds-menu-marker">02</span><span>The problem</span></a>
+                <a href="projects/ai-credits-wallet.html#sec-approach"><span class="ds-menu-marker">03</span><span>Approach</span></a>
+                <div class="ds-menu-projects">
+                  <a href="projects/voice-to-brief.html"><span class="ds-menu-marker" aria-hidden="true">→</span><span>Next project</span></a>
+                  <a href="projects/internal-app-review-system.html"><span class="ds-menu-marker" aria-hidden="true">←</span><span>Previous project</span></a>
+                </div>
+              </nav>
             </div>
+            <p class="ds-component-note">Left gutter from 1200px. Menu title aligns with the visible top of the project title. Arrow prefixes use the same 2ch marker column and 10px gap as section numbers. Links remain blue with transparent backgrounds; hover underlines only the label. The menu fades before the footer.</p>
           </div>
 
           <div class="ds-comp-block">

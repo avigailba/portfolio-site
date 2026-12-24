@@ -5,6 +5,9 @@ Last updated: 2026-12-18 (Voice to Brief Concept added and live, see "Voice to B
 
 > **START HERE for any new page: the section "RECIPE FOR A NEW AGENT" right below, then "PROJECT PAGE SYSTEM" (called DECK-STYLE PAGE SYSTEM before 2026-11-04).** It overrides older parts of this file (the "Standard page structure" table, the goal-first numbered list rule, the Bottom line, Inter as body font, presentation decks). Older sections are kept as history.
 
+## Design system synchronized (2026-12-24)
+- Updated project typography to nine styles, including desktop display titles, bold summaries and metadata values. Added a shared-CSS header specimen and replaced the old previous/next button example with the left section menu and arrow-prefix project links. Documented breakpoints, spacing, wrapping, hover and unchanged mobile behavior; added the release to the design-system changelog.
+
 ## Project header layout (2026-12-24, approved for publication)
 - Requested screenshot: oversized project name, generous vertical spacing, bold summary and a facts row beneath. Applied to shared project headers in `generate.js` and `style.css`, with the same markup applied to the cached `dist/projects/` pages for local preview. Existing project copy, fonts and white palette retained; no Notion edits.
 - Avigail liked the layout and requested removing the Back to work button; removed from the generator and local previews. Existing tags are shown as Role, Focus and Year beneath the subtitle; no duration or other project facts invented. Desktop title scales from 64px to 120px; phone title from 40px to 64px. Phone condensed header hides the facts and keeps its 20px title and previous/next controls.
