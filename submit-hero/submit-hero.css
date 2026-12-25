@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;700&display=swap');
+/* Submit & Publish widget hero: the widget's states from Figma "Submissions Summary panel",
+   page "Widget states - archived". The widget is drawn at its Figma size (228px wide)
+   and scaled to the hero by submit-hero.js. */
+.sh {
+  position: relative;
+  aspect-ratio: 2000 / 837;
+  margin: 32px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  /* Cream, her ask (2026-12-24): warmer than the lavender gray of the other heroes */
+  background: linear-gradient(180deg, #faf6ee 0%, #f0e8d9 100%);
+  isolation: isolate;
+}
+/* Stage: widget (228px) on the left, checklist panel (420px) on the right, in Figma pixels.
+   submit-hero.js scales it to the hero and sets its height; the panel runs off the bottom edge. */
+.sh-stage {
+  position: absolute; left: 50%; top: 0;
+  width: 708px; height: var(--sh-h, 511px);
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scale(var(--sh-s, 1));
+  font-family: 'Wix Madefor Text', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sh-stage.is-fade { opacity: 0; }
+.sh-stage * { box-sizing: border-box; }
+.proj-content .sh p { max-width: none; margin: 0; font-family: inherit; letter-spacing: 0; }
+.proj-content .sh img { border: 0; border-radius: 0; max-width: none; cursor: default; }
+
+/* The widget: centred in the stage, its height follows the state */
+.sh-w {
+  position: absolute; left: 0; top: 50%;
+  width: 228px;
+  background: #131720;
+  border-radius: 4px;
+  overflow: hidden;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 0.5px rgba(0, 6, 36, 0.15), 0 24px 40px -18px rgba(16, 28, 72, 0.45);
+  transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+  opacity: 0;
+}
+.sh.is-in .sh-w { opacity: 1; }
+
+.sh-in { padding: 11px 0 12px; }
+.sh-head { display: flex; align-items: center; padding: 0 20px; background: #131720; transition: background-color 0.15s; }
+.sh-title { flex: 1; font-size: 14px; line-height: 18px; font-weight: 700; color: #fff; padding: 7px 0; }
+.sh-head img { width: 18px; height: 18px; margin-left: 2px; }
+
+.sh-pane { transition: opacity 0.25s ease; }
+.sh-pane[hidden] { display: none; }
+.sh-row { display: flex; align-items: center; padding: 6px 18px 6px 20px; font-size: 14px; line-height: 18px; font-weight: 500; color: #cfd1dc; }
+.sh-row span { flex: 1; }
+.sh-badge {
+  height: 18px; min-width: 18px; padding: 0 6px; border-radius: 1000px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 15px; font-weight: 400; letter-spacing: 1px; text-indent: 1px;
+  color: #fff; background: #e62214;
+  transition: background-color 0.2s, transform 0.12s;
+}
+.sh-badge.is-tick { transform: scale(1.18); }
+.sh-badge.is-ok { background: #25a55a; }
+.sh-badge.is-info { background: #d6e6fe; color: #000624; }
+.sh-foot { padding: 12px 0 6px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sh-btn {
+  height: 24px; padding: 5px 12px 4px; border-radius: 100px;
+  font-size: 12px; line-height: 15px; font-weight: 700; color: #fff; white-space: nowrap;
+  background: #acafc4;
+  transition: background-color 0.3s;
+}
+.sh-btn.is-on { background: #116dff; }
+.sh-note { font-size: 12px; line-height: 15px; font-weight: 500; color: #fff; overflow: hidden; max-height: 16px; transition: max-height 0.2s ease, opacity 0.15s ease; }
+.sh-note u { text-underline-position: from-font; }
+.sh-note.is-gone { max-height: 0; opacity: 0; }
+
+/* Checklist panel (Figma "Side Panel", pages "Side panel - Draft" and "Panel Empty states") */
+.sh-p {
+  position: absolute; left: 288px; top: 40px;
+  width: 420px; height: 640px;
+  background: #fff;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.5px rgba(60, 40, 0, 0.1), 0 30px 60px -30px rgba(72, 52, 16, 0.35);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: #000624;
+}
+.sh-p.is-on { opacity: 1; transform: none; }
+.sh-p-head { display: flex; gap: 12px; align-items: flex-start; padding: 24px 12px 24px 24px; box-shadow: inset 0 -1px 0 #dfe5eb; }
+.sh-p-head > div { flex: 1; min-width: 0; }
+.sh-p-title { font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; }
+.sh-p-sub { font-size: 16px; line-height: 24px; font-weight: 400; color: #333853; }
+.sh-p-head img { width: 24px; height: 24px; margin: 3px; }
+.sh-tabs { display: flex; padding: 0 24px; border-bottom: 1px solid #dfe5eb; }
+.sh-tab { height: 42px; transition: color 0.15s, border-color 0.15s; padding: 12px 12px 0; font-size: 14px; line-height: 18px; font-weight: 400; text-align: center; white-space: nowrap; border-bottom: 2px solid transparent; }
+.sh-tab.is-sel { color: #116dff; border-bottom-color: #116dff; }
+.sh-items { position: relative; padding: 24px 24px 0; }
+.sh-card {
+  border: 1px solid #dfe5eb; border-radius: 6px; padding: 18px; margin-bottom: 18px;
+  overflow: hidden; background: #fff;
+  transition: opacity 0.15s ease, height 0.22s ease 0.1s, margin 0.22s ease 0.1s, padding 0.22s ease 0.1s, border-width 0.22s ease 0.1s;
+}
+.sh-card.is-fixed { opacity: 0; height: 0 !important; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0; }
+.sh-card-t { font-size: 14px; line-height: 18px; font-weight: 700; }
+.sh-card-d { font-size: 14px; line-height: 18px; font-weight: 400; color: #333853; margin-top: 4px; }
+.sh-card-a { display: flex; gap: 6px; margin-top: 12px; }
+.sh-card-a .sh-btn { background: #116dff; }
+.sh-link { display: flex; align-items: center; gap: 3px; height: 24px; padding: 5px 6px 4px 12px; font-size: 12px; line-height: 15px; font-weight: 700; color: #116dff; white-space: nowrap; }
+.sh-link img { width: 18px; height: 18px; }
+.sh-items[hidden] { display: none; }
+.sh-items[data-l="rec"] { animation: sh-tab-in 0.25s ease; }
+@keyframes sh-tab-in { from { opacity: 0; } to { opacity: 1; } }
+.sh-rec { position: relative; }
+.sh-rec .sh-card-t, .sh-rec .sh-card-d { width: 295px; }
+.sh-x { position: absolute; right: 11px; top: 11px; width: 24px; height: 24px; }
+.sh-btn-ico { display: flex; align-items: center; gap: 3px; padding: 5px 6px 4px 12px; }
+.sh-btn-ico img { width: 18px; height: 18px; }
+.sh-link-plain { padding: 5px 12px 4px; }
+.sh-empty { position: absolute; left: 24px; right: 24px; top: 24px; padding: 30px; text-align: center; opacity: 0; transition: opacity 0.3s ease; }
+.sh-empty.is-on { opacity: 1; }
+.sh-empty-img { height: 120px; margin-bottom: 9px; position: relative; }
+.sh-empty-img img { position: absolute; left: 50%; top: 0; width: 120px; height: 120px; margin-left: -60px; }
+.sh-empty-t { font-size: 16px; line-height: 24px; font-weight: 700; }
+/* Submit App under the empty state, as in the shipped panel on the page ("Open panel, no blockers") */
+.sh-btn-m { display: inline-block; height: 30px; padding: 6px 18px; margin-top: 18px; font-size: 14px; line-height: 18px; font-weight: 500; }
+.sh-empty-d { font-size: 14px; line-height: 18px; font-weight: 400; color: #333853; margin-top: 6px; }
+
+/* Built on desktop: hide the still image that follows it */
+@media (min-width: 769px) { .proj-content .sh.is-built ~ .proj-hero-still { display: none !important; } }
+/* Not built (phones, reduced motion, script error): hide the empty frame, the still image shows */
+.proj-content .sh:not(.is-built) { display: none; }

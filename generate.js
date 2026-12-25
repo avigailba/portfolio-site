@@ -32,6 +32,7 @@ const HP_COVERS_VERSION = crypto.createHash('sha256').update(fs.readFileSync(pat
 const CREDITS_HERO_VERSION =crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'credits-hero/credits-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'credits-hero/credits-hero.css'))).digest('hex').slice(0, 10);
 const REVIEW_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'review-hero/review-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'review-hero/review-hero.css'))).digest('hex').slice(0, 10);
 const INSTALLS_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.css'))).digest('hex').slice(0, 10);
+const SUBMIT_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'submit-hero/submit-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'submit-hero/submit-hero.css'))).digest('hex').slice(0, 10);
 
 const notion = new Client({ auth: process.env.NOTION_API_KEY });
 const VTB_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'vtb/vtb.js'))).update(fs.readFileSync(path.join(__dirname, 'vtb/vtb.css'))).digest('hex').slice(0, 10);
@@ -1130,6 +1131,16 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
       '<figure class="proj-img proj-hero proj-hero-still">');
   }
 
+  // Submit & Publish Widget: the widget loops through its states in the hero on desktop (submit-hero/).
+  // The Notion hero image stays right after it as the fallback: phones, reduced motion, or if the script fails.
+  if (contentHtml && proj.slug === 'submit-publish-widget' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
+    contentHtml = contentHtml.replace('<figure class="proj-img proj-hero">',
+      '<link rel="stylesheet" href="../submit-hero/submit-hero.css?v=' + SUBMIT_HERO_VERSION + '">' +
+      '<div class="sh proj-hero proj-hero-live" data-submit-hero role="img" aria-label="Animated demo of the Submit Your App widget and its checklist panel: three blockers getting fixed one by one, Submit App turning on, then the Recommendations tab"></div>' +
+      '<script src="../submit-hero/submit-hero.js?v=' + SUBMIT_HERO_VERSION + '" defer></script>\n' +
+      '<figure class="proj-img proj-hero proj-hero-still">');
+  }
+
   // AI Credits Wallet: a tilted grid of wallet states drifts in the hero on desktop (credits-hero/).
   // The Notion hero image stays right after it as the fallback: phones, reduced motion, or if the script fails.
   if (contentHtml && proj.slug === 'ai-credits-wallet' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
@@ -2219,6 +2230,14 @@ async function build() {
     if (!fs.existsSync(rhDst)) fs.mkdirSync(rhDst, { recursive: true });
     fs.readdirSync(rhSrc).forEach(f => fs.copyFileSync(path.join(rhSrc, f), path.join(rhDst, f)));
     console.log('  ✓ review-hero/');
+  }
+  // Submit & Publish widget hero files
+  const shSrc = path.join(__dirname, 'submit-hero');
+  if (fs.existsSync(shSrc)) {
+    const shDst = path.join(DIST, 'submit-hero');
+    if (!fs.existsSync(shDst)) fs.mkdirSync(shDst, { recursive: true });
+    fs.readdirSync(shSrc).forEach(f => fs.copyFileSync(path.join(shSrc, f), path.join(shDst, f)));
+    console.log('  ✓ submit-hero/');
   }
   // Installations hero animation files
   const ihSrc = path.join(__dirname, 'installs-hero');
