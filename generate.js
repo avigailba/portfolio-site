@@ -32,6 +32,7 @@ const HP_COVERS_VERSION = crypto.createHash('sha256').update(fs.readFileSync(pat
 const CREDITS_HERO_VERSION =crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'credits-hero/credits-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'credits-hero/credits-hero.css'))).digest('hex').slice(0, 10);
 const REVIEW_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'review-hero/review-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'review-hero/review-hero.css'))).digest('hex').slice(0, 10);
 const INSTALLS_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'installs-hero/installs-hero.css'))).digest('hex').slice(0, 10);
+const SALE_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'sale-hero/sale-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'sale-hero/sale-hero.css'))).digest('hex').slice(0, 10);
 const SUBMIT_HERO_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'submit-hero/submit-hero.js'))).update(fs.readFileSync(path.join(__dirname, 'submit-hero/submit-hero.css'))).digest('hex').slice(0, 10);
 
 const notion = new Client({ auth: process.env.NOTION_API_KEY });
@@ -1141,6 +1142,16 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
       '<figure class="proj-img proj-hero proj-hero-still">');
   }
 
+  // Developer Sale: a sale is created in Developer Center, then shows on the app's pricing page, in the hero on desktop (sale-hero/).
+  // The Notion hero image stays right after it as the fallback: phones, reduced motion, or if the script fails.
+  if (contentHtml && proj.slug === 'developer-sale' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
+    contentHtml = contentHtml.replace('<figure class="proj-img proj-hero">',
+      '<link rel="stylesheet" href="../sale-hero/sale-hero.css?v=' + SALE_HERO_VERSION + '">' +
+      '<div class="sc proj-hero proj-hero-live" data-sale-hero role="img" aria-label="Animated demo of creating a sale: the Create a Sale page fills in, the sale is saved and appears in the Sales table as Active, then the app pricing page shows the Premium plan at the sale price"></div>' +
+      '<script src="../sale-hero/sale-hero.js?v=' + SALE_HERO_VERSION + '" defer></script>\n' +
+      '<figure class="proj-img proj-hero proj-hero-still">');
+  }
+
   // AI Credits Wallet: a tilted grid of wallet states drifts in the hero on desktop (credits-hero/).
   // The Notion hero image stays right after it as the fallback: phones, reduced motion, or if the script fails.
   if (contentHtml && proj.slug === 'ai-credits-wallet' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
@@ -2238,6 +2249,14 @@ async function build() {
     if (!fs.existsSync(shDst)) fs.mkdirSync(shDst, { recursive: true });
     fs.readdirSync(shSrc).forEach(f => fs.copyFileSync(path.join(shSrc, f), path.join(shDst, f)));
     console.log('  ✓ submit-hero/');
+  }
+  // Developer Sale hero files
+  const saSrc = path.join(__dirname, 'sale-hero');
+  if (fs.existsSync(saSrc)) {
+    const saDst = path.join(DIST, 'sale-hero');
+    if (!fs.existsSync(saDst)) fs.mkdirSync(saDst, { recursive: true });
+    fs.readdirSync(saSrc).forEach(f => fs.copyFileSync(path.join(saSrc, f), path.join(saDst, f)));
+    console.log('  ✓ sale-hero/');
   }
   // Installations hero animation files
   const ihSrc = path.join(__dirname, 'installs-hero');

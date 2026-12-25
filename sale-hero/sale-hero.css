@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;700&display=swap');
+/* Developer Sale hero, "Create a sale, then the pricing page": from Figma "Dev center Sales page (dev and wix sale)".
+   Sales page (node 58:50391), Create a Sale page (node 39:44767), Sale created success (node 2225:140067).
+   Drawn in Figma pixels and scaled to the hero by sale-hero.js. */
+.sc {
+  position: relative;
+  aspect-ratio: 2000 / 837;
+  margin: 32px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #faf6ee 0%, #f0e8d9 100%);
+  isolation: isolate;
+}
+.sb-stage {
+  position: absolute; left: 50%; top: 0;
+  width: 988px; height: var(--sb-h, 480px);
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scale(var(--sb-s, 1));
+  font-family: 'Wix Madefor Text', 'Roboto', sans-serif;
+  color: #000624;
+  -webkit-font-smoothing: antialiased;
+  user-select: none; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sb-stage.is-fade { opacity: 0; }
+.sb-stage * { box-sizing: border-box; }
+.proj-content .sc img { border: 0; border-radius: 0; max-width: none; cursor: default; display: block; }
+
+/* The Dev Center page: clips its content, runs off the bottom of the hero */
+.sb-page {
+  position: absolute; left: 0; right: 0; top: 34px; bottom: -40px;
+  background: #f0f4f7;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(60, 40, 10, 0.12), 0 2px 8px rgba(60, 40, 10, 0.06);
+}
+/* Two screens: the Sales list and the Create a Sale page */
+.sb-scr { position: absolute; inset: 0; padding: 0 24px; transition: opacity 0.3s ease, transform 0.35s ease; }
+.sb-scr[data-s="create"] { opacity: 0; transform: translateX(24px); }
+.sb-page.is-create .sb-scr[data-s="list"] { opacity: 0; transform: translateX(-24px); }
+.sb-page.is-create .sb-scr[data-s="create"] { opacity: 1; transform: none; }
+.sb-cscroll { transition: transform 0.65s cubic-bezier(.45,0,.2,1); }
+
+/* Page headers */
+.sb-head { display: flex; gap: 12px; align-items: flex-start; padding: 22px 0 24px; }
+.sb-head-t { flex: 1; }
+.sb-title { font-size: 28px; line-height: 36px; font-weight: 700; }
+.sb-sub { font-size: 16px; line-height: 24px; color: #333853; }
+.sb-sub span { color: #116dff; }
+.sb-acts { display: flex; gap: 12px; padding-top: 3px; }
+.sb-crumbs { display: flex; align-items: center; height: 30px; margin: 22px 0 0 -10px; font-size: 14px; line-height: 18px; }
+.sb-crumbs > div { padding: 6px 9px; }
+.sb-crumbs b { font-weight: 500; }
+.sb-crumbs img { width: 22px; height: 30px; }
+.sb-ctitle { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 24px; }
+.sb-back { width: 24px; height: 36px; position: relative; }
+.sb-back img { position: absolute; left: -6px; top: 6px; width: 24px; height: 24px; }
+
+/* Buttons */
+.sb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 6px 24px; border-radius: 1000px;
+  font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap;
+  background: #fff; color: #116dff; border: 1px solid #d6e6fe;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.sb-btn.is-primary { background: #116dff; color: #fff; border-color: #116dff; }
+.sb-btn.is-ico { padding-left: 18px; }
+.sb-btn.is-ico img { width: 24px; height: 24px; filter: brightness(0) invert(1); }
+.sb-btn.is-sm { height: 30px; padding: 6px 18px; font-size: 14px; line-height: 18px; }
+.sb-btn.is-press { transform: scale(0.94); background-color: #0f62e6; }
+
+/* Saved notification (Figma "Sale created success") */
+.sb-toast {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  height: 0; margin: 0 -24px; overflow: hidden;
+  background: #4fb36e; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500;
+  transition: height 0.3s ease;
+}
+.sb-toast.is-on { height: 48px; }
+.sb-toast i { width: 20px; height: 20px; border: 1.5px solid #fff; border-radius: 50%; position: relative; }
+.sb-toast i::after { content: ''; position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+/* All sales table */
+.sb-table { background: #fff; border-radius: 8px; overflow: hidden; }
+.sb-tool { display: flex; align-items: center; min-height: 60px; padding: 12px 24px; }
+.sb-tool-t { display: flex; gap: 6px; align-items: center; flex: 1; font-size: 18px; line-height: 24px; font-weight: 700; }
+.sb-count {
+  min-width: 18px; height: 18px; padding: 0 6px; border-radius: 1000px; background: #eceff3;
+  font-size: 12px; line-height: 18px; font-weight: 400; text-align: center;
+  transition: transform 0.12s ease;
+}
+.sb-count.is-tick { transform: scale(1.25); }
+.sb-tool-r { display: flex; gap: 12px; align-items: center; }
+.sb-tool-r .sb-btn img { width: 18px; height: 18px; }
+.sb-search {
+  width: 240px; height: 30px; border: 1px solid #d6e6fe; border-radius: 1000px;
+  display: flex; align-items: center; gap: 6px; padding: 6px; font-size: 14px; line-height: 18px; color: #868aa5;
+}
+.sb-search img { width: 18px; height: 18px; }
+.sb-row { display: flex; align-items: center; gap: 24px; padding: 0 24px; }
+.sb-th { min-height: 42px; background: #e7f0ff; border-top: 1px solid #a8caff; border-bottom: 1px solid #a8caff; font-size: 14px; line-height: 18px; }
+.sb-th > div { display: flex; align-items: center; gap: 3px; }
+.sb-th img { width: 18px; height: 18px; }
+.sb-c1 { width: 180px; } .sb-c2 { width: 82px; } .sb-c3 { width: 180px; } .sb-c4 { width: 140px; } .sb-c5 { width: 140px; }
+.sb-cx { margin-left: auto; width: 30px; }
+.sb-tr-wrap { overflow: hidden; }
+.sb-tr-wrap.is-new { height: 0; transition: height 0.4s cubic-bezier(.2,.7,.2,1); }
+.sb-tr { height: 84px; border-bottom: 1px solid #dfe5eb; font-size: 14px; line-height: 18px; transition: background-color 1.4s ease; }
+.sb-tr-wrap.is-new .sb-tr { background: #e7f0ff; }
+.sb-tr-wrap.is-new.is-settled .sb-tr { background: #fff; }
+.sb-name { font-weight: 700; }
+.sb-muted { color: #44485f; }
+.sb-ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-more { width: 30px; height: 30px; border: 1px solid #d6e6fe; border-radius: 1000px; display: flex; align-items: center; justify-content: center; }
+.sb-more img { width: 18px; height: 18px; }
+.sb-badge {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 2px;
+  font-size: 14px; line-height: 18px; font-weight: 500; color: #fff; white-space: nowrap;
+}
+.sb-badge.is-ended { background: #868aa5; }
+.sb-badge.is-active { background: #25a55a; }
+
+/* Create a Sale form */
+.sb-card { background: #fff; border-radius: 8px; margin-bottom: 24px; }
+.sb-card-h { padding: 18px 24px; border-bottom: 1px solid #dfe5eb; }
+.sb-card-t { font-size: 18px; line-height: 24px; font-weight: 700; }
+.sb-card-s { font-size: 16px; line-height: 24px; }
+.sb-card-b { padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; }
+.sb-f { display: flex; flex-direction: column; }
+.sb-f-l { display: flex; gap: 3px; margin-bottom: 9px; font-size: 14px; line-height: 18px; color: #44485f; white-space: nowrap; }
+.sb-f-l img { width: 7px; height: 7px; }
+.sb-f-l em { margin-left: auto; font-style: normal; color: #868aa5; }
+.sb-in {
+  display: flex; align-items: center; height: 36px; padding: 6px 12px;
+  border: 1px solid #d6e6fe; border-radius: 6px; background: #fff;
+  font-size: 16px; line-height: 24px; white-space: nowrap; overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sb-in.is-focus { border-color: #116dff; box-shadow: 0 0 0 3px #d6e6fe; }
+.sb-in .sb-v { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.sb-in .sb-v:empty::before { content: attr(data-ph); color: #868aa5; }
+.sb-in .sb-v.is-ph { color: #868aa5; }
+.sb-in .sb-pre { color: #868aa5; margin-right: 6px; }
+.sb-in img { width: 18px; height: 18px; flex: none; }
+.sb-in .sb-cal { width: 24px; height: 24px; margin: 0 6px 0 -6px; }
+.sb-tick { position: relative; width: 18px; height: 24px; flex: none; }
+.sb-tick img { position: absolute; left: 0; }
+.sb-tick img:first-child { top: -4px; }
+.sb-tick img:last-child { top: 9px; }
+.sb-help { margin-top: 6px; font-size: 12px; line-height: 18px; color: #44485f; }
+.sb-v.is-caret::after { content: ''; display: inline-block; width: 1px; height: 18px; margin-left: 1px; vertical-align: -3px; background: #000624; animation: sb-caret 0.9s steps(1) infinite; }
+@keyframes sb-caret { 50% { opacity: 0; } }
+
+
+/* 3. Pricing page (where users pay), from option A */
+.sa-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 6px 18px; border-radius: 1000px; white-space: nowrap;
+  font-size: 14px; line-height: 18px; font-weight: 500; background: #116dff; color: #fff;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.sa-btn img { width: 24px; height: 24px; margin-left: -6px; filter: brightness(0) invert(1); }
+.sa-btn.is-press { transform: scale(0.92); background-color: #0f62e6; }
+@keyframes sa-pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+/* 2. Package picker (where users pay): the plans step from the page screen "Dev sale, package picker" */
+.sa-pick {
+  position: absolute; right: -50px; top: 186px; width: 560px; scale: 0.7; transform-origin: 100% 0;
+  overflow: hidden; background: #f0f4f7; border-radius: 8px; z-index: 3;
+  box-shadow: 0 18px 50px rgba(17, 40, 90, 0.22), 0 2px 8px rgba(60, 40, 10, 0.08);
+  opacity: 0; translate: 0 36px; transition: opacity 0.45s ease, translate 0.55s cubic-bezier(.2,.7,.2,1);
+}
+.sa-pick.is-on { opacity: 1; translate: 0 0; }
+/* The Dev Center page steps back while the pricing page is in front */
+.sb-page::after { content: ""; position: absolute; inset: 0; background: rgba(240, 232, 217, 0.45); opacity: 0; transition: opacity 0.45s ease; z-index: 2; }
+.sb-page.is-dim::after { opacity: 1; }
+.sa-steps { display: flex; justify-content: center; gap: 18px; height: 42px; align-items: center; background: #fff; font-size: 14px; line-height: 18px; color: #868aa5; box-shadow: 0 1px 0 #dfe5eb; }
+.sa-steps b { color: #000624; font-weight: 400; }
+.sa-pick-t { padding: 24px 0 18px; text-align: center; font-size: 24px; line-height: 30px; font-weight: 700; }
+.sa-plans { display: flex; gap: 12px; padding: 0 24px 30px; align-items: flex-end; }
+.sa-plan { flex: 1; background: #fff; text-align: center; padding: 18px 12px 24px; }
+.sa-plan.is-pop { padding-top: 0; }
+.sa-pop { height: 30px; margin: 0 -12px 12px; background: #116dff; color: #fff; font-size: 14px; line-height: 30px; letter-spacing: 1px; text-transform: uppercase; }
+.sa-tag {
+  display: inline-block; height: 20px; padding: 0 6px; border: 1px solid #25a55a; border-radius: 2px;
+  color: #25a55a; font-size: 12px; line-height: 18px; font-weight: 500; opacity: 0;
+}
+.sa-tag.is-on { animation: sa-pop 0.45s ease forwards; }
+.sa-pname { font-size: 20px; line-height: 26px; font-weight: 700; margin-top: 6px; }
+.sa-amt { display: flex; justify-content: center; align-items: flex-start; gap: 2px; margin-top: 6px; height: 40px; }
+.sa-cur { font-size: 14px; line-height: 18px; font-weight: 500; }
+.sa-num { font-size: 32px; line-height: 40px; font-weight: 700; }
+.sa-dec { display: flex; flex-direction: column; font-size: 14px; line-height: 16px; font-weight: 500; text-align: left; padding-top: 4px; }
+.sa-dec span:last-child { font-weight: 400; color: #333853; }
+.sa-was { height: 18px; font-size: 14px; line-height: 18px; color: #868aa5; text-decoration: line-through; opacity: 0; transition: opacity 0.3s ease; }
+.sa-was.is-on { opacity: 1; }
+.sa-amt.is-swap { animation: sa-swap 0.4s ease; }
+@keyframes sa-swap { 0% { opacity: 0.2; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
+.sa-vat { font-size: 12px; line-height: 15px; color: #333853; margin: 6px 0 18px; }
+.sa-plan .sa-btn { padding: 6px 24px; }
+.sa-plan .sa-btn.is-ghost { background: #fff; color: #116dff; border: 1px solid #d6e6fe; }
+
+
+/* Desktop only: hide the Notion still when the animation is built; phones keep the still */
+@media (min-width: 769px) { .proj-content .sc.is-built ~ .proj-hero-still { display: none !important; } }
+.proj-content .sc:not(.is-built) { display: none; }
