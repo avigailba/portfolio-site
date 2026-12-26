@@ -36,6 +36,22 @@ Last updated: 2026-12-25 (project headers content and the Submit & Publish corre
 ## Submit & Publish Widget: why apps were declined (2026-12-25)
 - Her correction: the old tab at the end was NOT why many apps were declined. Requirements were missing as blockers, so incomplete apps got submitted and declined; the fix added more blockers, so those apps are now blocked from submission. Removed the "Before, blockers showed only in a separate tab..." sentence from the Page headers description (live). TL;DR in the Notion page rewritten to match: "Some requirements were not checked before submission, so many apps were submitted and then declined, and the checks that did exist sat in a separate tab at the very end. We added the missing blockers, so incomplete apps can no longer be submitted." The "What was wrong" bullet "Missing blockers" already said this.
 
+## Hero layout standard: one frame for every project hero (2026-12-26, her rule)
+- Her words: "I want layouts to be consistent." Every project hero, still or animated, uses the same frame as the Developer Sale hero image (Notion still, 1587 x 709).
+- Canvas: 1587 x 709 (aspect ratio 1587 / 709), soft colored background (the color can change per page).
+- Screen: the full 1366 wide Figma frame, Wix Studio header and sidebar included, never the content area alone. Placed 111px from the left and right edges and 84px from the top (in canvas pixels), square corners, soft shadow.
+- The screen runs off the bottom of the canvas (cut at the bottom, no bottom margin). She prefers this to a frame that fits fully inside.
+- A modal in the hero sits centered vertically in the visible part of the screen below the dark header, with the overlay starting under the header, as in Figma.
+- Mock content: invented app names and review text that fit the story, never real brands (AI Review Reporting uses "SnapPrint").
+- First built to this standard: the AI Review Reporting still (`report-hero/`, live 2026-12-26). Other heroes made before this rule have not been checked against it yet (she said "not now" to checking them).
+
+## AI Review Reporting: still hero (2026-12-26, live)
+- Files: `report-hero/` (report-hero.js, report-hero.css, Figma icons and app icons). generate.js injects it before the Notion hero (slug `app-reviews-revamp`, `REPORT_HERO_VERSION` hash) and copies the folder into dist. The Notion still stays as the fallback on phones or if the script fails. It is built in code (not an image) so text stays sharp; no animation.
+- Shows the Report review modal open on the full Wix Studio screen (header, sidebar with App reviews selected, App Reviews table behind the overlay), reason chosen: "Spam or advertising" (lowercase a, as in the Figma loader frame). Lilac background.
+- Her picks, in order: report flow (over AI scan or modal reuse); an animated draft was built, then she asked for a still; modal centered vertically; header, sidebar and square browser frame shown; browser cut at the bottom; reason chosen; made-up app ("SnapPrint", was Instagram Pro) and a fitting spam review ("Best deal ever!!!" by deals4unow, 5 stars, fake link superdealz4u-shop.com); layout matched to the Developer Sale image (see Hero layout standard).
+- Sources: Figma file nGODMGLCz7FsHcfNA8RidF, modal 1449:54584, loader 1451:39400, header 1449:54587, sidebar 1449:54585. The animated draft (menu, modal, toast, Reported badge, approved row) was kept only in the session scratchpad and is not in the project.
+- Text inside the hero renders at about half its Figma size at a 1440 screen (whole 1366 frame shown).
+
 ## Static project heroes (2026-12-24, local only, waiting for her review)
 - The nine pages without an animated hero (all except AI Credits Wallet, Installations, App Review Platform, Voice to Brief) now show the Notion hero in one wide frame from 768px up: 2000 / 837, the same shape as the credits hero, on the lavender gradient. The screenshot fills the frame from the top, fades out over its last 22% instead of a hard crop, and pans slowly down to its bottom over the first 70vh of scroll (CSS scroll timeline; static where unsupported or with reduced motion).
 - API Keys keeps its own shape (already wider than the frame). Phones keep the full image. CSS only, in `style.css` after the "Server: mapping out" rule; no Notion or image changes. Coupons and Submit widget still have a flat gray backdrop baked into their images.

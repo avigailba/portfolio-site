@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Box">
+<g id="Glyph">
+<path d="M7 7H6V8H7V7Z" fill="#000624"/>
+<path d="M8 7H9V8H8V7Z" fill="#000624"/>
+<path d="M11 7H10V8H11V7Z" fill="#000624"/>
+<path d="M5 5C4.44772 5 4 5.44772 4 6V18C4 18.5523 4.44772 19 5 19H19C19.5523 19 20 18.5523 20 18V6C20 5.44772 19.5523 5 19 5H5ZM5 18V10H19V18H5ZM5 9H19V6H5V9Z" fill-rule="evenodd" clip-rule="evenodd" fill="#000624"/>
+</g>
+</g>
+</svg>
