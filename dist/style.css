@@ -1963,7 +1963,7 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 /* The subtitle clips for the condensed-header collapse; let header tooltips show when it is open */
 .proj-main .proj-header-editorial:not(.condensed) .proj-subtitle-m { overflow: visible; }
 .proj-facts { display: grid; grid-template-columns: 1.2fr 1.2fr .6fr; gap: 24px; margin-top: 40px; }
-.proj-facts.proj-facts-4 { grid-template-columns: 1fr 1.5fr 1fr .5fr; }
+.proj-facts.proj-facts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .proj-desc-m { display: block; font: 400 18px/1.6 'Roboto', sans-serif; color: #0a0a0a; max-width: 60ch; margin-top: 20px; text-wrap: pretty; }
 .proj-facts dt { font-size: 14px; line-height: 1.5; color: #555; margin-bottom: 6px; }
 .proj-facts dd { font: 600 16px/1.5 'Plus Jakarta Sans', sans-serif; text-wrap: balance; }
