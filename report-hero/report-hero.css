@@ -231,6 +231,6 @@
 .rr-tip u { display: block; margin-top: 2px; }
 .rr-tip::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #000624; }
 
-/* Desktop only: hide the Notion still when the animation is built; phones keep the still */
-@media (min-width: 769px) { .proj-content .rr.is-built ~ .proj-hero-still { display: none !important; } }
+/* Use the updated still on every screen; keep the Notion image if the hero fails to build. */
+.proj-content .rr.is-built ~ .proj-hero-still { display: none !important; }
 .proj-content .rr:not(.is-built) { display: none; }

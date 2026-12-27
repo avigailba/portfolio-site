@@ -5,6 +5,11 @@ Last updated: 2026-12-25 (project headers content and the Submit & Publish corre
 
 > **START HERE for any new page: the section "RECIPE FOR A NEW AGENT" right below, then "PROJECT PAGE SYSTEM" (called DECK-STYLE PAGE SYSTEM before 2026-11-04).** It overrides older parts of this file (the "Standard page structure" table, the goal-first numbered list rule, the Bottom line, Inter as body font, presentation decks). Older sections are kept as history.
 
+## Mobile fixes (2026-12-27, approved for publication)
+- Avigail said mobile scroll transitions were too fast. Slowed the shared project-header motion from 160ms to 320ms, including description collapse. Existing collapse/expand thresholds, arrow tracks and reduced-motion override remain. This supersedes the 24 Dec timing.
+- AI Review Reporting now uses the updated still Report review modal hero on phones as well as desktop. Removed its desktop-only initialization and fallback-hiding gates; the old Notion image appears only if the hero script fails. No Notion content changes.
+- Verified in Chrome at 375, 393, 768 and 1440px: hero scales without horizontal overflow, headers collapse/expand at 320ms on phones, reduced motion is instant, script failure restores the old image. Build succeeded; `npm run check` reports one existing missing image in `dist/projects/installations-demo.html` (`img-c512dd07ee9446f9b42e7a2c83d13601.jpg`). Preview: http://127.0.0.1:18937/projects/app-reviews-revamp.html. Avigail approved the preview and requested publication: "nice push".
+
 ## Mobile header motion (2026-12-24, approved for publication)
 - Avigail explicitly requested faster and smoother mobile scroll transitions, superseding the earlier instruction to preserve mobile behavior for this follow-up. Unified motion at 160ms, animated arrow grid tracks rather than switching block/flex layouts, measured subtitle height for a real collapse transition, and grouped scroll updates with requestAnimationFrame. Collapse above 48px and expand below 16px to avoid threshold flicker; reduced motion is instant. Desktop unchanged. Avigail approved the local preview and requested publication.
 

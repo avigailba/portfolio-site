@@ -172,9 +172,7 @@
   }
 
   function start() {
-    var mq = window.matchMedia('(min-width: 769px)');
     function go() {
-      if (!mq.matches) return;
       document.querySelectorAll('[data-report-hero]:not(.is-built)').forEach(function (el) {
         if (el.dataset.rrStarted) return;
         el.dataset.rrStarted = '1';
@@ -182,7 +180,6 @@
       });
     }
     go();
-    if (mq.addEventListener) mq.addEventListener('change', go);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1153,8 +1153,8 @@ function projectPage(proj, prevProj, nextProj, subtitleMap = {}) {
       '<figure class="proj-img proj-hero proj-hero-still">');
   }
 
-  // AI Review Reporting: still of the Report review modal on the full Wix Studio screen, in the hero on desktop (report-hero/).
-  // Layout follows the hero standard in PORTFOLIO-CONTENT-NOTES.md. The Notion hero image stays as the fallback on phones or if the script fails.
+  // AI Review Reporting: still of the Report review modal on the full Wix Studio screen, in the hero on every screen size (report-hero/).
+  // Layout follows the hero standard in PORTFOLIO-CONTENT-NOTES.md. The Notion hero image stays as the fallback if the script fails.
   if (contentHtml && proj.slug === 'app-reviews-revamp' && contentHtml.includes('<figure class="proj-img proj-hero">')) {
     contentHtml = contentHtml.replace('<figure class="proj-img proj-hero">',
       '<link rel="stylesheet" href="../report-hero/report-hero.css?v=' + REPORT_HERO_VERSION + '">' +
@@ -1709,6 +1709,7 @@ function designSystemPage(notionConnected) {
   const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const changelog = [
+    { date: '27 Dec 2026', change: 'Mobile project header transitions slowed from 160ms to 320ms. AI Review Reporting uses the updated still hero on phones as well as desktop, with the original image retained if the hero script fails. Reduced motion remains instant.' },
     { date: '24 Dec 2026', change: 'Mobile project headers condense with a 160ms transition. Title and arrow tracks animate together, subtitle height is measured, scroll updates run once per frame, and separate collapse/expand thresholds prevent flicker. Reduced motion skips the animation. Desktop layout unchanged.' },
     { date: '24 Dec 2026', change: 'Desktop footer uses the content inset and the shared 12-column grid with 32px gutters: intro spans six columns, Experience and Contact span three each. Mobile footer remains unchanged. Fixed the desktop section-menu anchor so hidden mobile tags cannot move it while scrolling.' },
     { date: '24 Dec 2026', change: 'Desktop project headers use large fluid titles, bold summaries and a Role / Focus / Year row. Left section menus align with the visible title top; Next and Previous use arrow prefixes beneath the sections with text-only hover. Collections Manager text/screens layouts use equal halves. Mobile headers remain unchanged.' },

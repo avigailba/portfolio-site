@@ -2029,10 +2029,10 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
 .ds-content .ds-type-spec { flex-wrap: wrap; }
 .ds-content .ds-type-where { max-width: 60ch; }
 
-/* Mobile header motion trial: one short transition and stable arrow tracks. */
+/* Mobile header motion: a gentler transition with stable arrow tracks. */
 @media (max-width: 768px) {
   .proj-main .proj-title-sticky {
-    --mobile-header-motion: 160ms cubic-bezier(.2, 0, .2, 1);
+    --mobile-header-motion: 320ms cubic-bezier(.2, 0, .2, 1);
     transition: padding var(--mobile-header-motion), border-color var(--mobile-header-motion), background var(--mobile-header-motion);
   }
   .proj-main .proj-title-sticky .proj-title-row,
@@ -2077,7 +2077,7 @@ body.scrolled .proj-side-nav .proj-nav-btn { opacity: 0; pointer-events: none; }
   .proj-main .proj-title-sticky .proj-desc-m {
     font: 400 16px/1.6 'Roboto', sans-serif; color: #0a0a0a; margin: 12px 0 0; text-wrap: pretty;
     overflow: hidden; max-height: 400px;
-    transition: max-height var(--mobile-header-motion, 160ms), opacity var(--mobile-header-motion, 160ms), margin var(--mobile-header-motion, 160ms);
+    transition: max-height var(--mobile-header-motion, 320ms), opacity var(--mobile-header-motion, 320ms), margin var(--mobile-header-motion, 320ms);
   }
   .proj-main .proj-title-sticky.condensed .proj-desc-m { max-height: 0; opacity: 0; margin: 0; pointer-events: none; }
   /* Let header tooltips open above the line while the header is open */
