@@ -74,19 +74,19 @@ const stats = { pages: 0, images: 0, errors: [] };
 
 // Project metadata: categories, display title overrides, years, featured status
 const PROJECT_META = {
-  'app-installation-page-for-developers': { title: 'Installations Page',      subtitle: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cats: 'developer cms',         display: 'Developer tools', year: 2025, featured: true, worked: 'Product, data, legal' },
-  'internal-app-review-system':          { title: 'App Review Platform',   subtitle: 'Replaced a spreadsheet-based review process with a structured tool', cats: 'internal cms',       display: 'Internal tools',  year: 2022, featured: true, worked: 'Product, account managers' },
-  'voice-to-brief':                       { title: 'Voice to Brief Concept', homeSub: 'A mobile concept where buyers say what they need and AI turns it into a brief.', cats: 'mobile', display: 'Mobile', year: 2026, featured: true, worked: 'Independent, AI tools', tags: ['Mobile Concept', 'AI'], keepTitle: true },
-  'ai-credits-wallet':                    { title: 'AI Credits Wallet',        subtitle: 'Transparent AI usage billing across Wix\'s developer platform', cats: 'monetisation',          display: 'Monetization',    year: 2026, featured: true, worked: 'Product, designers, legal' },
-  'developer-sale':                      { title: 'Developer Sale',           subtitle: 'A monetization campaign tool for app developers',                cats: 'developer monetisation cms', display: 'Monetization', year: 2024, featured: false, worked: 'Product, account managers' },
-  'app-reviews-revamp':                  { title: 'AI Review Reporting',           cats: 'developer',          display: 'Developer tools', year: 2024, featured: false, worked: 'Independent project' },
-  'app-collections-internal-manager':    { title: 'App Collections Manager',      cats: 'internal cms',           display: 'Internal tools',  year: 2024, featured: false, worked: 'Product, other product teams' },
-  'payouts-page':                        { title: 'Payouts Page',                 cats: 'monetisation cms',       display: 'Monetization',    year: 2020, featured: false, worked: 'Product, Design System team' },
-  'refund-flow':                         { title: 'Refund Flow',                  cats: 'monetisation',           display: 'Monetization',    year: 2023, featured: false, worked: 'Product, billing team, legal' },
-  'app-pricing-page-projects':           { title: 'App Pricing Page Projects',    cats: 'developer monetisation', display: 'Monetization',    year: 2023, featured: false, worked: 'Product, billing team, legal' },
-  'submit-publish-widget':               { title: 'Submit & Publish Widget',      cats: 'developer',              display: 'Developer tools', year: 2022, featured: false, worked: 'Product, account managers, content' },
-  'api-keys-page':                       { title: 'API Keys Page',                cats: 'developer cms',          display: 'Developer tools', year: 2022, featured: false, worked: 'Product, developers, content' },
-  'app-coupons':                         { title: 'App Coupons',                  cats: 'monetisation cms',       display: 'Monetization',    year: 2021, featured: false, worked: 'Product, account managers' },
+  'app-installation-page-for-developers': { title: 'Installations Page',      subtitle: 'Designed and shipped installation analytics that gave developers site-level visibility into how their apps were used', cats: 'developer cms',         display: 'Developer tools', year: 2025, featured: true, teams: 'Product, Data, Legal', contribution: 'Product planning, UX, code with AI tools' },
+  'internal-app-review-system':          { title: 'App Review Platform',   subtitle: 'Replaced a spreadsheet-based review process with a structured tool', cats: 'internal cms',       display: 'Internal tools',  year: 2022, featured: true, teams: 'Product, Account Management', contribution: 'User interviews, shadowing, testing' },
+  'voice-to-brief':                       { title: 'Voice to Brief Concept', homeSub: 'A mobile concept where buyers say what they need and AI turns it into a brief.', cats: 'mobile', display: 'Mobile', year: 2026, featured: true, teams: 'Independent', contribution: 'Research, UX, prototype with AI tools', tags: ['Mobile Concept', 'AI'], keepTitle: true },
+  'ai-credits-wallet':                    { title: 'AI Credits Wallet',        subtitle: 'Transparent AI usage billing across Wix\'s developer platform', cats: 'monetisation',          display: 'Monetization',    year: 2026, featured: true, teams: 'Product, Design, Legal', contribution: 'Scoping, UX, content, QA with AI tools' },
+  'developer-sale':                      { title: 'Developer Sale',           subtitle: 'A monetization campaign tool for app developers',                cats: 'developer monetisation cms', display: 'Monetization', year: 2024, featured: false, teams: 'Product, Account Management', contribution: 'Systems mapping, UX flows, content' },
+  'app-reviews-revamp':                  { title: 'AI Review Reporting',           cats: 'developer',          display: 'Developer tools', year: 2024, featured: false, teams: 'Independent', contribution: 'UX flows, redesign, AI logic' },
+  'app-collections-internal-manager':    { title: 'App Collections Manager',      cats: 'internal cms',           display: 'Internal tools',  year: 2024, featured: false, teams: 'Product, other product teams', contribution: 'Flow mapping, UX flows' },
+  'payouts-page':                        { title: 'Payouts Page',                 cats: 'monetisation cms',       display: 'Monetization',    year: 2020, featured: false, teams: 'Product, Design System', contribution: 'Competitor research, data visualization' },
+  'refund-flow':                         { title: 'Refund Flow',                  cats: 'monetisation',           display: 'Monetization',    year: 2023, featured: false, teams: 'Product, Billing, Legal', contribution: 'Journey mapping, UX flows' },
+  'app-pricing-page-projects':           { title: 'App Pricing Page Projects',    cats: 'developer monetisation', display: 'Monetization',    year: 2023, featured: false, teams: 'Product, Billing, Legal', contribution: 'Competitor research, systems mapping, documentation' },
+  'submit-publish-widget':               { title: 'Submit & Publish Widget',      cats: 'developer',              display: 'Developer tools', year: 2022, featured: false, teams: 'Product, Account Management, Content', contribution: 'Competitor research, wireframing, UX flows' },
+  'api-keys-page':                       { title: 'API Keys Page',                cats: 'developer cms',          display: 'Developer tools', year: 2022, featured: false, teams: 'Product, Engineering, Content', contribution: 'Wireframing, UX flows' },
+  'app-coupons':                         { title: 'App Coupons',                  cats: 'monetisation cms',       display: 'Monetization',    year: 2021, featured: false, teams: 'Product, Account Management', contribution: 'Systems mapping, wireframing' },
   'development-site-creation':           { title: 'Development Site Creation',    cats: 'developer',              display: 'Developer tools', year: 2021, featured: false },
 };
 
@@ -1377,10 +1377,10 @@ var CURRENT_SLUG = '${proj.slug}';
           ? `<p class="proj-subtitle-m proj-subtitle-head">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</p>` // same "Page headers" line on desktop and phones
           : pageSub ? `<p class="proj-subtitle-m"><span class="proj-summary-desktop">${headTips.sub.replace(/\s+([^\s<>]+)\s*$/, '&nbsp;$1')}</span><span class="proj-summary-mobile">${proj.subtitle}</span></p>` : ''}
         ${pageDesc ? `<p class="proj-desc-m">${headTips.desc}</p>` : ''}
-        <dl class="proj-facts${meta.worked ? ' proj-facts-4' : ''}">
+        <dl class="proj-facts${meta.teams ? ' proj-facts-4' : ''}">
           <div><dt>Role</dt><dd>${proj.role || 'Sole designer'}</dd></div>
-          ${meta.worked ? `<div><dt>Worked with</dt><dd>${meta.worked}</dd></div>` : ''}
-          <div><dt>Focus</dt><dd>${focus}</dd></div>
+          ${meta.contribution ? `<div><dt>Contribution</dt><dd>${meta.contribution}</dd></div>` : `<div><dt>Focus</dt><dd>${focus}</dd></div>`}
+          ${meta.teams ? `<div><dt>Teams</dt><dd>${meta.teams}</dd></div>` : ''}
           <div><dt>Year</dt><dd>${year}</dd></div>
         </dl>
         ${PROJECT_DECKS[proj.slug] ? `<div class="proj-deck-wrap"><a class="proj-deck-btn" href="${PROJECT_DECKS[proj.slug]}" target="_blank" rel="noopener">Presentation mode ↗</a></div>` : ''}

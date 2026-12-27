@@ -18,6 +18,20 @@ Last updated: 2026-12-25 (project headers content and the Submit & Publish corre
 - Source: Notion page "Page headers" (44035a9ccf7a81ea91a8eb0c596f8ff5) under the portfolio root. One heading per project title (must match the Notion page title or PROJECT_META title), then the subtitle line, then the description line (separate lines or paragraphs). generate.js reads it (`parsePageHeaders`, `headerFor`); the slug `page-headers` is skipped as a project.
 - Phones show the same subtitle and description (her ask, same day): subtitle in the sub-heading style (Jakarta 700 20px), description 16px Roboto; both fold away when the sticky header condenses. The pages' own italic Notion subtitles no longer show when a Page headers entry exists (`.proj-subtitle-head`).
 - Desktop width: subtitle and description span two thirds of the content width (`calc(200% / 3)`); full width from 769 to 1100px.
+- Facts row labels (2026-12-27, replaces Worked with and Focus): Role / Contribution / Teams / Year, desktop only, still four equal columns. Contribution = what she did on that project (drafted from the page text, she approved the push); Teams = people only, named by function and capitalized ("Product, Design, Legal", never "designers"); solo projects say Independent; AI tools go in Contribution. Values live in PROJECT_META (`contribution`, `teams`):
+  - Installations Page: Product planning, UX, code with AI tools | Product, Data, Legal
+  - App Review Platform: User interviews, shadowing, testing | Product, Account Management
+  - Voice to Brief Concept: Research, UX, prototype with AI tools | Independent
+  - AI Credits Wallet: Scoping, UX, content, QA with AI tools | Product, Design, Legal
+  - Developer Sale: Systems mapping, UX flows, content | Product, Account Management
+  - AI Review Reporting: UX flows, redesign, AI logic | Independent
+  - App Collections Manager: Flow mapping, UX flows | Product, other product teams
+  - Payouts Page: Competitor research, data visualization | Product, Design System
+  - Refund Flow: Journey mapping, UX flows | Product, Billing, Legal
+  - App Pricing Page Projects: Competitor research, systems mapping, documentation | Product, Billing, Legal
+  - Submit & Publish Widget: Competitor research, wireframing, UX flows | Product, Account Management, Content
+  - API Keys Page: Wireframing, UX flows | Product, Engineering, Content
+  - App Coupons: Systems mapping, wireframing | Product, Account Management
 - Facts row (2026-12-26): Role / Worked with / Focus / Year are four equal columns across the content width (`repeat(4, minmax(0, 1fr))`); still two by two from 769 to 1100px. A fifth "Tools" column was considered and left out: most pages would repeat Figma, and the values wrap.
 - Header text gets the same term tooltips as the body (Wix App Market, Wix, Wixel...). The subtitle had `overflow: hidden` for the condensed collapse, which cut tooltips: now `overflow: visible` on the open editorial header.
 - Link previews (meta/og description) now use only the desktop subtitle (the old one joined desktop + mobile text).
@@ -26,7 +40,7 @@ Last updated: 2026-12-25 (project headers content and the Submit & Publish corre
   - Installations Page: "A page that shows developers data on who uses their apps." / "I planned and designed developers' most requested page with product, data and legal, and shipped part of it in code. Until then, they emailed support for basic usage data."
   - App Review Platform: "An internal tool for assessing, approving and declining submissions." / "I rebuilt the tool from the ground up after shadowing account managers during reviews, and tested it with them before launch. The old one was stale and missing features they needed."
   - Voice to Brief Concept: "A mobile flow that turns a buyer's spoken request into a list of services to send to freelancers." / "I framed the problem and designed the full flow in 4 days, from first sketches to high-fidelity screens. First-time buyers on a freelance marketplace often don't know which services they need, and have no time to work it out on their phone."
-  - AI Credits Wallet: "A shared balance component across Wix products." / "I planned and designed the credits wallet with the billing team, the vertical teams and legal, and fixed bugs in code. Wix AI features had started using credits, and free and premium users needed to understand a new billing model."
+  - AI Credits Wallet: "A shared balance component across Wix products." / "I planned and designed the credits wallet with the billing team, the vertical teams and legal, then did UI fixes and QA in code with Cursor. Wix AI features had started using credits, and free and premium users needed to understand a new billing model."
   - Developer Sale: "A way for developers and Wix to run discounts across the App Market." / "I planned and designed the creation flow, the management interface and how a discount shows across the market. Before, developers couldn't run discounts, and Wix couldn't easily run market-wide ones."
   - AI Review Reporting: "A way for developers to flag spam and abusive ratings on their apps, with AI filtering." / "I planned and designed the flagging flow and how account managers approve each report. Until then, developers emailed account managers, who removed each rating by hand. It wasn't shipped."
   - App Collections Manager: "An internal tool for curating groups of listings across the Wix App Market." / "I mapped the flow, then designed a tool where vertical teams create and manage their own collections, manually or by component type. Before, only the App Market team could use the old tool, so every change went through them."
